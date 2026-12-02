@@ -130,7 +130,7 @@ Limits and guarantees
 =====================
 
 - **Unchanged upstream:** Offline APIs, CLI defaults, BSD source licence, and all 92 model files (CC BY-NC-SA 4.0) stay intact.
-- GitHub Actions tests Linux x86-64 with Python 3.11–3.15. Local tests also cover Apple Silicon macOS with Python 3.13. Windows wheels are pending.
+- GitHub Actions tests Linux x86-64 with Python 3.11–3.15. See the release notes for the prebuilt platforms and their install checks.
 - **C library audio format:** Expects 44.1 kHz mono ``float32`` PCM with no built-in resampling.
 - **Live downbeats:** Needs 6 seconds before the first bar label by default (64.55% F1 on 273 Harmonix tracks; 63.48% F1 on 684 Ballroom tracks).
 

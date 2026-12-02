@@ -1,6 +1,21 @@
 Release Notes
 =============
 
+Version 0.17.0.dev1 (madmom-plus)
+---------------------------------
+
+* Support Python 3.9–3.14, NumPy 2, and Cython 3 with isolated setuptools builds.
+* Distribute as ``madmom-plus`` while keeping ``import madmom`` and existing command-line programs.
+* Include all 92 upstream model files without changing their bytes.
+* Fix MFCC and HPSS default inputs, legacy processor loading, asymmetric continuity tolerances, worker cleanup, stereo gain, and integer resampling compatibility.
+* Fix zero-dimensional online onset input and scalar and empty online tempo updates without changing offline defaults.
+* Fix comb filtering, filterbank reuse, live audio conversion, silent HPSS masks, beat decoding, tempo bounds, and batch worker failures.
+
+See `compatibility and source credits <docs/compatibility.rst>`_ for compatibility notes and source attribution.
+
+Upstream release history
+========================
+
 Version 0.17.dev0
 -----------------
 

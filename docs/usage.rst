@@ -49,14 +49,11 @@ will give different help messages.
 Library usage
 -------------
 
-To use the library, :ref:`installing it from source <install_from_source>` is
-the preferred way. Installation from package works as well, but you're limited
-to the functionality provided and can't extend the library.
+Both a wheel installation and a source installation provide the full Python API. To change madmom itself, install the source with ``python -m pip install -e '.[test]'``.
 
 The basic usage is::
 
   import madmom
   import numpy as np
 
-To learn more about how to use the library please follow the
-:doc:`tutorials <tutorial>`.
+See the :doc:`upstream madmom tutorials <tutorial>` for examples of library use.

@@ -17,8 +17,12 @@ def test_fft_magnitude_preserves_small_and_large_finite_inputs(scale):
         np.asarray(np.sin(np.arange(4410) * 0.073) * scale, dtype=np.float32),
         sample_rate=44100,
     )
-    native = NativeBeatFrontend(processors(streaming=False))
-    reference = SequentialProcessor(processors(streaming=False))
-    np.testing.assert_allclose(
-        native(signal), reference(signal), atol=2e-6, rtol=2e-5
-    )
+    actual = NativeBeatFrontend(processors(streaming=False))(signal)
+    expected = SequentialProcessor(processors(streaming=False))(signal)
+    # The difference columns subtract float32 log magnitudes, so their error
+    # scales with the spacing of the largest log value (about 32.6 for a 1e30
+    # input, where one float32 step is 3.8e-6), not with the difference.
+    # Allow a few steps of that spacing; overflow or underflow would still
+    # produce errors many orders larger.
+    atol = max(2e-6, 4 * float(np.spacing(np.abs(expected).max())))
+    np.testing.assert_allclose(actual, expected, atol=atol, rtol=2e-5)

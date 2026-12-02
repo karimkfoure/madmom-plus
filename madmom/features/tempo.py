@@ -683,8 +683,8 @@ class TCNTempoHistogramProcessor(TempoHistogramProcessor):
         # use a linear tempo range
         tempi = np.arange(len(data))
         # determine tempo range to consider
-        min_idx = np.argmax(tempi >= self.min_bpm)
-        max_idx = np.argmin(tempi <= self.max_bpm)
+        min_idx = np.searchsorted(tempi, self.min_bpm, side='left')
+        max_idx = np.searchsorted(tempi, self.max_bpm, side='right')
         # return only selected range
         return data[min_idx:max_idx], tempi[min_idx:max_idx]
 

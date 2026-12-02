@@ -618,31 +618,44 @@ class _ParallelProcess(mp.Process):
     Parameters
     ----------
     task_queue :
-        Queue with tasks, i.e. tuples ('processor', 'infile', 'outfile')
+        Queue with tasks, i.e. tuples ('processor', 'infile', 'outfile'),
+        or None to stop the worker.
+    result_queue :
+        Queue with task completion or exception data.
 
     Notes
     -----
     Usually, multiple instances are created via :func:`process_batch`.
 
     """
-    def __init__(self, task_queue):
+    def __init__(self, task_queue, result_queue):
         super(_ParallelProcess, self).__init__()
         self.task_queue = task_queue
+        self.result_queue = result_queue
 
     def run(self):
         """Process all tasks from the task queue."""
         from .io.audio import LoadAudioFileError
         while True:
-            # get the task tuple
-            processor, infile, outfile, kwargs = self.task_queue.get()
             try:
+                # get the task tuple
+                task = self.task_queue.get()
+                if task is None:
+                    return
                 # process the Processor with the data
-                _process((processor, infile, outfile, kwargs))
+                _process(task)
             except LoadAudioFileError as e:
                 print(e)
-            finally:
-                # signal that it is done
-                self.task_queue.task_done()
+            except BaseException as e:
+                import pickle
+                try:
+                    error = pickle.dumps(e)
+                except Exception:
+                    error = None
+                self.result_queue.put((error, '%s: %s' %
+                                       (type(e).__name__, e)))
+                return
+            self.result_queue.put(None)
 
 
 # function to batch process multiple files with a processor
@@ -684,6 +697,8 @@ def process_batch(processor, files, output_dir=None, output_suffix=None,
     # either output_dir or output_suffix must be given
     if output_dir is None and output_suffix is None:
         raise ValueError('either output directory or suffix must be given')
+    if num_workers < 1:
+        raise ValueError('num_workers must be at least 1')
     # make sure the directory exists
     if output_dir is not None:
         try:
@@ -694,35 +709,83 @@ def process_batch(processor, files, output_dir=None, output_suffix=None,
             pass
 
     # create task queue
-    tasks = mp.JoinableQueue()
-    # create working threads
-    processes = [_ParallelProcess(tasks) for _ in range(num_workers)]
-    for p in processes:
-        p.daemon = True
-        p.start()
+    tasks = mp.SimpleQueue()
+    results = mp.SimpleQueue()
+    processes = []
 
-    # shuffle files?
-    if shuffle:
-        from random import shuffle
-        shuffle(files)
+    def _check_result():
+        from multiprocessing.connection import wait
+        # A crashed worker cannot send a completion message.
+        while True:
+            ready = wait([results._reader] + [p.sentinel for p in processes])
+            dead = [p for p in processes if p.sentinel in ready]
+            if results._reader.poll():
+                error = results.get()
+                if error is not None:
+                    import pickle
+                    data, message = error
+                    try:
+                        error = pickle.loads(data)
+                    except Exception:
+                        error = RuntimeError(message)
+                    raise error
+                if not dead:
+                    return
+                if results._reader.poll():
+                    continue
+            dead[0].join()
+            raise RuntimeError('batch worker exited with code %s before '
+                               'returning a result' % dead[0].exitcode)
 
-    # process all the files
-    for input_file in files:
-        # set the output file name
-        if output_dir is not None:
-            output_file = "%s/%s" % (output_dir, os.path.basename(input_file))
-        else:
-            output_file = input_file
-        # strip off the extension
-        if strip_ext:
-            output_file = os.path.splitext(output_file)[0]
-        # append the suffix if needed
-        if output_suffix is not None:
-            output_file += output_suffix
-        # put processing tasks in the queue
-        tasks.put((processor, input_file, output_file, kwargs))
-    # wait for all processing tasks to finish
-    tasks.join()
+    try:
+        # create working threads
+        for _ in range(num_workers):
+            p = _ParallelProcess(tasks, results)
+            p.daemon = True
+            p.start()
+            processes.append(p)
+
+        # shuffle files?
+        if shuffle:
+            from random import shuffle
+            shuffle(files)
+
+        # process all the files
+        num_tasks = 0
+        for input_file in files:
+            # set the output file name
+            if output_dir is not None:
+                output_file = "%s/%s" % (output_dir,
+                                         os.path.basename(input_file))
+            else:
+                output_file = input_file
+            # strip off the extension
+            if strip_ext:
+                output_file = os.path.splitext(output_file)[0]
+            # append the suffix if needed
+            if output_suffix is not None:
+                output_file += output_suffix
+            # put processing tasks in the queue
+            tasks.put((processor, input_file, output_file, kwargs))
+            num_tasks += 1
+            if num_tasks == num_workers:
+                _check_result()
+                num_tasks -= 1
+        # wait for all processing tasks to finish
+        for _ in range(num_tasks):
+            _check_result()
+        for _ in processes:
+            tasks.put(None)
+        for p in processes:
+            p.join()
+    finally:
+        for p in processes:
+            if p.is_alive():
+                p.terminate()
+            p.join()
+            p.close()
+        tasks.close()
+        results.close()
 
 
 # processor for buffering data

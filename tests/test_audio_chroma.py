@@ -11,8 +11,13 @@ import unittest
 from os.path import join as pj
 
 import numpy as np
+import pytest
 
-from madmom.audio.chroma import DeepChromaProcessor, CLPChroma
+from madmom.audio.chroma import (DeepChromaProcessor, CLPChroma,
+                                  PitchClassProfile, HarmonicPitchClassProfile)
+from madmom.audio.filters import (PitchClassProfileFilterbank,
+                                  HarmonicPitchClassProfileFilterbank)
+from madmom.audio.spectrogram import Spectrogram
 from madmom.audio.signal import Signal
 from madmom.features import Activations
 from . import AUDIO_PATH, ACTIVATIONS_PATH
@@ -95,3 +100,16 @@ class TestCLPChromaClass(unittest.TestCase):
         tar = np.array([[0.22728066, 0.42691203], [0.23012684, 0.49625964],
                         [0.20832211, 0.53284996], [0.21247771, 0.49591485]])
         self.assertTrue(np.allclose(self.clp_10[2:6, 7:9], tar, rtol=2e-02))
+
+
+@pytest.mark.parametrize('profile, filterbank', [
+    (PitchClassProfile, PitchClassProfileFilterbank),
+    (HarmonicPitchClassProfile, HarmonicPitchClassProfileFilterbank)])
+def test_pitch_class_filterbank_instance(profile, filterbank):
+    spectrogram = Spectrogram(sample_file)
+    parameters = dict(num_classes=24, fmin=80, fmax=7000, fref=442)
+    bank = filterbank(spectrogram.bin_frequencies, **parameters)
+    expected = profile(spectrogram, filterbank=filterbank, **parameters)
+    result = profile(spectrogram, filterbank=bank)
+    assert result.filterbank is bank
+    np.testing.assert_array_equal(result, expected)

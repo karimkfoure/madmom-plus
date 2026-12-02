@@ -9,6 +9,8 @@ This module contains all cepstrogram related functionality.
 
 from __future__ import absolute_import, division, print_function
 
+import inspect
+
 import numpy as np
 from scipy.fftpack import dct
 
@@ -204,7 +206,7 @@ class MFCC(Cepstrogram):
             spectrogram = Spectrogram(spectrogram.stft)
 
         # instantiate a Filterbank if needed
-        if issubclass(filterbank, Filterbank):
+        if inspect.isclass(filterbank) and issubclass(filterbank, Filterbank):
             # create a filterbank of the given type
             filterbank = filterbank(spectrogram.bin_frequencies,
                                     num_bands=num_bands, fmin=fmin, fmax=fmax,

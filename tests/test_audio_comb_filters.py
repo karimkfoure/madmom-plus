@@ -75,6 +75,19 @@ class TestFeedBackwardFilterFunction(unittest.TestCase):
         result = feed_backward_comb_filter(sig_2d, 3, 0.5)
         self.assertTrue(np.allclose(result, res_2d_bw_3))
 
+    def test_column_counts(self):
+        for columns in (0, 1, 2, 3):
+            for tau in (1, 3):
+                with self.subTest(columns=columns, tau=tau):
+                    signal = np.arange(8 * columns, dtype=float).reshape(
+                        8, columns) + 1
+                    expected = np.empty_like(signal)
+                    for column in range(columns):
+                        expected[:, column] = feed_backward_comb_filter(
+                            signal[:, column], tau, 0.5)
+                    actual = feed_backward_comb_filter(signal, tau, 0.5)
+                    np.testing.assert_array_equal(actual, expected)
+
 
 # test other stuff
 class TestCombFilterFunction(unittest.TestCase):

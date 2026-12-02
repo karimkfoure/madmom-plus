@@ -2,7 +2,7 @@
 # cython: embedsignature=True
 """
 This module contains the speed crucial Viterbi functionality for the
-CRFBeatDetector plus some functions computing the distributions and
+CRFBeatDetector [1]_ plus some functions computing the distributions and
 normalisation factors.
 
 References
@@ -23,7 +23,7 @@ from scipy.ndimage import correlate1d
 cimport numpy as np
 cimport cython
 
-from libc.math cimport INFINITY
+from libc.math cimport INFINITY, isfinite
 
 
 def initial_distribution(num_states, interval):
@@ -124,6 +124,10 @@ def best_sequence(activations, interval, interval_sigma):
         Log probability of the beat sequence.
 
     """
+    if interval <= 0:
+        raise ValueError('interval must be positive')
+    if activations.shape[0] < interval:
+        return np.empty(0, dtype=int), -INFINITY
     init = initial_distribution(activations.shape[0],
                                     interval)
     trans = transition_distribution(interval, interval_sigma)
@@ -175,19 +179,25 @@ def viterbi(float [::1] pi, float[::1] transition, float[::1] norm_factor,
     # number of transitions
     cdef int num_tr = transition.shape[0]
     # number of beat variables
-    cdef int num_x = num_st / tau
+    cdef int num_x
+    if tau <= 0:
+        raise ValueError('tau must be positive')
+    num_x = num_st / tau
+    if num_x == 0:
+        return np.empty(0, dtype=int), -INFINITY
 
     # current viterbi variables
     cdef float [::1] v_c = np.empty(num_st, dtype=np.float32)
     # previous viterbi variables. will be initialized with prior (first beat)
     cdef float [::1] v_p = np.empty(num_st, dtype=np.float32)
     # back-tracking pointers;
-    cdef long [:, ::1] bps = np.empty((num_x - 1, num_st), dtype=int)
+    cdef np.intp_t [:, ::1] bps = np.full((num_x - 1, num_st), -1,
+                                         dtype=np.intp)
     # back tracked path, a.k.a. path sequence
-    cdef long [::1] path = np.empty(num_x, dtype=int)
+    cdef np.intp_t [::1] path = np.empty(num_x, dtype=np.intp)
 
     # counters etc.
-    cdef int k, i, j, next_state
+    cdef int k, i, j, next_state = -1
     cdef double new_prob, path_prob
 
     # init first beat
@@ -228,14 +238,18 @@ def viterbi(float [::1] pi, float[::1] transition, float[::1] norm_factor,
         # subtract the norm factor because they shouldn't have been added
         # for the last random variable
         v_p[i] -= norm_factor[i]
-        if v_p[i] > path_prob:
+        if isfinite(v_p[i]) and v_p[i] > path_prob:
             next_state = i
             path_prob = v_p[i]
+    if next_state < 0:
+        return np.empty(0, dtype=int), -INFINITY
     path[num_x - 1] = next_state
 
     # track the path backwards
     for i in range(num_x - 2, -1, -1):
         next_state = bps[i, next_state]
+        if next_state < 0 or next_state >= num_st:
+            return np.empty(0, dtype=int), -INFINITY
         path[i] = next_state
 
     # return the best sequence and its log probability

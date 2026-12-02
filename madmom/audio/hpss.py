@@ -106,8 +106,12 @@ class HarmonicPercussiveSourceSeparation(Processor):
             harmonic_slice_ = harmonic_slice ** p
             percussive_slice_ = percussive_slice ** p
             slice_sum_ = harmonic_slice_ + percussive_slice_
-            harmonic_mask = harmonic_slice_ / slice_sum_
-            percussive_mask = percussive_slice_ / slice_sum_
+            harmonic_mask = np.divide(harmonic_slice_, slice_sum_,
+                                      out=np.zeros_like(harmonic_slice_),
+                                      where=slice_sum_ != 0)
+            percussive_mask = np.divide(percussive_slice_, slice_sum_,
+                                        out=np.zeros_like(percussive_slice_),
+                                        where=slice_sum_ != 0)
         # return the masks
         return harmonic_mask, percussive_mask
 

@@ -9,6 +9,7 @@ Madmom-plus documentation
    introduction
    installation
    compatibility
+   native
    usage
    tutorial
    development

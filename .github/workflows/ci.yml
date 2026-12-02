@@ -5,20 +5,31 @@ on: [push]
 jobs:
   build:
 
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.os }}
+    # A hung multiprocessing test must fail the job, not hold the runner for
+    # the 6 h default.
+    timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
-        python-version: ["3.9", "3.10", "3.11", "3.12", "3.13", "3.14"]
+        os: ["ubuntu-latest"]
+        python-version: ["3.10", "3.11", "3.12", "3.13", "3.14"]
         numpy-version: ["2.*"]
         include:
-          - python-version: "3.9"
+          # setup-python has no Python 3.9 build for ubuntu-latest (Ubuntu
+          # 26.04). Keep the declared python_requires floor and the oldest
+          # supported NumPy tested on the last image that provides it.
+          - os: "ubuntu-24.04"
+            python-version: "3.9"
+            numpy-version: "2.*"
+          - os: "ubuntu-24.04"
+            python-version: "3.9"
             numpy-version: "1.23.5"
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Set up Python ${{ matrix.python-version }}
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: ${{ matrix.python-version }}
           cache: 'pip'  # caching pip dependencies

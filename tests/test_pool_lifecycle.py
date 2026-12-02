@@ -49,14 +49,16 @@ def test_repeated_parallel_calls_release_workers(monkeypatch):
     assert len(workers) == 8
 
 
-def raise_decode_error(_):
-    raise RuntimeError('decoding failed')
-
-
 def test_parallel_exception_releases_workers(monkeypatch):
     workers = track_pools(monkeypatch)
-    monkeypatch.setattr(downbeats, '_process_dbn', raise_decode_error)
-    with pytest.raises(RuntimeError, match='decoding failed'):
+    # Workers receive the decoder by reference. With the 'forkserver' or
+    # 'spawn' start methods (the Linux default since Python 3.14), a worker
+    # must import it, and a function from this test module is not importable
+    # under --import-mode=importlib. A worker that cannot unpickle its task
+    # dies and Pool.map then waits forever, so use a builtin that fails on
+    # the work tuple instead.
+    monkeypatch.setattr(downbeats, '_process_dbn', int)
+    with pytest.raises(TypeError, match="not 'tuple'"):
         processor(num_threads=2)(activations())
     assert len(workers) == 2
     assert all(not worker.is_alive() for worker in workers)

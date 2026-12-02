@@ -20,7 +20,7 @@
   <text x="24" y="81" class="sans" font-size="13" font-weight="600" fill="#e2e8f0">Python &amp; OS</text>
   <text x="176" y="81" class="sans" font-size="13" fill="#94a3b8">Breaks on Py 3.10+ &amp; NumPy 2</text>
   <text x="424" y="81" class="sans" font-size="14" font-weight="700" fill="#38bdf8">→</text>
-  <text x="458" y="81" class="sans" font-size="13" font-weight="600" fill="#f8fafc">Python 3.11–3.14, NumPy 2, Linux &amp; Apple Silicon</text>
+  <text x="458" y="81" class="sans" font-size="13" font-weight="600" fill="#f8fafc">Python 3.11–3.15, NumPy 2, Linux &amp; Apple Silicon</text>
   <line x1="20" y1="98" x2="820" y2="98" stroke="#1e293b" stroke-width="1"/>
 
   <!-- Row 2: Speed & RAM -->

@@ -10,6 +10,7 @@ This module contains beat tracking related functionality.
 from __future__ import absolute_import, division, print_function
 
 import sys
+from operator import index
 
 import numpy as np
 
@@ -307,9 +308,9 @@ def detect_beats(activations, interval, look_aside=0.2):
     activations : numpy array
         Beat activations.
     interval : int
-        Look for the next beat each `interval` frames.
+        Positive integer number of frames between expected beats.
     look_aside : float
-        Look this fraction of the `interval` to each side to detect the beats.
+        Fraction of the interval to search on each side, in [0, 1).
 
     Returns
     -------
@@ -329,56 +330,45 @@ def detect_beats(activations, interval, look_aside=0.2):
            Effects (DAFx), 2011.
 
     """
-    # TODO: make this faster!
-    sys.setrecursionlimit(len(activations))
-    # always look at least 1 frame to each side
-    frames_look_aside = max(1, int(interval * look_aside))
+    try:
+        interval = index(interval)
+    except TypeError as exc:
+        raise ValueError('interval must be a positive integer') from exc
+    if interval <= 0:
+        raise ValueError('interval must be a positive integer')
+    if not 0 <= look_aside < 1:
+        raise ValueError('look_aside must be in [0, 1)')
+    if not len(activations):
+        return np.empty(0, dtype=int)
+    # The search needs at most one signal length on either side.
+    frames_look_aside = max(1, min(len(activations), int(interval * look_aside)))
     win = np.hamming(2 * frames_look_aside)
 
-    # list to be filled with beat positions from inside the recursive function
-    positions = []
-
-    def recursive(position):
-        """
-        Recursively detect the next beat.
-
-        Parameters
-        ----------
-        position : int
-            Start at this position.
-
-        """
-        # detect the nearest beat around the actual position
-        act = signal_frame(activations, position, frames_look_aside * 2, 1)
-        # apply a filtering window to prefer beats closer to the centre
-        act = np.multiply(act, win)
-        # search max
-        if np.argmax(act) > 0:
-            # maximum found, take that position
-            position = np.argmax(act) + position - frames_look_aside
-        # add the found position
-        positions.append(position)
-        # go to the next beat, until end is reached
-        if position + interval < len(activations):
-            recursive(position + interval)
-        else:
-            return
+    def sequence(position):
+        positions = []
+        while position < len(activations):
+            # detect the nearest beat around the actual position
+            act = signal_frame(activations, position,
+                               frames_look_aside * 2, 1)
+            # apply a filtering window to prefer beats closer to the centre
+            act = np.multiply(act, win)
+            maximum = int(np.argmax(act))
+            if maximum > 0:
+                position += maximum - frames_look_aside
+            position = min(max(0, position), len(activations) - 1)
+            positions.append(position)
+            position += interval
+        return positions
 
     # calculate the beats for each start position (up to the interval length)
-    sums = np.zeros(interval)
-    for i in range(interval):
-        positions = []
-        # detect the beats for this start position
-        recursive(i)
-        # calculate the sum of the activations at the beat positions
+    sums = np.zeros(min(interval, len(activations)))
+    for i in range(len(sums)):
+        positions = sequence(i)
         sums[i] = np.sum(activations[positions])
     # take the winning start position
-    start_position = np.argmax(sums)
-    # and calc the beats for this start position
-    positions = []
-    recursive(start_position)
+    start_position = int(np.argmax(sums))
     # return indices
-    return np.array(positions)
+    return np.array(sequence(start_position))
 
 
 # classes for detecting/tracking of beat inside a beat activation function
@@ -479,6 +469,9 @@ class BeatTrackingProcessor(Processor):
             Detected beat positions [seconds].
 
         """
+        num_frames = len(activations)
+        if not num_frames:
+            return np.empty(0)
         # smooth activations
         act_smooth = int(self.fps * self.tempo_estimator.act_smooth)
         activations = smooth_signal(activations, act_smooth)
@@ -521,8 +514,9 @@ class BeatTrackingProcessor(Processor):
 
         # convert detected beats to a list of timestamps
         detections = np.array(detections) / float(self.fps)
-        # remove beats with negative times and return them
-        return detections[np.searchsorted(detections, 0):]
+        # remove beats outside the activation range and return them
+        return detections[(detections >= 0) &
+                          (detections < num_frames / float(self.fps))]
 
     @staticmethod
     def add_arguments(parser, look_aside=LOOK_ASIDE,
@@ -751,8 +745,13 @@ class CRFBeatDetectionProcessor(BeatTrackingProcessor):
 
         """
         import itertools as it
+        if not len(activations):
+            return np.empty(0)
         # estimate the tempo
         tempi = self.tempo_estimator.process(activations)
+        tempi = tempi[np.isfinite(tempi[:, 0]) & (tempi[:, 0] > 0)]
+        if not len(tempi):
+            return np.empty(0)
         intervals = self.fps * 60. / tempi[:, 0]
 
         # compute possible intervals
@@ -768,7 +767,10 @@ class CRFBeatDetectionProcessor(BeatTrackingProcessor):
 
         # sort and start from the greatest interval
         possible_intervals.sort()
-        possible_intervals = [int(i) for i in possible_intervals[::-1]]
+        possible_intervals = [int(i) for i in possible_intervals[::-1]
+                              if np.isfinite(i) and i >= 1]
+        if not possible_intervals:
+            return np.empty(0)
 
         # smooth activations
         act_smooth = int(self.fps * self.tempo_estimator.act_smooth)
@@ -780,6 +782,10 @@ class CRFBeatDetectionProcessor(BeatTrackingProcessor):
         results = list(self.map(
             _process_crf, zip(it.repeat(contiguous_act), possible_intervals,
                               it.repeat(self.interval_sigma))))
+
+        results = [r for r in results if len(r[0]) and np.isfinite(r[1])]
+        if not results:
+            return np.empty(0)
 
         # normalize their probabilities
         normalized_seq_probabilities = np.array([r[1] / r[0].shape[0]

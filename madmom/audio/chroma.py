@@ -9,6 +9,7 @@ This module contains chroma related functionality.
 
 from __future__ import absolute_import, division, print_function
 
+import inspect
 import warnings
 
 import numpy as np
@@ -82,7 +83,7 @@ class PitchClassProfile(FilteredSpectrogram):
             fref = spectrogram.tuning_frequency()
 
         # set filterbank
-        if issubclass(filterbank, Filterbank):
+        if inspect.isclass(filterbank) and issubclass(filterbank, Filterbank):
             filterbank = filterbank(spectrogram.bin_frequencies,
                                     num_classes=num_classes, fmin=fmin,
                                     fmax=fmax, fref=fref)
@@ -169,7 +170,7 @@ class HarmonicPitchClassProfile(PitchClassProfile):
             fref = spectrogram.tuning_frequency()
 
         # set filterbank
-        if issubclass(filterbank, Filterbank):
+        if inspect.isclass(filterbank) and issubclass(filterbank, Filterbank):
             filterbank = filterbank(spectrogram.bin_frequencies,
                                     num_classes=num_classes, fmin=fmin,
                                     fmax=fmax, fref=fref, window=window)

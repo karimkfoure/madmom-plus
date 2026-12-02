@@ -451,6 +451,19 @@ class TestTCNTempoHistogramProcessorClass(unittest.TestCase):
         self.assertTrue(np.allclose(np.mean(hist), 0.0041492814))
         self.assertTrue(np.allclose(np.median(hist), 7.891e-06))
 
+    def test_range_boundaries(self):
+        for minimum, maximum in [(40, 299), (40, 300), (40, 500),
+                                 (300, 400), (500, 600)]:
+            with self.subTest(minimum=minimum, maximum=maximum):
+                processor = TCNTempoHistogramProcessor(
+                    min_bpm=minimum, max_bpm=maximum)
+                histogram, tempi = processor(self.act)
+                expected = np.arange(len(self.act))
+                expected = expected[(expected >= minimum) &
+                                    (expected <= maximum)]
+                np.testing.assert_array_equal(tempi, expected)
+                np.testing.assert_array_equal(histogram, self.act[expected])
+
     def test_tempo(self):
         tempo_processor = TempoEstimationProcessor(
             histogram_processor=self.processor, act_smooth=None)

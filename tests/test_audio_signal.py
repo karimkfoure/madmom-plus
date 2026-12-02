@@ -1442,3 +1442,25 @@ class TestFramedSignalProcessorClass(unittest.TestCase):
 # clean up
 def teardown_module():
     os.unlink(tmp_file)
+
+
+def test_stream_frames_from_capture_bytes_are_writable(monkeypatch):
+    from types import SimpleNamespace
+    from unittest.mock import Mock
+
+    for hop in (2, 4):
+        samples = np.arange(1, 2 * hop + 1, dtype=np.float32) / 10
+        pa = Mock()
+        pa.open.return_value.read.side_effect = [
+            block.tobytes() for block in samples.reshape(2, hop)
+        ]
+        monkeypatch.setitem(sys.modules, 'pyaudio', SimpleNamespace(
+            PyAudio=lambda: pa, paFloat32=1, paComplete=2, paContinue=3))
+        stream = Stream(sample_rate=44100, frame_size=4, hop_size=hop, fps=None)
+        first, second = next(stream), next(stream)
+        np.testing.assert_array_equal(first[-hop:], samples[:hop])
+        np.testing.assert_array_equal(second, samples[-4:])
+        assert first.flags.writeable
+        assert second.flags.writeable
+        second[-1] = 0
+        assert first[-1] == samples[hop - 1]

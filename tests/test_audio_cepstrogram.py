@@ -48,3 +48,11 @@ def test_mfcc_recalculates_processed_spectrogram(scaling):
     with pytest.warns(UserWarning, match='filtered or scaled already'):
         result = MFCC(inputs[scaling])
     np.testing.assert_allclose(result, MFCC(spectrogram))
+
+
+def test_mfcc_filterbank_instance():
+    spectrogram = Spectrogram(join(AUDIO_PATH, 'sample.wav'))
+    expected = MFCC(spectrogram, num_bands=20, fmin=80, fmax=8000)
+    result = MFCC(spectrogram, filterbank=expected.filterbank)
+    assert result.filterbank is expected.filterbank
+    np.testing.assert_array_equal(result, expected)

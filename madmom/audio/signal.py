@@ -1405,7 +1405,8 @@ class Stream(object):
     num_channels : int, optional
         Number of channels.
     dtype : numpy dtype, optional
-        Data type for the signal.
+        Data type for the signal. Integer samples use the full dtype range,
+        with clipping and rounding to the nearest even integer.
     frame_size : int, optional
         Size of one frame [samples].
     hop_size : int, optional
@@ -1455,8 +1456,11 @@ class Stream(object):
                                    input_device_index=self.stream_input_device,
                                    start=True)
         # create a buffer
-        self.buffer = BufferProcessor(init=np.zeros(self.frame_size,
-                                                   dtype=self.dtype))
+        buffer_shape = (self.frame_size,)
+        if self.num_channels != 1:
+            buffer_shape += (self.num_channels,)
+        self.buffer = BufferProcessor(init=np.zeros(buffer_shape,
+                                                   dtype=np.float32))
         # frame index counter
         self.frame_idx = 0
         # PyAudio flags
@@ -1470,9 +1474,27 @@ class Stream(object):
         # get the desired number of samples (block until all are present)
         data = self.stream.read(self.hop_size, exception_on_overflow=False)
         # convert it to a numpy array
-        data = np.frombuffer(data, dtype='float32').astype(self.dtype, copy=False)
+        data = np.frombuffer(data, dtype='float32')
+        if self.num_channels != 1:
+            data = data.reshape((-1, self.num_channels))
         # buffer the data (i.e. append hop_size samples and rotate)
         data = self.buffer(data)
+        if np.issubdtype(self.dtype, np.integer):
+            limits = np.iinfo(self.dtype)
+            scale = (limits.max - limits.min + 1) / 2.
+            data = np.rint(data.astype(np.float64) * scale)
+            if limits.min == 0:
+                data += scale
+            lower = data <= limits.min
+            upper = data >= limits.max
+            # Avoid casting rounded endpoints outside the integer range.
+            data = np.where(lower | upper, 0, data).astype(self.dtype)
+            data[lower] = limits.min
+            data[upper] = limits.max
+        else:
+            data = data.astype(self.dtype, copy=False)
+            if not data.flags.writeable:
+                data = data.copy()
         # wrap the last frame_size samples as a Signal
         # TODO: check float / int hop size; theoretically a float hop size
         #       can be accomplished by making the buffer N samples bigger and
@@ -1499,6 +1521,6 @@ class Stream(object):
     def shape(self):
         """Shape of the Stream (None, frame_size[, num_channels])."""
         shape = None, self.frame_size
-        if self.signal.num_channels != 1:
-            shape += (self.signal.num_channels,)
+        if self.num_channels != 1:
+            shape += (self.num_channels,)
         return shape

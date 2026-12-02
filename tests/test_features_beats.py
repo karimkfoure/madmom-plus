@@ -173,3 +173,25 @@ class TestDBNBeatTrackingProcessorClass(unittest.TestCase):
         # beat activation which leads to an empty path
         act = np.array([0, 1, 0, 1, 0, 1])
         self.assertTrue(np.allclose(self.processor(act), []))
+
+
+def test_detect_beats_validates_search_range_and_advances():
+    import pytest
+
+    activations = np.tile([0.0, 1.0, 0.5], 8)
+    for interval in (0, -1, 1.5):
+        with pytest.raises(ValueError, match='interval'):
+            detect_beats(activations, interval)
+    for look_aside in (-0.1, 1, np.inf, np.nan):
+        with pytest.raises(ValueError, match='look_aside'):
+            detect_beats(activations, 3, look_aside)
+    for interval in (1, 2, 3, 30):
+        beats = detect_beats(activations, interval, look_aside=0.99)
+        assert np.all(np.diff(beats) > 0)
+        assert 0 <= beats[0] <= beats[-1] < len(activations)
+
+
+def test_detect_beats_large_interval_keeps_winning_offset():
+    activations = np.array([0., 0., 1., 0.])
+    np.testing.assert_array_equal(
+        detect_beats(activations, np.iinfo(np.int64).max, look_aside=0), [2])

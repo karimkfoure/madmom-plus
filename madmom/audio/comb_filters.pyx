@@ -131,7 +131,7 @@ def _feed_backward_comb_filter_2d(np.ndarray[np.float64_t, ndim=2] signal,
     cdef np.ndarray[np.float64_t, ndim=2] y = signal.copy()
     cdef unsigned int d, n
     # loop over the dimensions
-    for d in range(2):
+    for d in range(signal.shape[1]):
         # loop over the complete signal
         for n in range(tau, len(signal)):
             # add a delayed version of the output signal

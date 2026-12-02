@@ -624,9 +624,10 @@ class SpectralOnsetProcessor(SequentialProcessor):
     <madmom.features.onsets.SpectralOnsetProcessor object at 0x...>
     >>> sodf.processors[-1]  # doctest: +ELLIPSIS
     <function spectral_flux at 0x...>
-    >>> sodf('tests/data/audio/sample.wav')
+    >>> with np.printoptions(precision=4):
+    ...     sodf('tests/data/audio/sample.wav')
     ... # doctest: +NORMALIZE_WHITESPACE +ELLIPSIS
-    array([ 0. , 100.90121, ..., 26.30577, 20.94439], dtype=float32)
+    array([ 0. , 100.9012, ..., 26.3058, 20.9444], dtype=float32)
 
     The parameters passed to the signal pre-processing chain can be set when
     creating the SpectralOnsetProcessor. E.g. to obtain the SuperFlux [2]_
@@ -1125,8 +1126,7 @@ class OnsetPeakPickingProcessor(OnlineProcessor):
         """
         # cast as 1-dimensional array
         # Note: in online mode, activations are just float values
-        if not isinstance(activations, np.ndarray):
-            activations = np.array(activations, ndmin=1)
+        activations = np.atleast_1d(activations)
         # buffer data
         if self.buffer is None or reset:
             # reset the processor

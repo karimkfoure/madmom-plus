@@ -69,7 +69,7 @@ class HarmonicPercussiveSourceSeparation(Processor):
             Percussive slice.
 
         """
-        from scipy.ndimage.filters import median_filter
+        from scipy.ndimage import median_filter
         # compute the harmonic and percussive slices
         harmonic_slice = median_filter(data, self.harmonic_filter)
         percussive_slice = median_filter(data, self.percussive_filter)
@@ -128,18 +128,13 @@ class HarmonicPercussiveSourceSeparation(Processor):
             Percussive components.
 
         """
-        from .spectrogram import Spectrogram
-        # data must be in the right format
-        if isinstance(data, Spectrogram):
-            # use the magnitude spectrogram of the Spectrogram
-            spectrogram = data.spec
         # compute the harmonic and percussive slices
-        slices = self.slices(spectrogram)
+        slices = self.slices(data)
         # compute the corresponding masks
         harmonic_mask, percussive_mask = self.masks(*slices)
         # filter the data
-        harmonic = spectrogram * harmonic_mask
-        percussive = spectrogram * percussive_mask
+        harmonic = data * harmonic_mask
+        percussive = data * percussive_mask
         # and return it
         return harmonic, percussive
 

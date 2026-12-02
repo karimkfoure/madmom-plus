@@ -13,7 +13,8 @@ import numpy as np
 from scipy.fftpack import dct
 
 from .filters import MelFilterbank
-from .spectrogram import Spectrogram
+from .spectrogram import (Spectrogram, FilteredSpectrogram,
+                          LogarithmicSpectrogram)
 from ..processors import Processor
 
 
@@ -195,9 +196,8 @@ class MFCC(Cepstrogram):
             spectrogram = Spectrogram(spectrogram, **kwargs)
 
         # recalculate the spec if it is filtered or scaled already
-        if (spectrogram.filterbank is not None or
-                spectrogram.mul is not None or
-                spectrogram.add is not None):
+        if isinstance(spectrogram, (FilteredSpectrogram,
+                                    LogarithmicSpectrogram)):
             import warnings
             warnings.warn('Spectrogram was filtered or scaled already, redo '
                           'calculation!')

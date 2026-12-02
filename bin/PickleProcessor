@@ -8,9 +8,8 @@ PickleProcessor.
 from __future__ import absolute_import, division, print_function
 
 import argparse
-import pickle
 
-from madmom.processors import io_arguments
+from madmom.processors import Processor, io_arguments
 
 
 def main():
@@ -41,7 +40,7 @@ def main():
     kwargs = vars(args)
 
     # create a processor
-    processor = pickle.load(kwargs.pop('processor'))
+    processor = Processor.load(kwargs.pop('processor'))
     # and call the processing function
     args.func(processor, **kwargs)
 

@@ -291,6 +291,16 @@ class TestOnsetPeakPickingProcessorClass(unittest.TestCase):
              for f in sample_rnn_act])
         self.assertTrue(np.allclose(onsets_2, self.sample_rnn_result))
 
+    def test_process_online_scalar_array(self):
+        for _ in range(2):
+            self.online_processor.reset()
+            onsets = np.hstack([
+                self.online_processor(np.array(frame), reset=False)
+                for frame in sample_rnn_act])
+            np.testing.assert_allclose(onsets, self.sample_rnn_result)
+            self.assertEqual(self.online_processor.counter,
+                             len(sample_rnn_act))
+
     def test_delay(self):
         self.processor.delay = 1
         onsets = self.processor(sample_superflux_act)

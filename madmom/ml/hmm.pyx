@@ -5,13 +5,11 @@ This module contains Hidden Markov Model (HMM) functionality.
 
 Notes
 -----
-If you want to change this module and use it interactively, use pyximport.
+If you want to change this module and use it interactively, use pyximport::
 
->>> import pyximport
->>> pyximport.install(reload_support=True,
-...                   setup_args={'include_dirs': np.get_include()})
-... # doctest: +ELLIPSIS
-(None, <pyximport.pyximport.PyxImporter object at 0x...>)
+    import pyximport
+    pyximport.install(reload_support=True,
+                      setup_args={'include_dirs': np.get_include()})
 """
 
 from __future__ import absolute_import, division, print_function
@@ -23,7 +21,7 @@ cimport numpy as np
 cimport cython
 np.import_array()
 
-from numpy.math cimport INFINITY
+from libc.math cimport INFINITY
 
 
 ctypedef np.uint32_t uint32_t

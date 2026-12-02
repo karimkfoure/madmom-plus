@@ -100,9 +100,21 @@ Export the beat model once with ``madmom.native.export_model("online.bin")``, th
 Quick install
 =============
 
-- **Requirements:** Python 3.9–3.14, C/C++17 compilers, Python headers, and FFmpeg for non-WAV files.
-- **Models:** Clone with ``--recursive`` so Git downloads the 92 pretrained models.
-- **Clean environment:** Do not install ``madmom`` and ``madmom-plus`` together (both provide ``import madmom``).
+Do not install ``madmom`` and ``madmom-plus`` in the same environment (both provide ``import madmom``). Install FFmpeg if you read non-WAV audio files.
+
+**Pre-built Linux x86-64 wheel** (glibc ≥ 2.38, includes all 92 models — replace ``cp314`` with ``cp311``, ``cp312``, or ``cp313``):
+
+.. code-block:: sh
+
+    pip install https://github.com/karimkfoure/madmom-plus/releases/download/v0.18.0/madmom_plus-0.18.0-cp314-cp314-linux_x86_64.whl
+
+**Any OS (Python 3.9–3.14) from the release archive** (includes all 92 models; requires C/C++17 compilers and Python headers):
+
+.. code-block:: sh
+
+    pip install https://github.com/karimkfoure/madmom-plus/releases/download/v0.18.0/madmom_plus-0.18.0.tar.gz
+
+**From Git for development** (clone with ``--recursive`` for the 92-model submodule):
 
 .. code-block:: sh
 
@@ -125,6 +137,7 @@ Limits and guarantees
 Documentation
 =============
 
+- `Online documentation (GitHub Pages) <https://karimkfoure.github.io/madmom-plus/>`_
 - `Compatibility and source credits <docs/compatibility.rst>`_
 - `Native online beat core and C API <docs/native.rst>`_
 - `Live downbeat tracking and meter priors <docs/online-processing.rst>`_

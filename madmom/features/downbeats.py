@@ -25,6 +25,9 @@ from ..ml.hmm import HiddenMarkovModel
 from ..processors import ParallelProcessor, Processor, SequentialProcessor
 from ..utils import string_types
 
+from .downbeats_window import (BarPhaseVotingProcessor,
+                               WindowedDownBeatTrackingProcessor)
+
 
 # downbeat tracking, i.e. track beats and downbeats directly from signal
 class RNNDownBeatProcessor(SequentialProcessor):
@@ -119,6 +122,41 @@ def _process_dbn(process_tuple):
     return process_tuple[0].viterbi(process_tuple[1])
 
 
+def _normalise_meter_weights(weights, num_meters):
+    """Validate and normalise a vector of non-negative meter weights."""
+    if num_meters < 1:
+        raise ValueError('At least one meter is required.')
+    if weights is None:
+        weights = np.ones(num_meters)
+    try:
+        raw = np.asarray(weights)
+        if not np.isrealobj(raw):
+            raise ValueError('Meter weights must be real numbers.')
+        weights = np.array(raw, dtype=float, copy=True)
+    except (TypeError, ValueError, OverflowError) as error:
+        raise ValueError(
+            'beats_per_bar_weights must be a finite, '
+            'non-negative vector with one value per meter.') from error
+    if (weights.ndim != 1 or len(weights) != num_meters or
+            not np.all(np.isfinite(weights)) or np.any(weights < 0) or
+            not np.any(weights > 0)):
+        raise ValueError('beats_per_bar_weights must be a finite, '
+                         'non-negative vector with one value per meter '
+                         'and a positive sum.')
+    positive = weights > 0
+    log_weights = np.full(num_meters, -np.inf)
+    log_weights[positive] = np.log(weights[positive])
+    with np.errstate(under='ignore'):
+        log_weights[positive] -= np.logaddexp.reduce(log_weights[positive])
+        # Scale before summing to avoid overflow with finite weights.
+        weights /= np.max(weights)
+        weights /= np.sum(weights)
+    # Keep explicit-zero edits distinguishable from unrepresentable odds.
+    weights[positive] = np.maximum(weights[positive],
+                                   np.finfo(float).smallest_subnormal)
+    return weights, log_weights
+
+
 class DBNDownBeatTrackingProcessor(Processor):
     """
     Downbeat tracking with RNNs and a dynamic Bayesian network (DBN)
@@ -154,6 +192,10 @@ class DBNDownBeatTrackingProcessor(Processor):
         (down-)beat activation function).
     fps : float, optional
         Frames per second.
+    beats_per_bar_weights : list or numpy array, optional
+        Non-negative meter prior weights, in the order of `beats_per_bar`.
+        Values are normalised to sum to one. Zero excludes a meter. The
+        default gives equal weights and preserves unweighted decoding.
     pool : multiprocessing.pool.Pool, optional
         Caller-owned worker pool. The processor does not close this pool.
         Without a supplied pool, parallel workers are created for each
@@ -205,11 +247,14 @@ class DBNDownBeatTrackingProcessor(Processor):
     def __init__(self, beats_per_bar, min_bpm=MIN_BPM, max_bpm=MAX_BPM,
                  num_tempi=NUM_TEMPI, transition_lambda=TRANSITION_LAMBDA,
                  observation_lambda=OBSERVATION_LAMBDA, threshold=THRESHOLD,
-                 correct=CORRECT, fps=None, *, pool=None, **kwargs):
+                 correct=CORRECT, fps=None, *, beats_per_bar_weights=None,
+                 pool=None, **kwargs):
         # pylint: disable=unused-argument
         # pylint: disable=no-name-in-module
         # expand arguments to arrays
         beats_per_bar = np.array(beats_per_bar, ndmin=1)
+        meter_weights, log_weights = _normalise_meter_weights(
+            beats_per_bar_weights, len(beats_per_bar))
         min_bpm = np.array(min_bpm, ndmin=1)
         max_bpm = np.array(max_bpm, ndmin=1)
         num_tempi = np.array(num_tempi, ndmin=1)
@@ -250,6 +295,8 @@ class DBNDownBeatTrackingProcessor(Processor):
             self.hmms.append(HiddenMarkovModel(tm, om))
         # save variables
         self.beats_per_bar = beats_per_bar
+        self.beats_per_bar_weights = meter_weights
+        self._meter_prior = (meter_weights, meter_weights.copy(), log_weights)
         self.threshold = threshold
         self.correct = correct
         self.fps = fps
@@ -272,6 +319,16 @@ class DBNDownBeatTrackingProcessor(Processor):
         """
         # pylint: disable=arguments-differ
         import itertools as it
+        # Preserve exact log odds until the public weights change.
+        weights = getattr(self, 'beats_per_bar_weights', None)
+        prior = getattr(self, '_meter_prior', None)
+        if (prior is None or weights is not prior[0] or
+                not np.array_equal(weights, prior[1])):
+            _, log_weights = _normalise_meter_weights(
+                weights, len(self.hmms))
+            self._meter_prior = (weights, np.copy(weights), log_weights)
+        else:
+            log_weights = prior[2]
         # use only the activations > threshold (init offset to be added later)
         first = 0
         if self.threshold:
@@ -288,8 +345,14 @@ class DBNDownBeatTrackingProcessor(Processor):
                 results = list(pool.map(_process_dbn, work))
         else:
             results = list(self.map(_process_dbn, work))
-        # choose the best HMM (highest log probability)
-        best = np.argmax(list(r[1] for r in results))
+        # Equal weights preserve the original score comparison.
+        scores = np.array([result[1] for result in results], dtype=float)
+        allowed = np.flatnonzero(np.isfinite(log_weights))
+        if not np.all(log_weights == log_weights[0]):
+            scores = scores[allowed] + log_weights[allowed]
+            best = allowed[np.argmax(scores)]
+        else:
+            best = np.argmax(scores)
         # the best path through the state space
         path, _ = results[best]
         # the state space and observation model of the best HMM

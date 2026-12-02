@@ -21,7 +21,7 @@ algorithms, please see the `References`_ section.
 This fork keeps the ``madmom`` import and command-line programs. Install only one of ``madmom`` and ``madmom-plus`` in each environment because both provide the same import and commands.
 
 
-The `native core guide <docs/native.rst>`_ describes causal beat tracking in Python and C.
+The `native core guide <docs/native.rst>`_ describes causal beat tracking in Python and C. The `downbeat tracking guide <docs/online-processing.rst>`_ shows how to label beats within a bar as audio arrives.
 
 Documentation
 =============

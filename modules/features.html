@@ -1,0 +1,548 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>madmom.features &mdash; madmom-plus 0.17.0.dev1 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=be04d461"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="madmom.features.beats" href="features/beats.html" />
+    <link rel="prev" title="madmom.audio.hpss" href="audio/hpss.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            madmom-plus
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../compatibility.html">Compatibility and source credits</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../native.html">Native online beat core</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../online-processing.html">Downbeat tracking options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../usage.html">Usage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorial.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../development.html">Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../citation.html">Citation</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API Reference</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="audio.html">madmom.audio</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">madmom.features</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#notes">Notes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#madmom.features.Activations"><code class="docutils literal notranslate"><span class="pre">Activations</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#madmom.features.Activations.load"><code class="docutils literal notranslate"><span class="pre">Activations.load()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#madmom.features.Activations.save"><code class="docutils literal notranslate"><span class="pre">Activations.save()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#madmom.features.ActivationsProcessor"><code class="docutils literal notranslate"><span class="pre">ActivationsProcessor</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#madmom.features.ActivationsProcessor.process"><code class="docutils literal notranslate"><span class="pre">ActivationsProcessor.process()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#madmom.features.ActivationsProcessor.add_arguments"><code class="docutils literal notranslate"><span class="pre">ActivationsProcessor.add_arguments()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#submodules">Submodules</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="features/beats.html">madmom.features.beats</a></li>
+<li class="toctree-l3"><a class="reference internal" href="features/beats_crf.html">madmom.features.beats_crf</a></li>
+<li class="toctree-l3"><a class="reference internal" href="features/beats_hmm.html">madmom.features.beats_hmm</a></li>
+<li class="toctree-l3"><a class="reference internal" href="features/chords.html">madmom.features.chords</a></li>
+<li class="toctree-l3"><a class="reference internal" href="features/downbeats.html">madmom.features.downbeats</a></li>
+<li class="toctree-l3"><a class="reference internal" href="features/key.html">madmom.features.key</a></li>
+<li class="toctree-l3"><a class="reference internal" href="features/notes.html">madmom.features.notes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="features/notes_hmm.html">madmom.features.notes_hmm</a></li>
+<li class="toctree-l3"><a class="reference internal" href="features/onsets.html">madmom.features.onsets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="features/tempo.html">madmom.features.tempo</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="io.html">madmom.io</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ml.html">madmom.ml</a></li>
+<li class="toctree-l1"><a class="reference internal" href="utils.html">madmom.utils</a></li>
+<li class="toctree-l1"><a class="reference internal" href="processors.html">madmom.processors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="evaluation.html">madmom.evaluation</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">madmom-plus</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">madmom.features</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/modules/features.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-madmom.features">
+<span id="madmom-features"></span><h1>madmom.features<a class="headerlink" href="#module-madmom.features" title="Link to this heading"></a></h1>
+<p>This package includes high-level features. Your definition of “high” may
+vary, but we define high-level features as the ones you want to evaluate (e.g.
+onsets, beats, etc.). All lower-level features can be found the <cite>madmom.audio</cite>
+package.</p>
+<section id="notes">
+<h2>Notes<a class="headerlink" href="#notes" title="Link to this heading"></a></h2>
+<p>All features should be implemented as classes which inherit from Processor
+(or provide a XYZProcessor(Processor) variant). This way, multiple Processor
+objects can be chained/combined to achieve the wanted functionality.</p>
+</section>
+<dl class="py class">
+<dt class="sig sig-object py" id="madmom.features.Activations">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">madmom.features.</span></span><span class="sig-name descname"><span class="pre">Activations</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fps</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sep</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dtype</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;class</span> <span class="pre">'numpy.float32'&gt;</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.features.Activations" title="Link to this definition"></a></dt>
+<dd><p>The Activations class extends a numpy ndarray with a frame rate (fps)
+attribute.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>data</strong><span class="classifier">str, file handle or numpy array</span></dt><dd><p>Either file name/handle to read the data from or array.</p>
+</dd>
+<dt><strong>fps</strong><span class="classifier">float, optional</span></dt><dd><p>Frames per second (must be set if <cite>data</cite> is given as an array).</p>
+</dd>
+<dt><strong>sep</strong><span class="classifier">str, optional</span></dt><dd><p>Separator between activation values (if read from file).</p>
+</dd>
+<dt><strong>dtype</strong><span class="classifier">numpy dtype</span></dt><dd><p>Data-type the activations are stored/saved/kept.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Attributes<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>fps</strong><span class="classifier">float</span></dt><dd><p>Frames per second.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>If a filename or file handle is given, an undefined or empty separator
+means that the file should be treated as a numpy binary file.
+Only binary files can store the frame rate of the activations.
+Text files should not be used for anything else but manual inspection
+or I/O with other programs.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.features.Activations.load">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">load</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">infile</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fps</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sep</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.features.Activations.load" title="Link to this definition"></a></dt>
+<dd><p>Load the activations from a file.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>infile</strong><span class="classifier">str or file handle</span></dt><dd><p>Input file name or file handle.</p>
+</dd>
+<dt><strong>fps</strong><span class="classifier">float, optional</span></dt><dd><p>Frames per second; if set, it overwrites the saved frame rate.</p>
+</dd>
+<dt><strong>sep</strong><span class="classifier">str, optional</span></dt><dd><p>Separator between activation values.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><a class="reference internal" href="#madmom.features.Activations" title="madmom.features.Activations"><code class="xref py py-class docutils literal notranslate"><span class="pre">Activations</span></code></a> instance</dt><dd><p><a class="reference internal" href="#madmom.features.Activations" title="madmom.features.Activations"><code class="xref py py-class docutils literal notranslate"><span class="pre">Activations</span></code></a> instance.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>An undefined or empty separator means that the file should be treated
+as a numpy binary file.
+Only binary files can store the frame rate of the activations.
+Text files should not be used for anything else but manual inspection
+or I/O with other programs.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.features.Activations.save">
+<span class="sig-name descname"><span class="pre">save</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">outfile</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sep</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fmt</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'%.5f'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.features.Activations.save" title="Link to this definition"></a></dt>
+<dd><p>Save the activations to a file.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>outfile</strong><span class="classifier">str or file handle</span></dt><dd><p>Output file name or file handle.</p>
+</dd>
+<dt><strong>sep</strong><span class="classifier">str, optional</span></dt><dd><p>Separator between activation values if saved as text file.</p>
+</dd>
+<dt><strong>fmt</strong><span class="classifier">str, optional</span></dt><dd><p>Format of the values if saved as text file.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>An undefined or empty separator means that the file should be treated
+as a numpy binary file.
+Only binary files can store the frame rate of the activations.
+Text files should not be used for anything else but manual inspection
+or I/O with other programs.</p>
+<p>If the activations are a 1D array, its values are interpreted as
+features of a single time step, i.e. all values are printed in a single
+line. If you want each value to appear in an individual line, use ‘n’
+as a separator.</p>
+<p>If the activations are a 2D array, the first axis corresponds to the
+time dimension, i.e. the features are separated by <cite>sep</cite> and the time
+steps are printed in separate lines. If you like to swap the
+dimensions, please use the <cite>T</cite> attribute.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="madmom.features.ActivationsProcessor">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">madmom.features.</span></span><span class="sig-name descname"><span class="pre">ActivationsProcessor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mode</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fps</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sep</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.features.ActivationsProcessor" title="Link to this definition"></a></dt>
+<dd><p>ActivationsProcessor processes a file and returns an Activations instance.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>mode</strong><span class="classifier">{‘r’, ‘w’, ‘in’, ‘out’, ‘load’, ‘save’}</span></dt><dd><p>Mode of the Processor: read/write.</p>
+</dd>
+<dt><strong>fps</strong><span class="classifier">float, optional</span></dt><dd><p>Frame rate of the activations (if set, it overwrites the saved frame
+rate).</p>
+</dd>
+<dt><strong>sep</strong><span class="classifier">str, optional</span></dt><dd><p>Separator between activation values if saved as text file.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>An undefined or empty (“”) separator means that the file should be treated
+as a numpy binary file. Only binary files can store the frame rate of the
+activations.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.features.ActivationsProcessor.process">
+<span class="sig-name descname"><span class="pre">process</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.features.ActivationsProcessor.process" title="Link to this definition"></a></dt>
+<dd><p>Depending on the mode, either loads the data stored in the given file
+and returns it as an Activations instance or save the data to the given
+output.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>data</strong><span class="classifier">str, file handle or numpy array</span></dt><dd><p>Data or file to be loaded (if <cite>mode</cite> is ‘r’) or data to be saved
+to file (if <cite>mode</cite> is ‘w’).</p>
+</dd>
+<dt><strong>output</strong><span class="classifier">str or file handle, optional</span></dt><dd><p>output file (only in write-mode)</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><a class="reference internal" href="#madmom.features.Activations" title="madmom.features.Activations"><code class="xref py py-class docutils literal notranslate"><span class="pre">Activations</span></code></a> instance</dt><dd><p><a class="reference internal" href="#madmom.features.Activations" title="madmom.features.Activations"><code class="xref py py-class docutils literal notranslate"><span class="pre">Activations</span></code></a> instance (only in read-mode)</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.features.ActivationsProcessor.add_arguments">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">add_arguments</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parser</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.features.ActivationsProcessor.add_arguments" title="Link to this definition"></a></dt>
+<dd><p>Add options to save/load activations to an existing parser.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>parser</strong><span class="classifier">argparse parser instance</span></dt><dd><p>Existing argparse parser.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>parser_group</strong><span class="classifier">argparse argument group</span></dt><dd><p>Input/output argument parser group.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<section id="submodules">
+<h2>Submodules<a class="headerlink" href="#submodules" title="Link to this heading"></a></h2>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="features/beats.html">madmom.features.beats</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="features/beats.html#madmom.features.beats.RNNBeatProcessor"><code class="docutils literal notranslate"><span class="pre">RNNBeatProcessor</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="features/beats.html#madmom.features.beats.TCNBeatProcessor"><code class="docutils literal notranslate"><span class="pre">TCNBeatProcessor</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="features/beats.html#madmom.features.beats.MultiModelSelectionProcessor"><code class="docutils literal notranslate"><span class="pre">MultiModelSelectionProcessor</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="features/beats.html#madmom.features.beats.MultiModelSelectionProcessor.process"><code class="docutils literal notranslate"><span class="pre">MultiModelSelectionProcessor.process()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="features/beats.html#madmom.features.beats.detect_beats"><code class="docutils literal notranslate"><span class="pre">detect_beats()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="features/beats.html#madmom.features.beats.BeatTrackingProcessor"><code class="docutils literal notranslate"><span class="pre">BeatTrackingProcessor</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="features/beats.html#madmom.features.beats.BeatTrackingProcessor.process"><code class="docutils literal notranslate"><span class="pre">BeatTrackingProcessor.process()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="features/beats.html#madmom.features.beats.BeatTrackingProcessor.add_arguments"><code class="docutils literal notranslate"><span class="pre">BeatTrackingProcessor.add_arguments()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="features/beats.html#madmom.features.beats.BeatDetectionProcessor"><code class="docutils literal notranslate"><span class="pre">BeatDetectionProcessor</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="features/beats.html#madmom.features.beats.CRFBeatDetectionProcessor"><code class="docutils literal notranslate"><span class="pre">CRFBeatDetectionProcessor</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="features/beats.html#madmom.features.beats.CRFBeatDetectionProcessor.FACTORS"><code class="docutils literal notranslate"><span class="pre">CRFBeatDetectionProcessor.FACTORS</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="features/beats.html#madmom.features.beats.CRFBeatDetectionProcessor.process"><code class="docutils literal notranslate"><span class="pre">CRFBeatDetectionProcessor.process()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="features/beats.html#madmom.features.beats.CRFBeatDetectionProcessor.add_arguments"><code class="docutils literal notranslate"><span class="pre">CRFBeatDetectionProcessor.add_arguments()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="features/beats.html#madmom.features.beats.threshold_activations"><code class="docutils literal notranslate"><span class="pre">threshold_activations()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="features/beats.html#madmom.features.beats.DBNBeatTrackingProcessor"><code class="docutils literal notranslate"><span class="pre">DBNBeatTrackingProcessor</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="features/beats.html#madmom.features.beats.DBNBeatTrackingProcessor.reset"><code class="docutils literal notranslate"><span class="pre">DBNBeatTrackingProcessor.reset()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="features/beats.html#madmom.features.beats.DBNBeatTrackingProcessor.process_offline"><code class="docutils literal notranslate"><span class="pre">DBNBeatTrackingProcessor.process_offline()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="features/beats.html#madmom.features.beats.DBNBeatTrackingProcessor.process_online"><code class="docutils literal notranslate"><span class="pre">DBNBeatTrackingProcessor.process_online()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="features/beats.html#madmom.features.beats.DBNBeatTrackingProcessor.process_forward"><code class="docutils literal notranslate"><span class="pre">DBNBeatTrackingProcessor.process_forward()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="features/beats.html#madmom.features.beats.DBNBeatTrackingProcessor.process_viterbi"><code class="docutils literal notranslate"><span class="pre">DBNBeatTrackingProcessor.process_viterbi()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="features/beats.html#madmom.features.beats.DBNBeatTrackingProcessor.add_arguments"><code class="docutils literal notranslate"><span class="pre">DBNBeatTrackingProcessor.add_arguments()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="features/beats_crf.html">madmom.features.beats_crf</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="features/beats_crf.html#references">References</a></li>
+<li class="toctree-l2"><a class="reference internal" href="features/beats_crf.html#madmom.features.beats_crf.best_sequence"><code class="docutils literal notranslate"><span class="pre">best_sequence()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="features/beats_crf.html#madmom.features.beats_crf.initial_distribution"><code class="docutils literal notranslate"><span class="pre">initial_distribution()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="features/beats_crf.html#madmom.features.beats_crf.normalisation_factors"><code class="docutils literal notranslate"><span class="pre">normalisation_factors()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="features/beats_crf.html#madmom.features.beats_crf.transition_distribution"><code class="docutils literal notranslate"><span class="pre">transition_distribution()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="features/beats_crf.html#madmom.features.beats_crf.viterbi"><code class="docutils literal notranslate"><span class="pre">viterbi()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="features/beats_hmm.html">madmom.features.beats_hmm</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="features/beats_hmm.html#notes">Notes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="features/beats_hmm.html#madmom.features.beats_hmm.BeatStateSpace"><code class="docutils literal notranslate"><span class="pre">BeatStateSpace</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="features/beats_hmm.html#madmom.features.beats_hmm.BarStateSpace"><code class="docutils literal notranslate"><span class="pre">BarStateSpace</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="features/beats_hmm.html#madmom.features.beats_hmm.MultiPatternStateSpace"><code class="docutils literal notranslate"><span class="pre">MultiPatternStateSpace</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="features/beats_hmm.html#madmom.features.beats_hmm.exponential_transition"><code class="docutils literal notranslate"><span class="pre">exponential_transition()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="features/beats_hmm.html#madmom.features.beats_hmm.BeatTransitionModel"><code class="docutils literal notranslate"><span class="pre">BeatTransitionModel</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="features/beats_hmm.html#madmom.features.beats_hmm.BarTransitionModel"><code class="docutils literal notranslate"><span class="pre">BarTransitionModel</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="features/beats_hmm.html#madmom.features.beats_hmm.MultiPatternTransitionModel"><code class="docutils literal notranslate"><span class="pre">MultiPatternTransitionModel</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="features/beats_hmm.html#madmom.features.beats_hmm.RNNBeatTrackingObservationModel"><code class="docutils literal notranslate"><span class="pre">RNNBeatTrackingObservationModel</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="features/beats_hmm.html#madmom.features.beats_hmm.RNNBeatTrackingObservationModel.log_densities"><code class="docutils literal notranslate"><span class="pre">RNNBeatTrackingObservationModel.log_densities()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="features/beats_hmm.html#madmom.features.beats_hmm.RNNDownBeatTrackingObservationModel"><code class="docutils literal notranslate"><span class="pre">RNNDownBeatTrackingObservationModel</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="features/beats_hmm.html#madmom.features.beats_hmm.RNNDownBeatTrackingObservationModel.log_densities"><code class="docutils literal notranslate"><span class="pre">RNNDownBeatTrackingObservationModel.log_densities()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="features/beats_hmm.html#madmom.features.beats_hmm.GMMPatternTrackingObservationModel"><code class="docutils literal notranslate"><span class="pre">GMMPatternTrackingObservationModel</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="features/beats_hmm.html#madmom.features.beats_hmm.GMMPatternTrackingObservationModel.log_densities"><code class="docutils literal notranslate"><span class="pre">GMMPatternTrackingObservationModel.log_densities()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="features/chords.html">madmom.features.chords</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="features/chords.html#madmom.features.chords.majmin_targets_to_chord_labels"><code class="docutils literal notranslate"><span class="pre">majmin_targets_to_chord_labels()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="features/chords.html#madmom.features.chords.DeepChromaChordRecognitionProcessor"><code class="docutils literal notranslate"><span class="pre">DeepChromaChordRecognitionProcessor</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="features/chords.html#madmom.features.chords.CNNChordFeatureProcessor"><code class="docutils literal notranslate"><span class="pre">CNNChordFeatureProcessor</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="features/chords.html#madmom.features.chords.CRFChordRecognitionProcessor"><code class="docutils literal notranslate"><span class="pre">CRFChordRecognitionProcessor</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="features/downbeats.html">madmom.features.downbeats</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="features/downbeats.html#madmom.features.downbeats.RNNDownBeatProcessor"><code class="docutils literal notranslate"><span class="pre">RNNDownBeatProcessor</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="features/downbeats.html#madmom.features.downbeats.DBNDownBeatTrackingProcessor"><code class="docutils literal notranslate"><span class="pre">DBNDownBeatTrackingProcessor</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="features/downbeats.html#madmom.features.downbeats.DBNDownBeatTrackingProcessor.process"><code class="docutils literal notranslate"><span class="pre">DBNDownBeatTrackingProcessor.process()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="features/downbeats.html#madmom.features.downbeats.DBNDownBeatTrackingProcessor.add_arguments"><code class="docutils literal notranslate"><span class="pre">DBNDownBeatTrackingProcessor.add_arguments()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="features/downbeats.html#madmom.features.downbeats.PatternTrackingProcessor"><code class="docutils literal notranslate"><span class="pre">PatternTrackingProcessor</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="features/downbeats.html#madmom.features.downbeats.PatternTrackingProcessor.process"><code class="docutils literal notranslate"><span class="pre">PatternTrackingProcessor.process()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="features/downbeats.html#madmom.features.downbeats.PatternTrackingProcessor.add_arguments"><code class="docutils literal notranslate"><span class="pre">PatternTrackingProcessor.add_arguments()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="features/downbeats.html#madmom.features.downbeats.LoadBeatsProcessor"><code class="docutils literal notranslate"><span class="pre">LoadBeatsProcessor</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="features/downbeats.html#madmom.features.downbeats.LoadBeatsProcessor.process"><code class="docutils literal notranslate"><span class="pre">LoadBeatsProcessor.process()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="features/downbeats.html#madmom.features.downbeats.LoadBeatsProcessor.process_single"><code class="docutils literal notranslate"><span class="pre">LoadBeatsProcessor.process_single()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="features/downbeats.html#madmom.features.downbeats.LoadBeatsProcessor.process_batch"><code class="docutils literal notranslate"><span class="pre">LoadBeatsProcessor.process_batch()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="features/downbeats.html#madmom.features.downbeats.LoadBeatsProcessor.add_arguments"><code class="docutils literal notranslate"><span class="pre">LoadBeatsProcessor.add_arguments()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="features/downbeats.html#madmom.features.downbeats.SyncronizeFeaturesProcessor"><code class="docutils literal notranslate"><span class="pre">SyncronizeFeaturesProcessor</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="features/downbeats.html#madmom.features.downbeats.SyncronizeFeaturesProcessor.process"><code class="docutils literal notranslate"><span class="pre">SyncronizeFeaturesProcessor.process()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="features/downbeats.html#madmom.features.downbeats.RNNBarProcessor"><code class="docutils literal notranslate"><span class="pre">RNNBarProcessor</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="features/downbeats.html#madmom.features.downbeats.RNNBarProcessor.process"><code class="docutils literal notranslate"><span class="pre">RNNBarProcessor.process()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="features/downbeats.html#madmom.features.downbeats.DBNBarTrackingProcessor"><code class="docutils literal notranslate"><span class="pre">DBNBarTrackingProcessor</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="features/downbeats.html#madmom.features.downbeats.DBNBarTrackingProcessor.process"><code class="docutils literal notranslate"><span class="pre">DBNBarTrackingProcessor.process()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="features/downbeats.html#madmom.features.downbeats.DBNBarTrackingProcessor.add_arguments"><code class="docutils literal notranslate"><span class="pre">DBNBarTrackingProcessor.add_arguments()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="features/key.html">madmom.features.key</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="features/key.html#madmom.features.key.key_prediction_to_label"><code class="docutils literal notranslate"><span class="pre">key_prediction_to_label()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="features/key.html#madmom.features.key.CNNKeyRecognitionProcessor"><code class="docutils literal notranslate"><span class="pre">CNNKeyRecognitionProcessor</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="features/notes.html">madmom.features.notes</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="features/notes.html#madmom.features.notes.RNNPianoNoteProcessor"><code class="docutils literal notranslate"><span class="pre">RNNPianoNoteProcessor</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="features/notes.html#madmom.features.notes.NoteOnsetPeakPickingProcessor"><code class="docutils literal notranslate"><span class="pre">NoteOnsetPeakPickingProcessor</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="features/notes.html#madmom.features.notes.NoteOnsetPeakPickingProcessor.process"><code class="docutils literal notranslate"><span class="pre">NoteOnsetPeakPickingProcessor.process()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="features/notes.html#madmom.features.notes.NotePeakPickingProcessor"><code class="docutils literal notranslate"><span class="pre">NotePeakPickingProcessor</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="features/notes.html#madmom.features.notes.CNNPianoNoteProcessor"><code class="docutils literal notranslate"><span class="pre">CNNPianoNoteProcessor</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="features/notes.html#madmom.features.notes.ADSRNoteTrackingProcessor"><code class="docutils literal notranslate"><span class="pre">ADSRNoteTrackingProcessor</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="features/notes.html#madmom.features.notes.ADSRNoteTrackingProcessor.process"><code class="docutils literal notranslate"><span class="pre">ADSRNoteTrackingProcessor.process()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="features/notes_hmm.html">madmom.features.notes_hmm</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="features/notes_hmm.html#notes">Notes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="features/notes_hmm.html#madmom.features.notes_hmm.ADSRStateSpace"><code class="docutils literal notranslate"><span class="pre">ADSRStateSpace</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="features/notes_hmm.html#madmom.features.notes_hmm.ADSRTransitionModel"><code class="docutils literal notranslate"><span class="pre">ADSRTransitionModel</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="features/notes_hmm.html#madmom.features.notes_hmm.ADSRObservationModel"><code class="docutils literal notranslate"><span class="pre">ADSRObservationModel</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="features/notes_hmm.html#madmom.features.notes_hmm.ADSRObservationModel.log_densities"><code class="docutils literal notranslate"><span class="pre">ADSRObservationModel.log_densities()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="features/onsets.html">madmom.features.onsets</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="features/onsets.html#madmom.features.onsets.wrap_to_pi"><code class="docutils literal notranslate"><span class="pre">wrap_to_pi()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="features/onsets.html#madmom.features.onsets.correlation_diff"><code class="docutils literal notranslate"><span class="pre">correlation_diff()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="features/onsets.html#madmom.features.onsets.high_frequency_content"><code class="docutils literal notranslate"><span class="pre">high_frequency_content()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="features/onsets.html#madmom.features.onsets.spectral_diff"><code class="docutils literal notranslate"><span class="pre">spectral_diff()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="features/onsets.html#madmom.features.onsets.spectral_flux"><code class="docutils literal notranslate"><span class="pre">spectral_flux()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="features/onsets.html#madmom.features.onsets.superflux"><code class="docutils literal notranslate"><span class="pre">superflux()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="features/onsets.html#madmom.features.onsets.complex_flux"><code class="docutils literal notranslate"><span class="pre">complex_flux()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="features/onsets.html#madmom.features.onsets.modified_kullback_leibler"><code class="docutils literal notranslate"><span class="pre">modified_kullback_leibler()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="features/onsets.html#madmom.features.onsets.phase_deviation"><code class="docutils literal notranslate"><span class="pre">phase_deviation()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="features/onsets.html#madmom.features.onsets.weighted_phase_deviation"><code class="docutils literal notranslate"><span class="pre">weighted_phase_deviation()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="features/onsets.html#madmom.features.onsets.normalized_weighted_phase_deviation"><code class="docutils literal notranslate"><span class="pre">normalized_weighted_phase_deviation()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="features/onsets.html#madmom.features.onsets.complex_domain"><code class="docutils literal notranslate"><span class="pre">complex_domain()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="features/onsets.html#madmom.features.onsets.rectified_complex_domain"><code class="docutils literal notranslate"><span class="pre">rectified_complex_domain()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="features/onsets.html#madmom.features.onsets.SpectralOnsetProcessor"><code class="docutils literal notranslate"><span class="pre">SpectralOnsetProcessor</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="features/onsets.html#madmom.features.onsets.SpectralOnsetProcessor.add_arguments"><code class="docutils literal notranslate"><span class="pre">SpectralOnsetProcessor.add_arguments()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="features/onsets.html#madmom.features.onsets.RNNOnsetProcessor"><code class="docutils literal notranslate"><span class="pre">RNNOnsetProcessor</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="features/onsets.html#madmom.features.onsets.CNNOnsetProcessor"><code class="docutils literal notranslate"><span class="pre">CNNOnsetProcessor</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="features/onsets.html#madmom.features.onsets.peak_picking"><code class="docutils literal notranslate"><span class="pre">peak_picking()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="features/onsets.html#madmom.features.onsets.OnsetPeakPickingProcessor"><code class="docutils literal notranslate"><span class="pre">OnsetPeakPickingProcessor</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="features/onsets.html#madmom.features.onsets.OnsetPeakPickingProcessor.reset"><code class="docutils literal notranslate"><span class="pre">OnsetPeakPickingProcessor.reset()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="features/onsets.html#madmom.features.onsets.OnsetPeakPickingProcessor.process_offline"><code class="docutils literal notranslate"><span class="pre">OnsetPeakPickingProcessor.process_offline()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="features/onsets.html#madmom.features.onsets.OnsetPeakPickingProcessor.process_online"><code class="docutils literal notranslate"><span class="pre">OnsetPeakPickingProcessor.process_online()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="features/onsets.html#madmom.features.onsets.OnsetPeakPickingProcessor.process_sequence"><code class="docutils literal notranslate"><span class="pre">OnsetPeakPickingProcessor.process_sequence()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="features/onsets.html#madmom.features.onsets.OnsetPeakPickingProcessor.add_arguments"><code class="docutils literal notranslate"><span class="pre">OnsetPeakPickingProcessor.add_arguments()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="features/tempo.html">madmom.features.tempo</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="features/tempo.html#madmom.features.tempo.smooth_histogram"><code class="docutils literal notranslate"><span class="pre">smooth_histogram()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="features/tempo.html#madmom.features.tempo.interval_histogram_acf"><code class="docutils literal notranslate"><span class="pre">interval_histogram_acf()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="features/tempo.html#madmom.features.tempo.interval_histogram_comb"><code class="docutils literal notranslate"><span class="pre">interval_histogram_comb()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="features/tempo.html#madmom.features.tempo.dominant_interval"><code class="docutils literal notranslate"><span class="pre">dominant_interval()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="features/tempo.html#madmom.features.tempo.detect_tempo"><code class="docutils literal notranslate"><span class="pre">detect_tempo()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="features/tempo.html#madmom.features.tempo.TempoHistogramProcessor"><code class="docutils literal notranslate"><span class="pre">TempoHistogramProcessor</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="features/tempo.html#madmom.features.tempo.TempoHistogramProcessor.min_interval"><code class="docutils literal notranslate"><span class="pre">TempoHistogramProcessor.min_interval</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="features/tempo.html#madmom.features.tempo.TempoHistogramProcessor.max_interval"><code class="docutils literal notranslate"><span class="pre">TempoHistogramProcessor.max_interval</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="features/tempo.html#madmom.features.tempo.TempoHistogramProcessor.intervals"><code class="docutils literal notranslate"><span class="pre">TempoHistogramProcessor.intervals</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="features/tempo.html#madmom.features.tempo.TempoHistogramProcessor.reset"><code class="docutils literal notranslate"><span class="pre">TempoHistogramProcessor.reset()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="features/tempo.html#madmom.features.tempo.CombFilterTempoHistogramProcessor"><code class="docutils literal notranslate"><span class="pre">CombFilterTempoHistogramProcessor</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="features/tempo.html#madmom.features.tempo.CombFilterTempoHistogramProcessor.reset"><code class="docutils literal notranslate"><span class="pre">CombFilterTempoHistogramProcessor.reset()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="features/tempo.html#madmom.features.tempo.CombFilterTempoHistogramProcessor.process_offline"><code class="docutils literal notranslate"><span class="pre">CombFilterTempoHistogramProcessor.process_offline()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="features/tempo.html#madmom.features.tempo.CombFilterTempoHistogramProcessor.process_online"><code class="docutils literal notranslate"><span class="pre">CombFilterTempoHistogramProcessor.process_online()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="features/tempo.html#madmom.features.tempo.ACFTempoHistogramProcessor"><code class="docutils literal notranslate"><span class="pre">ACFTempoHistogramProcessor</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="features/tempo.html#madmom.features.tempo.ACFTempoHistogramProcessor.reset"><code class="docutils literal notranslate"><span class="pre">ACFTempoHistogramProcessor.reset()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="features/tempo.html#madmom.features.tempo.ACFTempoHistogramProcessor.process_offline"><code class="docutils literal notranslate"><span class="pre">ACFTempoHistogramProcessor.process_offline()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="features/tempo.html#madmom.features.tempo.ACFTempoHistogramProcessor.process_online"><code class="docutils literal notranslate"><span class="pre">ACFTempoHistogramProcessor.process_online()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="features/tempo.html#madmom.features.tempo.DBNTempoHistogramProcessor"><code class="docutils literal notranslate"><span class="pre">DBNTempoHistogramProcessor</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="features/tempo.html#madmom.features.tempo.DBNTempoHistogramProcessor.reset"><code class="docutils literal notranslate"><span class="pre">DBNTempoHistogramProcessor.reset()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="features/tempo.html#madmom.features.tempo.DBNTempoHistogramProcessor.process_offline"><code class="docutils literal notranslate"><span class="pre">DBNTempoHistogramProcessor.process_offline()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="features/tempo.html#madmom.features.tempo.DBNTempoHistogramProcessor.process_online"><code class="docutils literal notranslate"><span class="pre">DBNTempoHistogramProcessor.process_online()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="features/tempo.html#madmom.features.tempo.TCNTempoHistogramProcessor"><code class="docutils literal notranslate"><span class="pre">TCNTempoHistogramProcessor</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="features/tempo.html#madmom.features.tempo.TCNTempoHistogramProcessor.process"><code class="docutils literal notranslate"><span class="pre">TCNTempoHistogramProcessor.process()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="features/tempo.html#madmom.features.tempo.TempoEstimationProcessor"><code class="docutils literal notranslate"><span class="pre">TempoEstimationProcessor</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="features/tempo.html#madmom.features.tempo.TempoEstimationProcessor.min_bpm"><code class="docutils literal notranslate"><span class="pre">TempoEstimationProcessor.min_bpm</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="features/tempo.html#madmom.features.tempo.TempoEstimationProcessor.max_bpm"><code class="docutils literal notranslate"><span class="pre">TempoEstimationProcessor.max_bpm</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="features/tempo.html#madmom.features.tempo.TempoEstimationProcessor.intervals"><code class="docutils literal notranslate"><span class="pre">TempoEstimationProcessor.intervals</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="features/tempo.html#madmom.features.tempo.TempoEstimationProcessor.min_interval"><code class="docutils literal notranslate"><span class="pre">TempoEstimationProcessor.min_interval</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="features/tempo.html#madmom.features.tempo.TempoEstimationProcessor.max_interval"><code class="docutils literal notranslate"><span class="pre">TempoEstimationProcessor.max_interval</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="features/tempo.html#madmom.features.tempo.TempoEstimationProcessor.reset"><code class="docutils literal notranslate"><span class="pre">TempoEstimationProcessor.reset()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="features/tempo.html#madmom.features.tempo.TempoEstimationProcessor.process_offline"><code class="docutils literal notranslate"><span class="pre">TempoEstimationProcessor.process_offline()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="features/tempo.html#madmom.features.tempo.TempoEstimationProcessor.process_online"><code class="docutils literal notranslate"><span class="pre">TempoEstimationProcessor.process_online()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="features/tempo.html#madmom.features.tempo.TempoEstimationProcessor.interval_histogram"><code class="docutils literal notranslate"><span class="pre">TempoEstimationProcessor.interval_histogram()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="features/tempo.html#madmom.features.tempo.TempoEstimationProcessor.dominant_interval"><code class="docutils literal notranslate"><span class="pre">TempoEstimationProcessor.dominant_interval()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="features/tempo.html#madmom.features.tempo.TempoEstimationProcessor.add_arguments"><code class="docutils literal notranslate"><span class="pre">TempoEstimationProcessor.add_arguments()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="audio/hpss.html" class="btn btn-neutral float-left" title="madmom.audio.hpss" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="features/beats.html" class="btn btn-neutral float-right" title="madmom.features.beats" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2015, madmom development team.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

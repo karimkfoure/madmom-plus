@@ -1,0 +1,434 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>madmom.audio &mdash; madmom-plus 0.17.0.dev1 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=be04d461"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="madmom.audio.signal" href="audio/signal.html" />
+    <link rel="prev" title="Citation" href="../citation.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            madmom-plus
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../compatibility.html">Compatibility and source credits</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../native.html">Native online beat core</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../online-processing.html">Downbeat tracking options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../usage.html">Usage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorial.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../development.html">Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../citation.html">Citation</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API Reference</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">madmom.audio</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#notes">Notes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#submodules">Submodules</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="audio/signal.html">madmom.audio.signal</a></li>
+<li class="toctree-l3"><a class="reference internal" href="audio/filters.html">madmom.audio.filters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="audio/comb_filters.html">madmom.audio.comb_filters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="audio/stft.html">madmom.audio.stft</a></li>
+<li class="toctree-l3"><a class="reference internal" href="audio/spectrogram.html">madmom.audio.spectrogram</a></li>
+<li class="toctree-l3"><a class="reference internal" href="audio/cepstrogram.html">madmom.audio.cepstrogram</a></li>
+<li class="toctree-l3"><a class="reference internal" href="audio/chroma.html">madmom.audio.chroma</a></li>
+<li class="toctree-l3"><a class="reference internal" href="audio/hpss.html">madmom.audio.hpss</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="features.html">madmom.features</a></li>
+<li class="toctree-l1"><a class="reference internal" href="io.html">madmom.io</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ml.html">madmom.ml</a></li>
+<li class="toctree-l1"><a class="reference internal" href="utils.html">madmom.utils</a></li>
+<li class="toctree-l1"><a class="reference internal" href="processors.html">madmom.processors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="evaluation.html">madmom.evaluation</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">madmom-plus</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">madmom.audio</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/modules/audio.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-madmom.audio">
+<span id="madmom-audio"></span><h1>madmom.audio<a class="headerlink" href="#module-madmom.audio" title="Link to this heading"></a></h1>
+<p>This package includes audio handling functionality and low-level features.
+The definition of “low” may vary, but all “high”-level features (e.g. beats,
+onsets, etc. – basically everything you want to evaluate) should be in the
+<cite>madmom.features</cite> package.</p>
+<section id="notes">
+<h2>Notes<a class="headerlink" href="#notes" title="Link to this heading"></a></h2>
+<p>Almost all functionality blocks are split into two classes:</p>
+<ol class="arabic simple">
+<li><p>A data class: instances are signal dependent, i.e. they operate directly on
+the signal and show different values for different signals.</p></li>
+<li><p>A processor class: for every data class there should be a processor class
+with the exact same name and a “Processor” suffix. This class must inherit
+from madmom.Processor and define a process() method which returns a data
+class or inherit from madmom.SequentialProcessor or ParallelProcessor.</p></li>
+</ol>
+<p>The data classes should be either sub-classed from numpy arrays or be indexable
+and iterable. This way they can be used identically to numpy arrays.</p>
+</section>
+<section id="submodules">
+<h2>Submodules<a class="headerlink" href="#submodules" title="Link to this heading"></a></h2>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="audio/signal.html">madmom.audio.signal</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="audio/signal.html#madmom.audio.signal.smooth"><code class="docutils literal notranslate"><span class="pre">smooth()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="audio/signal.html#madmom.audio.signal.adjust_gain"><code class="docutils literal notranslate"><span class="pre">adjust_gain()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="audio/signal.html#madmom.audio.signal.attenuate"><code class="docutils literal notranslate"><span class="pre">attenuate()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="audio/signal.html#madmom.audio.signal.normalize"><code class="docutils literal notranslate"><span class="pre">normalize()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="audio/signal.html#madmom.audio.signal.remix"><code class="docutils literal notranslate"><span class="pre">remix()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="audio/signal.html#madmom.audio.signal.resample"><code class="docutils literal notranslate"><span class="pre">resample()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="audio/signal.html#madmom.audio.signal.rescale"><code class="docutils literal notranslate"><span class="pre">rescale()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="audio/signal.html#madmom.audio.signal.trim"><code class="docutils literal notranslate"><span class="pre">trim()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="audio/signal.html#madmom.audio.signal.energy"><code class="docutils literal notranslate"><span class="pre">energy()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="audio/signal.html#madmom.audio.signal.root_mean_square"><code class="docutils literal notranslate"><span class="pre">root_mean_square()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="audio/signal.html#madmom.audio.signal.sound_pressure_level"><code class="docutils literal notranslate"><span class="pre">sound_pressure_level()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="audio/signal.html#madmom.audio.signal.LoadAudioFileError"><code class="docutils literal notranslate"><span class="pre">LoadAudioFileError</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="audio/signal.html#madmom.audio.signal.load_wave_file"><code class="docutils literal notranslate"><span class="pre">load_wave_file()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="audio/signal.html#madmom.audio.signal.write_wave_file"><code class="docutils literal notranslate"><span class="pre">write_wave_file()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="audio/signal.html#madmom.audio.signal.load_audio_file"><code class="docutils literal notranslate"><span class="pre">load_audio_file()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="audio/signal.html#madmom.audio.signal.Signal"><code class="docutils literal notranslate"><span class="pre">Signal</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="audio/signal.html#madmom.audio.signal.Signal.num_samples"><code class="docutils literal notranslate"><span class="pre">Signal.num_samples</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="audio/signal.html#madmom.audio.signal.Signal.num_channels"><code class="docutils literal notranslate"><span class="pre">Signal.num_channels</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="audio/signal.html#madmom.audio.signal.Signal.length"><code class="docutils literal notranslate"><span class="pre">Signal.length</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="audio/signal.html#madmom.audio.signal.Signal.write"><code class="docutils literal notranslate"><span class="pre">Signal.write()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="audio/signal.html#madmom.audio.signal.Signal.energy"><code class="docutils literal notranslate"><span class="pre">Signal.energy()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="audio/signal.html#madmom.audio.signal.Signal.root_mean_square"><code class="docutils literal notranslate"><span class="pre">Signal.root_mean_square()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="audio/signal.html#madmom.audio.signal.Signal.rms"><code class="docutils literal notranslate"><span class="pre">Signal.rms()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="audio/signal.html#madmom.audio.signal.Signal.sound_pressure_level"><code class="docutils literal notranslate"><span class="pre">Signal.sound_pressure_level()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="audio/signal.html#madmom.audio.signal.Signal.spl"><code class="docutils literal notranslate"><span class="pre">Signal.spl()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="audio/signal.html#madmom.audio.signal.SignalProcessor"><code class="docutils literal notranslate"><span class="pre">SignalProcessor</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="audio/signal.html#madmom.audio.signal.SignalProcessor.process"><code class="docutils literal notranslate"><span class="pre">SignalProcessor.process()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="audio/signal.html#madmom.audio.signal.SignalProcessor.add_arguments"><code class="docutils literal notranslate"><span class="pre">SignalProcessor.add_arguments()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="audio/signal.html#madmom.audio.signal.signal_frame"><code class="docutils literal notranslate"><span class="pre">signal_frame()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="audio/signal.html#madmom.audio.signal.FramedSignal"><code class="docutils literal notranslate"><span class="pre">FramedSignal</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="audio/signal.html#madmom.audio.signal.FramedSignal.frame_rate"><code class="docutils literal notranslate"><span class="pre">FramedSignal.frame_rate</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="audio/signal.html#madmom.audio.signal.FramedSignal.fps"><code class="docutils literal notranslate"><span class="pre">FramedSignal.fps</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="audio/signal.html#madmom.audio.signal.FramedSignal.overlap_factor"><code class="docutils literal notranslate"><span class="pre">FramedSignal.overlap_factor</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="audio/signal.html#madmom.audio.signal.FramedSignal.shape"><code class="docutils literal notranslate"><span class="pre">FramedSignal.shape</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="audio/signal.html#madmom.audio.signal.FramedSignal.ndim"><code class="docutils literal notranslate"><span class="pre">FramedSignal.ndim</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="audio/signal.html#madmom.audio.signal.FramedSignal.energy"><code class="docutils literal notranslate"><span class="pre">FramedSignal.energy()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="audio/signal.html#madmom.audio.signal.FramedSignal.root_mean_square"><code class="docutils literal notranslate"><span class="pre">FramedSignal.root_mean_square()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="audio/signal.html#madmom.audio.signal.FramedSignal.rms"><code class="docutils literal notranslate"><span class="pre">FramedSignal.rms()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="audio/signal.html#madmom.audio.signal.FramedSignal.sound_pressure_level"><code class="docutils literal notranslate"><span class="pre">FramedSignal.sound_pressure_level()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="audio/signal.html#madmom.audio.signal.FramedSignal.spl"><code class="docutils literal notranslate"><span class="pre">FramedSignal.spl()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="audio/signal.html#madmom.audio.signal.FramedSignalProcessor"><code class="docutils literal notranslate"><span class="pre">FramedSignalProcessor</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="audio/signal.html#madmom.audio.signal.FramedSignalProcessor.process"><code class="docutils literal notranslate"><span class="pre">FramedSignalProcessor.process()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="audio/signal.html#madmom.audio.signal.FramedSignalProcessor.add_arguments"><code class="docutils literal notranslate"><span class="pre">FramedSignalProcessor.add_arguments()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="audio/signal.html#madmom.audio.signal.Stream"><code class="docutils literal notranslate"><span class="pre">Stream</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="audio/signal.html#madmom.audio.signal.Stream.shape"><code class="docutils literal notranslate"><span class="pre">Stream.shape</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="audio/filters.html">madmom.audio.filters</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="audio/filters.html#madmom.audio.filters.hz2mel"><code class="docutils literal notranslate"><span class="pre">hz2mel()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="audio/filters.html#madmom.audio.filters.mel2hz"><code class="docutils literal notranslate"><span class="pre">mel2hz()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="audio/filters.html#madmom.audio.filters.mel_frequencies"><code class="docutils literal notranslate"><span class="pre">mel_frequencies()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="audio/filters.html#madmom.audio.filters.hz2bark"><code class="docutils literal notranslate"><span class="pre">hz2bark()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="audio/filters.html#madmom.audio.filters.bark2hz"><code class="docutils literal notranslate"><span class="pre">bark2hz()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="audio/filters.html#madmom.audio.filters.bark_frequencies"><code class="docutils literal notranslate"><span class="pre">bark_frequencies()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="audio/filters.html#madmom.audio.filters.bark_double_frequencies"><code class="docutils literal notranslate"><span class="pre">bark_double_frequencies()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="audio/filters.html#madmom.audio.filters.log_frequencies"><code class="docutils literal notranslate"><span class="pre">log_frequencies()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="audio/filters.html#madmom.audio.filters.semitone_frequencies"><code class="docutils literal notranslate"><span class="pre">semitone_frequencies()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="audio/filters.html#madmom.audio.filters.hz2midi"><code class="docutils literal notranslate"><span class="pre">hz2midi()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="audio/filters.html#madmom.audio.filters.midi2hz"><code class="docutils literal notranslate"><span class="pre">midi2hz()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="audio/filters.html#madmom.audio.filters.midi_frequencies"><code class="docutils literal notranslate"><span class="pre">midi_frequencies()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="audio/filters.html#madmom.audio.filters.hz2erb"><code class="docutils literal notranslate"><span class="pre">hz2erb()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="audio/filters.html#madmom.audio.filters.erb2hz"><code class="docutils literal notranslate"><span class="pre">erb2hz()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="audio/filters.html#madmom.audio.filters.frequencies2bins"><code class="docutils literal notranslate"><span class="pre">frequencies2bins()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="audio/filters.html#madmom.audio.filters.bins2frequencies"><code class="docutils literal notranslate"><span class="pre">bins2frequencies()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="audio/filters.html#madmom.audio.filters.Filter"><code class="docutils literal notranslate"><span class="pre">Filter</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="audio/filters.html#madmom.audio.filters.Filter.band_bins"><code class="docutils literal notranslate"><span class="pre">Filter.band_bins()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="audio/filters.html#madmom.audio.filters.Filter.filters"><code class="docutils literal notranslate"><span class="pre">Filter.filters()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="audio/filters.html#madmom.audio.filters.TriangularFilter"><code class="docutils literal notranslate"><span class="pre">TriangularFilter</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="audio/filters.html#madmom.audio.filters.TriangularFilter.band_bins"><code class="docutils literal notranslate"><span class="pre">TriangularFilter.band_bins()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="audio/filters.html#madmom.audio.filters.RectangularFilter"><code class="docutils literal notranslate"><span class="pre">RectangularFilter</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="audio/filters.html#madmom.audio.filters.RectangularFilter.band_bins"><code class="docutils literal notranslate"><span class="pre">RectangularFilter.band_bins()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="audio/filters.html#madmom.audio.filters.Filterbank"><code class="docutils literal notranslate"><span class="pre">Filterbank</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="audio/filters.html#madmom.audio.filters.Filterbank.from_filters"><code class="docutils literal notranslate"><span class="pre">Filterbank.from_filters()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="audio/filters.html#madmom.audio.filters.Filterbank.num_bins"><code class="docutils literal notranslate"><span class="pre">Filterbank.num_bins</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="audio/filters.html#madmom.audio.filters.Filterbank.num_bands"><code class="docutils literal notranslate"><span class="pre">Filterbank.num_bands</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="audio/filters.html#madmom.audio.filters.Filterbank.corner_frequencies"><code class="docutils literal notranslate"><span class="pre">Filterbank.corner_frequencies</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="audio/filters.html#madmom.audio.filters.Filterbank.center_frequencies"><code class="docutils literal notranslate"><span class="pre">Filterbank.center_frequencies</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="audio/filters.html#madmom.audio.filters.Filterbank.fmin"><code class="docutils literal notranslate"><span class="pre">Filterbank.fmin</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="audio/filters.html#madmom.audio.filters.Filterbank.fmax"><code class="docutils literal notranslate"><span class="pre">Filterbank.fmax</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="audio/filters.html#madmom.audio.filters.FilterbankProcessor"><code class="docutils literal notranslate"><span class="pre">FilterbankProcessor</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="audio/filters.html#madmom.audio.filters.FilterbankProcessor.process"><code class="docutils literal notranslate"><span class="pre">FilterbankProcessor.process()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="audio/filters.html#madmom.audio.filters.FilterbankProcessor.add_arguments"><code class="docutils literal notranslate"><span class="pre">FilterbankProcessor.add_arguments()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="audio/filters.html#madmom.audio.filters.MelFilterbank"><code class="docutils literal notranslate"><span class="pre">MelFilterbank</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="audio/filters.html#madmom.audio.filters.BarkFilterbank"><code class="docutils literal notranslate"><span class="pre">BarkFilterbank</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="audio/filters.html#madmom.audio.filters.LogarithmicFilterbank"><code class="docutils literal notranslate"><span class="pre">LogarithmicFilterbank</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="audio/filters.html#madmom.audio.filters.LogFilterbank"><code class="docutils literal notranslate"><span class="pre">LogFilterbank</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="audio/filters.html#madmom.audio.filters.RectangularFilterbank"><code class="docutils literal notranslate"><span class="pre">RectangularFilterbank</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="audio/filters.html#madmom.audio.filters.SimpleChromaFilterbank"><code class="docutils literal notranslate"><span class="pre">SimpleChromaFilterbank</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="audio/filters.html#madmom.audio.filters.HarmonicFilterbank"><code class="docutils literal notranslate"><span class="pre">HarmonicFilterbank</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="audio/filters.html#madmom.audio.filters.PitchClassProfileFilterbank"><code class="docutils literal notranslate"><span class="pre">PitchClassProfileFilterbank</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="audio/filters.html#madmom.audio.filters.PitchClassProfileFilterbank.corner_frequencies"><code class="docutils literal notranslate"><span class="pre">PitchClassProfileFilterbank.corner_frequencies</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="audio/filters.html#madmom.audio.filters.PitchClassProfileFilterbank.center_frequencies"><code class="docutils literal notranslate"><span class="pre">PitchClassProfileFilterbank.center_frequencies</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="audio/filters.html#madmom.audio.filters.HarmonicPitchClassProfileFilterbank"><code class="docutils literal notranslate"><span class="pre">HarmonicPitchClassProfileFilterbank</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="audio/filters.html#madmom.audio.filters.SemitoneBandpassFilterbank"><code class="docutils literal notranslate"><span class="pre">SemitoneBandpassFilterbank</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="audio/filters.html#madmom.audio.filters.SemitoneBandpassFilterbank.num_bands"><code class="docutils literal notranslate"><span class="pre">SemitoneBandpassFilterbank.num_bands</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="audio/filters.html#madmom.audio.filters.SemitoneBandpassFilterbank.fmin"><code class="docutils literal notranslate"><span class="pre">SemitoneBandpassFilterbank.fmin</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="audio/filters.html#madmom.audio.filters.SemitoneBandpassFilterbank.fmax"><code class="docutils literal notranslate"><span class="pre">SemitoneBandpassFilterbank.fmax</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="audio/comb_filters.html">madmom.audio.comb_filters</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="audio/comb_filters.html#madmom.audio.comb_filters.CombFilterbankProcessor"><code class="docutils literal notranslate"><span class="pre">CombFilterbankProcessor</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="audio/comb_filters.html#madmom.audio.comb_filters.CombFilterbankProcessor.process"><code class="docutils literal notranslate"><span class="pre">CombFilterbankProcessor.process()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="audio/comb_filters.html#madmom.audio.comb_filters.comb_filter"><code class="docutils literal notranslate"><span class="pre">comb_filter()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="audio/comb_filters.html#madmom.audio.comb_filters.feed_backward_comb_filter"><code class="docutils literal notranslate"><span class="pre">feed_backward_comb_filter()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="audio/comb_filters.html#madmom.audio.comb_filters.feed_forward_comb_filter"><code class="docutils literal notranslate"><span class="pre">feed_forward_comb_filter()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="audio/stft.html">madmom.audio.stft</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="audio/stft.html#madmom.audio.stft.fft_frequencies"><code class="docutils literal notranslate"><span class="pre">fft_frequencies()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="audio/stft.html#madmom.audio.stft.stft"><code class="docutils literal notranslate"><span class="pre">stft()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="audio/stft.html#madmom.audio.stft.phase"><code class="docutils literal notranslate"><span class="pre">phase()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="audio/stft.html#madmom.audio.stft.local_group_delay"><code class="docutils literal notranslate"><span class="pre">local_group_delay()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="audio/stft.html#madmom.audio.stft.lgd"><code class="docutils literal notranslate"><span class="pre">lgd()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="audio/stft.html#madmom.audio.stft.ShortTimeFourierTransform"><code class="docutils literal notranslate"><span class="pre">ShortTimeFourierTransform</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="audio/stft.html#madmom.audio.stft.ShortTimeFourierTransform.bin_frequencies"><code class="docutils literal notranslate"><span class="pre">ShortTimeFourierTransform.bin_frequencies</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="audio/stft.html#madmom.audio.stft.ShortTimeFourierTransform.spec"><code class="docutils literal notranslate"><span class="pre">ShortTimeFourierTransform.spec()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="audio/stft.html#madmom.audio.stft.ShortTimeFourierTransform.phase"><code class="docutils literal notranslate"><span class="pre">ShortTimeFourierTransform.phase()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="audio/stft.html#madmom.audio.stft.STFT"><code class="docutils literal notranslate"><span class="pre">STFT</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="audio/stft.html#madmom.audio.stft.ShortTimeFourierTransformProcessor"><code class="docutils literal notranslate"><span class="pre">ShortTimeFourierTransformProcessor</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="audio/stft.html#madmom.audio.stft.ShortTimeFourierTransformProcessor.process"><code class="docutils literal notranslate"><span class="pre">ShortTimeFourierTransformProcessor.process()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="audio/stft.html#madmom.audio.stft.ShortTimeFourierTransformProcessor.add_arguments"><code class="docutils literal notranslate"><span class="pre">ShortTimeFourierTransformProcessor.add_arguments()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="audio/stft.html#madmom.audio.stft.STFTProcessor"><code class="docutils literal notranslate"><span class="pre">STFTProcessor</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="audio/stft.html#madmom.audio.stft.Phase"><code class="docutils literal notranslate"><span class="pre">Phase</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="audio/stft.html#madmom.audio.stft.Phase.bin_frequencies"><code class="docutils literal notranslate"><span class="pre">Phase.bin_frequencies</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="audio/stft.html#madmom.audio.stft.Phase.local_group_delay"><code class="docutils literal notranslate"><span class="pre">Phase.local_group_delay()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="audio/stft.html#madmom.audio.stft.Phase.lgd"><code class="docutils literal notranslate"><span class="pre">Phase.lgd()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="audio/stft.html#madmom.audio.stft.LocalGroupDelay"><code class="docutils literal notranslate"><span class="pre">LocalGroupDelay</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="audio/stft.html#madmom.audio.stft.LocalGroupDelay.bin_frequencies"><code class="docutils literal notranslate"><span class="pre">LocalGroupDelay.bin_frequencies</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="audio/stft.html#madmom.audio.stft.LGD"><code class="docutils literal notranslate"><span class="pre">LGD</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="audio/spectrogram.html">madmom.audio.spectrogram</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="audio/spectrogram.html#madmom.audio.spectrogram.spec"><code class="docutils literal notranslate"><span class="pre">spec()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="audio/spectrogram.html#madmom.audio.spectrogram.tuning_frequency"><code class="docutils literal notranslate"><span class="pre">tuning_frequency()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="audio/spectrogram.html#madmom.audio.spectrogram.Spectrogram"><code class="docutils literal notranslate"><span class="pre">Spectrogram</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="audio/spectrogram.html#madmom.audio.spectrogram.Spectrogram.num_frames"><code class="docutils literal notranslate"><span class="pre">Spectrogram.num_frames</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="audio/spectrogram.html#madmom.audio.spectrogram.Spectrogram.num_bins"><code class="docutils literal notranslate"><span class="pre">Spectrogram.num_bins</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="audio/spectrogram.html#madmom.audio.spectrogram.Spectrogram.bin_frequencies"><code class="docutils literal notranslate"><span class="pre">Spectrogram.bin_frequencies</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="audio/spectrogram.html#madmom.audio.spectrogram.Spectrogram.diff"><code class="docutils literal notranslate"><span class="pre">Spectrogram.diff()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="audio/spectrogram.html#madmom.audio.spectrogram.Spectrogram.filter"><code class="docutils literal notranslate"><span class="pre">Spectrogram.filter()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="audio/spectrogram.html#madmom.audio.spectrogram.Spectrogram.log"><code class="docutils literal notranslate"><span class="pre">Spectrogram.log()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="audio/spectrogram.html#madmom.audio.spectrogram.Spectrogram.tuning_frequency"><code class="docutils literal notranslate"><span class="pre">Spectrogram.tuning_frequency()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="audio/spectrogram.html#madmom.audio.spectrogram.SpectrogramProcessor"><code class="docutils literal notranslate"><span class="pre">SpectrogramProcessor</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="audio/spectrogram.html#madmom.audio.spectrogram.SpectrogramProcessor.process"><code class="docutils literal notranslate"><span class="pre">SpectrogramProcessor.process()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="audio/spectrogram.html#madmom.audio.spectrogram.FilteredSpectrogram"><code class="docutils literal notranslate"><span class="pre">FilteredSpectrogram</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="audio/spectrogram.html#madmom.audio.spectrogram.FilteredSpectrogram.bin_frequencies"><code class="docutils literal notranslate"><span class="pre">FilteredSpectrogram.bin_frequencies</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="audio/spectrogram.html#madmom.audio.spectrogram.FilteredSpectrogramProcessor"><code class="docutils literal notranslate"><span class="pre">FilteredSpectrogramProcessor</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="audio/spectrogram.html#madmom.audio.spectrogram.FilteredSpectrogramProcessor.process"><code class="docutils literal notranslate"><span class="pre">FilteredSpectrogramProcessor.process()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="audio/spectrogram.html#madmom.audio.spectrogram.LogarithmicSpectrogram"><code class="docutils literal notranslate"><span class="pre">LogarithmicSpectrogram</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="audio/spectrogram.html#madmom.audio.spectrogram.LogarithmicSpectrogram.filterbank"><code class="docutils literal notranslate"><span class="pre">LogarithmicSpectrogram.filterbank</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="audio/spectrogram.html#madmom.audio.spectrogram.LogarithmicSpectrogram.bin_frequencies"><code class="docutils literal notranslate"><span class="pre">LogarithmicSpectrogram.bin_frequencies</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="audio/spectrogram.html#madmom.audio.spectrogram.LogarithmicSpectrogramProcessor"><code class="docutils literal notranslate"><span class="pre">LogarithmicSpectrogramProcessor</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="audio/spectrogram.html#madmom.audio.spectrogram.LogarithmicSpectrogramProcessor.process"><code class="docutils literal notranslate"><span class="pre">LogarithmicSpectrogramProcessor.process()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="audio/spectrogram.html#madmom.audio.spectrogram.LogarithmicSpectrogramProcessor.add_arguments"><code class="docutils literal notranslate"><span class="pre">LogarithmicSpectrogramProcessor.add_arguments()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="audio/spectrogram.html#madmom.audio.spectrogram.LogarithmicFilteredSpectrogram"><code class="docutils literal notranslate"><span class="pre">LogarithmicFilteredSpectrogram</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="audio/spectrogram.html#madmom.audio.spectrogram.LogarithmicFilteredSpectrogram.filterbank"><code class="docutils literal notranslate"><span class="pre">LogarithmicFilteredSpectrogram.filterbank</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="audio/spectrogram.html#madmom.audio.spectrogram.LogarithmicFilteredSpectrogram.bin_frequencies"><code class="docutils literal notranslate"><span class="pre">LogarithmicFilteredSpectrogram.bin_frequencies</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="audio/spectrogram.html#madmom.audio.spectrogram.LogarithmicFilteredSpectrogramProcessor"><code class="docutils literal notranslate"><span class="pre">LogarithmicFilteredSpectrogramProcessor</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="audio/spectrogram.html#madmom.audio.spectrogram.LogarithmicFilteredSpectrogramProcessor.process"><code class="docutils literal notranslate"><span class="pre">LogarithmicFilteredSpectrogramProcessor.process()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="audio/spectrogram.html#madmom.audio.spectrogram.SpectrogramDifference"><code class="docutils literal notranslate"><span class="pre">SpectrogramDifference</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="audio/spectrogram.html#madmom.audio.spectrogram.SpectrogramDifference.bin_frequencies"><code class="docutils literal notranslate"><span class="pre">SpectrogramDifference.bin_frequencies</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="audio/spectrogram.html#madmom.audio.spectrogram.SpectrogramDifference.positive_diff"><code class="docutils literal notranslate"><span class="pre">SpectrogramDifference.positive_diff()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="audio/spectrogram.html#madmom.audio.spectrogram.SpectrogramDifferenceProcessor"><code class="docutils literal notranslate"><span class="pre">SpectrogramDifferenceProcessor</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="audio/spectrogram.html#madmom.audio.spectrogram.SpectrogramDifferenceProcessor.process"><code class="docutils literal notranslate"><span class="pre">SpectrogramDifferenceProcessor.process()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="audio/spectrogram.html#madmom.audio.spectrogram.SpectrogramDifferenceProcessor.reset"><code class="docutils literal notranslate"><span class="pre">SpectrogramDifferenceProcessor.reset()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="audio/spectrogram.html#madmom.audio.spectrogram.SpectrogramDifferenceProcessor.add_arguments"><code class="docutils literal notranslate"><span class="pre">SpectrogramDifferenceProcessor.add_arguments()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="audio/spectrogram.html#madmom.audio.spectrogram.SuperFluxProcessor"><code class="docutils literal notranslate"><span class="pre">SuperFluxProcessor</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="audio/spectrogram.html#madmom.audio.spectrogram.MultiBandSpectrogram"><code class="docutils literal notranslate"><span class="pre">MultiBandSpectrogram</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="audio/spectrogram.html#madmom.audio.spectrogram.MultiBandSpectrogramProcessor"><code class="docutils literal notranslate"><span class="pre">MultiBandSpectrogramProcessor</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="audio/spectrogram.html#madmom.audio.spectrogram.MultiBandSpectrogramProcessor.process"><code class="docutils literal notranslate"><span class="pre">MultiBandSpectrogramProcessor.process()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="audio/spectrogram.html#madmom.audio.spectrogram.SemitoneBandpassSpectrogram"><code class="docutils literal notranslate"><span class="pre">SemitoneBandpassSpectrogram</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="audio/cepstrogram.html">madmom.audio.cepstrogram</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="audio/cepstrogram.html#madmom.audio.cepstrogram.Cepstrogram"><code class="docutils literal notranslate"><span class="pre">Cepstrogram</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="audio/cepstrogram.html#madmom.audio.cepstrogram.Cepstrogram.num_frames"><code class="docutils literal notranslate"><span class="pre">Cepstrogram.num_frames</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="audio/cepstrogram.html#madmom.audio.cepstrogram.Cepstrogram.num_bins"><code class="docutils literal notranslate"><span class="pre">Cepstrogram.num_bins</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="audio/cepstrogram.html#madmom.audio.cepstrogram.CepstrogramProcessor"><code class="docutils literal notranslate"><span class="pre">CepstrogramProcessor</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="audio/cepstrogram.html#madmom.audio.cepstrogram.CepstrogramProcessor.process"><code class="docutils literal notranslate"><span class="pre">CepstrogramProcessor.process()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="audio/cepstrogram.html#madmom.audio.cepstrogram.MFCC"><code class="docutils literal notranslate"><span class="pre">MFCC</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="audio/cepstrogram.html#madmom.audio.cepstrogram.MFCCProcessor"><code class="docutils literal notranslate"><span class="pre">MFCCProcessor</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="audio/cepstrogram.html#madmom.audio.cepstrogram.MFCCProcessor.process"><code class="docutils literal notranslate"><span class="pre">MFCCProcessor.process()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="audio/chroma.html">madmom.audio.chroma</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="audio/chroma.html#madmom.audio.chroma.PitchClassProfile"><code class="docutils literal notranslate"><span class="pre">PitchClassProfile</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="audio/chroma.html#madmom.audio.chroma.HarmonicPitchClassProfile"><code class="docutils literal notranslate"><span class="pre">HarmonicPitchClassProfile</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="audio/chroma.html#madmom.audio.chroma.DeepChromaProcessor"><code class="docutils literal notranslate"><span class="pre">DeepChromaProcessor</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="audio/chroma.html#madmom.audio.chroma.CLPChroma"><code class="docutils literal notranslate"><span class="pre">CLPChroma</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="audio/chroma.html#madmom.audio.chroma.CLPChromaProcessor"><code class="docutils literal notranslate"><span class="pre">CLPChromaProcessor</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="audio/chroma.html#madmom.audio.chroma.CLPChromaProcessor.process"><code class="docutils literal notranslate"><span class="pre">CLPChromaProcessor.process()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="audio/hpss.html">madmom.audio.hpss</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="audio/hpss.html#madmom.audio.hpss.HarmonicPercussiveSourceSeparation"><code class="docutils literal notranslate"><span class="pre">HarmonicPercussiveSourceSeparation</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="audio/hpss.html#madmom.audio.hpss.HarmonicPercussiveSourceSeparation.slices"><code class="docutils literal notranslate"><span class="pre">HarmonicPercussiveSourceSeparation.slices()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="audio/hpss.html#madmom.audio.hpss.HarmonicPercussiveSourceSeparation.masks"><code class="docutils literal notranslate"><span class="pre">HarmonicPercussiveSourceSeparation.masks()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="audio/hpss.html#madmom.audio.hpss.HarmonicPercussiveSourceSeparation.process"><code class="docutils literal notranslate"><span class="pre">HarmonicPercussiveSourceSeparation.process()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="audio/hpss.html#madmom.audio.hpss.HarmonicPercussiveSourceSeparation.add_arguments"><code class="docutils literal notranslate"><span class="pre">HarmonicPercussiveSourceSeparation.add_arguments()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="audio/hpss.html#madmom.audio.hpss.HPSS"><code class="docutils literal notranslate"><span class="pre">HPSS</span></code></a></li>
+</ul>
+</li>
+</ul>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../citation.html" class="btn btn-neutral float-left" title="Citation" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="audio/signal.html" class="btn btn-neutral float-right" title="madmom.audio.signal" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2015, madmom development team.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

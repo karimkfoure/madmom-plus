@@ -1,0 +1,865 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>madmom.features.tempo &mdash; madmom-plus 0.17.0.dev1 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=be04d461"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="madmom.io" href="../io.html" />
+    <link rel="prev" title="madmom.features.onsets" href="onsets.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            madmom-plus
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../compatibility.html">Compatibility and source credits</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../native.html">Native online beat core</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../online-processing.html">Downbeat tracking options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../usage.html">Usage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../tutorial.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../development.html">Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../citation.html">Citation</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API Reference</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../audio.html">madmom.audio</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../features.html">madmom.features</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../features.html#notes">Notes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../features.html#madmom.features.Activations"><code class="docutils literal notranslate"><span class="pre">Activations</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../features.html#madmom.features.ActivationsProcessor"><code class="docutils literal notranslate"><span class="pre">ActivationsProcessor</span></code></a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../features.html#submodules">Submodules</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="beats.html">madmom.features.beats</a></li>
+<li class="toctree-l3"><a class="reference internal" href="beats_crf.html">madmom.features.beats_crf</a></li>
+<li class="toctree-l3"><a class="reference internal" href="beats_hmm.html">madmom.features.beats_hmm</a></li>
+<li class="toctree-l3"><a class="reference internal" href="chords.html">madmom.features.chords</a></li>
+<li class="toctree-l3"><a class="reference internal" href="downbeats.html">madmom.features.downbeats</a></li>
+<li class="toctree-l3"><a class="reference internal" href="key.html">madmom.features.key</a></li>
+<li class="toctree-l3"><a class="reference internal" href="notes.html">madmom.features.notes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="notes_hmm.html">madmom.features.notes_hmm</a></li>
+<li class="toctree-l3"><a class="reference internal" href="onsets.html">madmom.features.onsets</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">madmom.features.tempo</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.features.tempo.smooth_histogram"><code class="docutils literal notranslate"><span class="pre">smooth_histogram()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.features.tempo.interval_histogram_acf"><code class="docutils literal notranslate"><span class="pre">interval_histogram_acf()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.features.tempo.interval_histogram_comb"><code class="docutils literal notranslate"><span class="pre">interval_histogram_comb()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.features.tempo.dominant_interval"><code class="docutils literal notranslate"><span class="pre">dominant_interval()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.features.tempo.detect_tempo"><code class="docutils literal notranslate"><span class="pre">detect_tempo()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.features.tempo.TempoHistogramProcessor"><code class="docutils literal notranslate"><span class="pre">TempoHistogramProcessor</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.features.tempo.CombFilterTempoHistogramProcessor"><code class="docutils literal notranslate"><span class="pre">CombFilterTempoHistogramProcessor</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.features.tempo.ACFTempoHistogramProcessor"><code class="docutils literal notranslate"><span class="pre">ACFTempoHistogramProcessor</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.features.tempo.DBNTempoHistogramProcessor"><code class="docutils literal notranslate"><span class="pre">DBNTempoHistogramProcessor</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.features.tempo.TCNTempoHistogramProcessor"><code class="docutils literal notranslate"><span class="pre">TCNTempoHistogramProcessor</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.features.tempo.TempoEstimationProcessor"><code class="docutils literal notranslate"><span class="pre">TempoEstimationProcessor</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../io.html">madmom.io</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ml.html">madmom.ml</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../utils.html">madmom.utils</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../processors.html">madmom.processors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../evaluation.html">madmom.evaluation</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">madmom-plus</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../features.html">madmom.features</a></li>
+      <li class="breadcrumb-item active">madmom.features.tempo</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/modules/features/tempo.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-madmom.features.tempo">
+<span id="madmom-features-tempo"></span><h1>madmom.features.tempo<a class="headerlink" href="#module-madmom.features.tempo" title="Link to this heading"></a></h1>
+<p>This module contains tempo related functionality.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="madmom.features.tempo.smooth_histogram">
+<span class="sig-prename descclassname"><span class="pre">madmom.features.tempo.</span></span><span class="sig-name descname"><span class="pre">smooth_histogram</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">histogram</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">smooth</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.features.tempo.smooth_histogram" title="Link to this definition"></a></dt>
+<dd><p>Smooth the given histogram.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>histogram</strong><span class="classifier">tuple</span></dt><dd><p>Histogram (tuple of 2 numpy arrays, the first giving the strengths of
+the bins and the second corresponding delay values).</p>
+</dd>
+<dt><strong>smooth</strong><span class="classifier">int or numpy array</span></dt><dd><p>Smoothing kernel (size).</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>histogram_bins</strong><span class="classifier">numpy array</span></dt><dd><p>Bins of the smoothed histogram.</p>
+</dd>
+<dt><strong>histogram_delays</strong><span class="classifier">numpy array</span></dt><dd><p>Corresponding delays.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>If <cite>smooth</cite> is an integer, a Hamming window of that length will be used as
+a smoothing kernel.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="madmom.features.tempo.interval_histogram_acf">
+<span class="sig-prename descclassname"><span class="pre">madmom.features.tempo.</span></span><span class="sig-name descname"><span class="pre">interval_histogram_acf</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">activations</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">min_tau</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_tau</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.features.tempo.interval_histogram_acf" title="Link to this definition"></a></dt>
+<dd><p>Compute the interval histogram of the given (beat) activation function via
+auto-correlation as in <a class="reference internal" href="#red0287b95883-1" id="id1">[1]</a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>activations</strong><span class="classifier">numpy array</span></dt><dd><p>Beat activation function.</p>
+</dd>
+<dt><strong>min_tau</strong><span class="classifier">int, optional</span></dt><dd><p>Minimal delay for the auto-correlation function [frames].</p>
+</dd>
+<dt><strong>max_tau</strong><span class="classifier">int, optional</span></dt><dd><p>Maximal delay for the auto-correlation function [frames].</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>histogram_bins</strong><span class="classifier">numpy array</span></dt><dd><p>Bins of the tempo histogram.</p>
+</dd>
+<dt><strong>histogram_delays</strong><span class="classifier">numpy array</span></dt><dd><p>Corresponding delays [frames].</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">References</p>
+<div role="list" class="citation-list">
+<div class="citation" id="red0287b95883-1" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id1">1</a><span class="fn-bracket">]</span></span>
+<p>Sebastian Böck and Markus Schedl,
+“Enhanced Beat Tracking with Context-Aware Neural Networks”,
+Proceedings of the 14th International Conference on Digital Audio
+Effects (DAFx), 2011.</p>
+</div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="madmom.features.tempo.interval_histogram_comb">
+<span class="sig-prename descclassname"><span class="pre">madmom.features.tempo.</span></span><span class="sig-name descname"><span class="pre">interval_histogram_comb</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">activations</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">alpha</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">min_tau</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_tau</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.features.tempo.interval_histogram_comb" title="Link to this definition"></a></dt>
+<dd><p>Compute the interval histogram of the given (beat) activation function via
+a bank of resonating comb filters as in <a class="reference internal" href="#ree5cfb410dd5-1" id="id3">[1]</a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>activations</strong><span class="classifier">numpy array</span></dt><dd><p>Beat activation function.</p>
+</dd>
+<dt><strong>alpha</strong><span class="classifier">float or numpy array</span></dt><dd><p>Scaling factor for the comb filter; if only a single value is given,
+the same scaling factor for all delays is assumed.</p>
+</dd>
+<dt><strong>min_tau</strong><span class="classifier">int, optional</span></dt><dd><p>Minimal delay for the comb filter [frames].</p>
+</dd>
+<dt><strong>max_tau</strong><span class="classifier">int, optional</span></dt><dd><p>Maximal delta for comb filter [frames].</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>histogram_bins</strong><span class="classifier">numpy array</span></dt><dd><p>Bins of the tempo histogram.</p>
+</dd>
+<dt><strong>histogram_delays</strong><span class="classifier">numpy array</span></dt><dd><p>Corresponding delays [frames].</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">References</p>
+<div role="list" class="citation-list">
+<div class="citation" id="ree5cfb410dd5-1" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id3">1</a><span class="fn-bracket">]</span></span>
+<p>Sebastian Böck, Florian Krebs and Gerhard Widmer,
+“Accurate Tempo Estimation based on Recurrent Neural Networks and
+Resonating Comb Filters”,
+Proceedings of the 16th International Society for Music Information
+Retrieval Conference (ISMIR), 2015.</p>
+</div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="madmom.features.tempo.dominant_interval">
+<span class="sig-prename descclassname"><span class="pre">madmom.features.tempo.</span></span><span class="sig-name descname"><span class="pre">dominant_interval</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">histogram</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">smooth</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.features.tempo.dominant_interval" title="Link to this definition"></a></dt>
+<dd><p>Extract the dominant interval of the given histogram.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>histogram</strong><span class="classifier">tuple</span></dt><dd><p>Histogram (tuple of 2 numpy arrays, the first giving the strengths of
+the bins and the second corresponding delay values).</p>
+</dd>
+<dt><strong>smooth</strong><span class="classifier">int or numpy array, optional</span></dt><dd><p>Smooth the histogram with the given kernel (size).</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>interval</strong><span class="classifier">int</span></dt><dd><p>Dominant interval.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>If <cite>smooth</cite> is an integer, a Hamming window of that length will be used as
+a smoothing kernel.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="madmom.features.tempo.detect_tempo">
+<span class="sig-prename descclassname"><span class="pre">madmom.features.tempo.</span></span><span class="sig-name descname"><span class="pre">detect_tempo</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">histogram</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fps</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">interpolate</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.features.tempo.detect_tempo" title="Link to this definition"></a></dt>
+<dd><p>Detect the dominant tempi from the given histogram.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>histogram</strong><span class="classifier">tuple</span></dt><dd><p>Histogram (tuple of 2 numpy arrays, the first giving the strengths of
+the bins and the second corresponding tempo/delay values).</p>
+</dd>
+<dt><strong>fps</strong><span class="classifier">float, optional</span></dt><dd><p>Frames per second. If ‘None’, the second element is interpreted as
+tempo values. If set, the histogram’s second element is interpreted as
+inter beat intervals (IBIs) in frames with the given rate.</p>
+</dd>
+<dt><strong>interpolate</strong><span class="classifier">bool, optional</span></dt><dd><p>Interpolate the histogram bins.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>tempi</strong><span class="classifier">numpy array</span></dt><dd><p>Numpy array with the dominant tempi [bpm] (first column) and their
+relative strengths (second column).</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="madmom.features.tempo.TempoHistogramProcessor">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">madmom.features.tempo.</span></span><span class="sig-name descname"><span class="pre">TempoHistogramProcessor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">min_bpm</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_bpm</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hist_buffer</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">10.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fps</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">online</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.features.tempo.TempoHistogramProcessor" title="Link to this definition"></a></dt>
+<dd><p>Tempo Histogram Processor class.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>min_bpm</strong><span class="classifier">float</span></dt><dd><p>Minimum tempo to detect [bpm].</p>
+</dd>
+<dt><strong>max_bpm</strong><span class="classifier">float</span></dt><dd><p>Maximum tempo to detect [bpm].</p>
+</dd>
+<dt><strong>hist_buffer</strong><span class="classifier">float</span></dt><dd><p>Aggregate the tempo histogram over <cite>hist_buffer</cite> seconds.</p>
+</dd>
+<dt><strong>fps</strong><span class="classifier">float, optional</span></dt><dd><p>Frames per second.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>This abstract class provides the basic tempo histogram functionality.
+Please use one of the following implementations:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#madmom.features.tempo.CombFilterTempoHistogramProcessor" title="madmom.features.tempo.CombFilterTempoHistogramProcessor"><code class="xref py py-class docutils literal notranslate"><span class="pre">CombFilterTempoHistogramProcessor</span></code></a>,</p></li>
+<li><p><a class="reference internal" href="#madmom.features.tempo.ACFTempoHistogramProcessor" title="madmom.features.tempo.ACFTempoHistogramProcessor"><code class="xref py py-class docutils literal notranslate"><span class="pre">ACFTempoHistogramProcessor</span></code></a> or</p></li>
+<li><p><a class="reference internal" href="#madmom.features.tempo.DBNTempoHistogramProcessor" title="madmom.features.tempo.DBNTempoHistogramProcessor"><code class="xref py py-class docutils literal notranslate"><span class="pre">DBNTempoHistogramProcessor</span></code></a>.</p></li>
+</ul>
+<dl class="py property">
+<dt class="sig sig-object py" id="madmom.features.tempo.TempoHistogramProcessor.min_interval">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">min_interval</span></span><a class="headerlink" href="#madmom.features.tempo.TempoHistogramProcessor.min_interval" title="Link to this definition"></a></dt>
+<dd><p>Minimum beat interval [frames].</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="madmom.features.tempo.TempoHistogramProcessor.max_interval">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">max_interval</span></span><a class="headerlink" href="#madmom.features.tempo.TempoHistogramProcessor.max_interval" title="Link to this definition"></a></dt>
+<dd><p>Maximum beat interval [frames].</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="madmom.features.tempo.TempoHistogramProcessor.intervals">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">intervals</span></span><a class="headerlink" href="#madmom.features.tempo.TempoHistogramProcessor.intervals" title="Link to this definition"></a></dt>
+<dd><p>Beat intervals [frames].</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.features.tempo.TempoHistogramProcessor.reset">
+<span class="sig-name descname"><span class="pre">reset</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#madmom.features.tempo.TempoHistogramProcessor.reset" title="Link to this definition"></a></dt>
+<dd><p>Reset the tempo histogram aggregation buffer.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="madmom.features.tempo.CombFilterTempoHistogramProcessor">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">madmom.features.tempo.</span></span><span class="sig-name descname"><span class="pre">CombFilterTempoHistogramProcessor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">min_bpm</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">40.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_bpm</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">250.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">alpha</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.79</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hist_buffer</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">10.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fps</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">online</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.features.tempo.CombFilterTempoHistogramProcessor" title="Link to this definition"></a></dt>
+<dd><p>Create a tempo histogram with a bank of resonating comb filters.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>min_bpm</strong><span class="classifier">float, optional</span></dt><dd><p>Minimum tempo to detect [bpm].</p>
+</dd>
+<dt><strong>max_bpm</strong><span class="classifier">float, optional</span></dt><dd><p>Maximum tempo to detect [bpm].</p>
+</dd>
+<dt><strong>alpha</strong><span class="classifier">float, optional</span></dt><dd><p>Scaling factor for the comb filter.</p>
+</dd>
+<dt><strong>hist_buffer</strong><span class="classifier">float</span></dt><dd><p>Aggregate the tempo histogram over <cite>hist_buffer</cite> seconds.</p>
+</dd>
+<dt><strong>fps</strong><span class="classifier">float, optional</span></dt><dd><p>Frames per second.</p>
+</dd>
+<dt><strong>online</strong><span class="classifier">bool, optional</span></dt><dd><p>Operate in online (i.e. causal) mode.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.features.tempo.CombFilterTempoHistogramProcessor.reset">
+<span class="sig-name descname"><span class="pre">reset</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#madmom.features.tempo.CombFilterTempoHistogramProcessor.reset" title="Link to this definition"></a></dt>
+<dd><p>Reset to initial state.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.features.tempo.CombFilterTempoHistogramProcessor.process_offline">
+<span class="sig-name descname"><span class="pre">process_offline</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">activations</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.features.tempo.CombFilterTempoHistogramProcessor.process_offline" title="Link to this definition"></a></dt>
+<dd><p>Compute the histogram of the beat intervals with a bank of resonating
+comb filters.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>activations</strong><span class="classifier">numpy array</span></dt><dd><p>Beat activation function.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>histogram_bins</strong><span class="classifier">numpy array</span></dt><dd><p>Bins of the beat interval histogram.</p>
+</dd>
+<dt><strong>histogram_delays</strong><span class="classifier">numpy array</span></dt><dd><p>Corresponding delays [frames].</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.features.tempo.CombFilterTempoHistogramProcessor.process_online">
+<span class="sig-name descname"><span class="pre">process_online</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">activations</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reset</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.features.tempo.CombFilterTempoHistogramProcessor.process_online" title="Link to this definition"></a></dt>
+<dd><p>Compute the histogram of the beat intervals with a bank of resonating
+comb filters in online mode.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>activations</strong><span class="classifier">float or numpy array, shape (N,)</span></dt><dd><p>One beat activation or a block of beat activations. Empty input
+returns the current histogram without advancing the state.</p>
+</dd>
+<dt><strong>reset</strong><span class="classifier">bool, optional</span></dt><dd><p>Reset to initial state before processing.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>histogram_bins</strong><span class="classifier">numpy array</span></dt><dd><p>Bins of the tempo histogram.</p>
+</dd>
+<dt><strong>histogram_delays</strong><span class="classifier">numpy array</span></dt><dd><p>Corresponding delays [frames].</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="madmom.features.tempo.ACFTempoHistogramProcessor">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">madmom.features.tempo.</span></span><span class="sig-name descname"><span class="pre">ACFTempoHistogramProcessor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">min_bpm</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">40.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_bpm</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">250.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hist_buffer</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">10.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fps</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">online</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.features.tempo.ACFTempoHistogramProcessor" title="Link to this definition"></a></dt>
+<dd><p>Create a tempo histogram with autocorrelation.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>min_bpm</strong><span class="classifier">float, optional</span></dt><dd><p>Minimum tempo to detect [bpm].</p>
+</dd>
+<dt><strong>max_bpm</strong><span class="classifier">float, optional</span></dt><dd><p>Maximum tempo to detect [bpm].</p>
+</dd>
+<dt><strong>hist_buffer</strong><span class="classifier">float</span></dt><dd><p>Aggregate the tempo histogram over <cite>hist_buffer</cite> seconds.</p>
+</dd>
+<dt><strong>fps</strong><span class="classifier">float, optional</span></dt><dd><p>Frames per second.</p>
+</dd>
+<dt><strong>online</strong><span class="classifier">bool, optional</span></dt><dd><p>Operate in online (i.e. causal) mode.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.features.tempo.ACFTempoHistogramProcessor.reset">
+<span class="sig-name descname"><span class="pre">reset</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#madmom.features.tempo.ACFTempoHistogramProcessor.reset" title="Link to this definition"></a></dt>
+<dd><p>Reset to initial state.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.features.tempo.ACFTempoHistogramProcessor.process_offline">
+<span class="sig-name descname"><span class="pre">process_offline</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">activations</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.features.tempo.ACFTempoHistogramProcessor.process_offline" title="Link to this definition"></a></dt>
+<dd><p>Compute the histogram of the beat intervals with the autocorrelation
+function.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>activations</strong><span class="classifier">numpy array</span></dt><dd><p>Beat activation function.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>histogram_bins</strong><span class="classifier">numpy array</span></dt><dd><p>Bins of the beat interval histogram.</p>
+</dd>
+<dt><strong>histogram_delays</strong><span class="classifier">numpy array</span></dt><dd><p>Corresponding delays [frames].</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.features.tempo.ACFTempoHistogramProcessor.process_online">
+<span class="sig-name descname"><span class="pre">process_online</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">activations</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reset</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.features.tempo.ACFTempoHistogramProcessor.process_online" title="Link to this definition"></a></dt>
+<dd><p>Compute the histogram of the beat intervals with the autocorrelation
+function in online mode.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>activations</strong><span class="classifier">float or numpy array, shape (N,)</span></dt><dd><p>One beat activation or a block of beat activations. Empty input
+returns the current histogram without advancing the state.</p>
+</dd>
+<dt><strong>reset</strong><span class="classifier">bool, optional</span></dt><dd><p>Reset to initial state before processing.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>histogram_bins</strong><span class="classifier">numpy array</span></dt><dd><p>Bins of the tempo histogram.</p>
+</dd>
+<dt><strong>histogram_delays</strong><span class="classifier">numpy array</span></dt><dd><p>Corresponding delays [frames].</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="madmom.features.tempo.DBNTempoHistogramProcessor">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">madmom.features.tempo.</span></span><span class="sig-name descname"><span class="pre">DBNTempoHistogramProcessor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">min_bpm</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">40.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_bpm</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">250.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hist_buffer</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">10.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fps</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">online</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.features.tempo.DBNTempoHistogramProcessor" title="Link to this definition"></a></dt>
+<dd><p>Create a tempo histogram with a dynamic Bayesian network (DBN).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>min_bpm</strong><span class="classifier">float, optional</span></dt><dd><p>Minimum tempo to detect [bpm].</p>
+</dd>
+<dt><strong>max_bpm</strong><span class="classifier">float, optional</span></dt><dd><p>Maximum tempo to detect [bpm].</p>
+</dd>
+<dt><strong>hist_buffer</strong><span class="classifier">float</span></dt><dd><p>Aggregate the tempo histogram over <cite>hist_buffer</cite> seconds.</p>
+</dd>
+<dt><strong>fps</strong><span class="classifier">float, optional</span></dt><dd><p>Frames per second.</p>
+</dd>
+<dt><strong>online</strong><span class="classifier">bool, optional</span></dt><dd><p>Operate in online (i.e. causal) mode.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.features.tempo.DBNTempoHistogramProcessor.reset">
+<span class="sig-name descname"><span class="pre">reset</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#madmom.features.tempo.DBNTempoHistogramProcessor.reset" title="Link to this definition"></a></dt>
+<dd><p>Reset DBN to initial state.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.features.tempo.DBNTempoHistogramProcessor.process_offline">
+<span class="sig-name descname"><span class="pre">process_offline</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">activations</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.features.tempo.DBNTempoHistogramProcessor.process_offline" title="Link to this definition"></a></dt>
+<dd><p>Compute the histogram of the beat intervals with a DBN.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>activations</strong><span class="classifier">numpy array</span></dt><dd><p>Beat activation function.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>histogram_bins</strong><span class="classifier">numpy array</span></dt><dd><p>Bins of the beat interval histogram.</p>
+</dd>
+<dt><strong>histogram_delays</strong><span class="classifier">numpy array</span></dt><dd><p>Corresponding delays [frames].</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.features.tempo.DBNTempoHistogramProcessor.process_online">
+<span class="sig-name descname"><span class="pre">process_online</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">activations</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reset</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.features.tempo.DBNTempoHistogramProcessor.process_online" title="Link to this definition"></a></dt>
+<dd><p>Compute the histogram of the beat intervals with a DBN using the
+forward algorithm.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>activations</strong><span class="classifier">float or numpy array, shape (N,)</span></dt><dd><p>One beat activation or a block of beat activations. Empty input
+returns the current histogram without advancing the state.</p>
+</dd>
+<dt><strong>reset</strong><span class="classifier">bool, optional</span></dt><dd><p>Reset DBN to initial state before processing.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>histogram_bins</strong><span class="classifier">numpy array</span></dt><dd><p>Bins of the tempo histogram.</p>
+</dd>
+<dt><strong>histogram_delays</strong><span class="classifier">numpy array</span></dt><dd><p>Corresponding delays [frames].</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="madmom.features.tempo.TCNTempoHistogramProcessor">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">madmom.features.tempo.</span></span><span class="sig-name descname"><span class="pre">TCNTempoHistogramProcessor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">min_bpm</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">40.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_bpm</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">250.0</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.features.tempo.TCNTempoHistogramProcessor" title="Link to this definition"></a></dt>
+<dd><p>Derive a tempo histogram from (multi-task) TCN output.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>min_bpm</strong><span class="classifier">float, optional</span></dt><dd><p>Minimum tempo to detect [bpm].</p>
+</dd>
+<dt><strong>max_bpm</strong><span class="classifier">float, optional</span></dt><dd><p>Maximum tempo to detect [bpm].</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">References</p>
+<div role="list" class="citation-list">
+<div class="citation" id="r1058bb8c51db-1" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></span>
+<p>Sebastian Böck, Matthew Davies and Peter Knees,
+“Multi-Task learning of tempo and beat: learning one to improve the
+other”,
+Proceedings of the 20th International Society for Music Information
+Retrieval Conference (ISMIR), 2019.</p>
+</div>
+</div>
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.features.tempo.TCNTempoHistogramProcessor.process">
+<span class="sig-name descname"><span class="pre">process</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.features.tempo.TCNTempoHistogramProcessor.process" title="Link to this definition"></a></dt>
+<dd><p>Extract tempo histogram from (multi-task) TCN output.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>data</strong><span class="classifier">numpy array or tuple of numpy arrays</span></dt><dd><p>Tempo-task (numpy array) or multi-task (tuple) output of TCN.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>histogram_bins</strong><span class="classifier">numpy array</span></dt><dd><p>Bins of tempo histogram, i.e. tempo strengths.</p>
+</dd>
+<dt><strong>histogram_tempi</strong><span class="classifier">numpy array</span></dt><dd><p>Corresponding tempi [bpm].</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="madmom.features.tempo.TempoEstimationProcessor">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">madmom.features.tempo.</span></span><span class="sig-name descname"><span class="pre">TempoEstimationProcessor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">method</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'comb'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">min_bpm</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">40.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_bpm</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">250.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">act_smooth</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.14</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hist_smooth</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">9</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fps</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">online</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">histogram_processor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">interpolate</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.features.tempo.TempoEstimationProcessor" title="Link to this definition"></a></dt>
+<dd><p>Tempo Estimation Processor class.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>method</strong><span class="classifier">{‘comb’, ‘acf’, ‘dbn’, None}</span></dt><dd><p>Method used for tempo histogram creation, e.g. from a beat
+activation function or tempo classification layer.</p>
+</dd>
+<dt><strong>min_bpm</strong><span class="classifier">float, optional</span></dt><dd><p>Minimum tempo to detect [bpm].</p>
+</dd>
+<dt><strong>max_bpm</strong><span class="classifier">float, optional</span></dt><dd><p>Maximum tempo to detect [bpm].</p>
+</dd>
+<dt><strong>act_smooth</strong><span class="classifier">float, optional</span></dt><dd><p>Smooth the activation function over <cite>act_smooth</cite> seconds.</p>
+</dd>
+<dt><strong>hist_smooth</strong><span class="classifier">int, optional</span></dt><dd><p>Smooth the tempo histogram over <cite>hist_smooth</cite> bins.</p>
+</dd>
+<dt><strong>alpha</strong><span class="classifier">float, optional</span></dt><dd><p>Scaling factor for the comb filter.</p>
+</dd>
+<dt><strong>fps</strong><span class="classifier">float, optional</span></dt><dd><p>Frames per second.</p>
+</dd>
+<dt><strong>histogram_processor</strong><span class="classifier"><a class="reference internal" href="#madmom.features.tempo.TempoHistogramProcessor" title="madmom.features.tempo.TempoHistogramProcessor"><code class="xref py py-class docutils literal notranslate"><span class="pre">TempoHistogramProcessor</span></code></a>, optional</span></dt><dd><p>Processor used to create a tempo histogram.</p>
+</dd>
+<dt><strong>interpolate</strong><span class="classifier">bool, optional</span></dt><dd><p>Interpolate tempo with quadratic interpolation.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<p>Create a TempoEstimationProcessor. The returned array represents the
+estimated tempi (given in beats per minute) and their relative strength.</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">proc</span> <span class="o">=</span> <span class="n">TempoEstimationProcessor</span><span class="p">(</span><span class="n">fps</span><span class="o">=</span><span class="mi">100</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">proc</span>
+<span class="go">&lt;madmom.features.tempo.TempoEstimationProcessor object at 0x...&gt;</span>
+</pre></div>
+</div>
+<p>Call this TempoEstimationProcessor with the beat activation function
+obtained by RNNBeatProcessor to estimate the tempi.</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">madmom.features.beats</span><span class="w"> </span><span class="kn">import</span> <span class="n">RNNBeatProcessor</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">act</span> <span class="o">=</span> <span class="n">RNNBeatProcessor</span><span class="p">()(</span><span class="s1">'tests/data/audio/sample.wav'</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">proc</span><span class="p">(</span><span class="n">act</span><span class="p">)</span>
+<span class="go">array([[176.47059,  0.47469],</span>
+<span class="go">       [117.64706,  0.17667],</span>
+<span class="go">       [240.     ,  0.15371],</span>
+<span class="go">       [ 68.96552,  0.09864],</span>
+<span class="go">       [ 82.19178,  0.09629]])</span>
+</pre></div>
+</div>
+<dl class="py property">
+<dt class="sig sig-object py" id="madmom.features.tempo.TempoEstimationProcessor.min_bpm">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">min_bpm</span></span><a class="headerlink" href="#madmom.features.tempo.TempoEstimationProcessor.min_bpm" title="Link to this definition"></a></dt>
+<dd><p>Minimum tempo [bpm].</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="madmom.features.tempo.TempoEstimationProcessor.max_bpm">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">max_bpm</span></span><a class="headerlink" href="#madmom.features.tempo.TempoEstimationProcessor.max_bpm" title="Link to this definition"></a></dt>
+<dd><p>Maximum  tempo [bpm].</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="madmom.features.tempo.TempoEstimationProcessor.intervals">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">intervals</span></span><a class="headerlink" href="#madmom.features.tempo.TempoEstimationProcessor.intervals" title="Link to this definition"></a></dt>
+<dd><p>Beat intervals [frames].</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="madmom.features.tempo.TempoEstimationProcessor.min_interval">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">min_interval</span></span><a class="headerlink" href="#madmom.features.tempo.TempoEstimationProcessor.min_interval" title="Link to this definition"></a></dt>
+<dd><p>Minimum beat interval [frames].</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="madmom.features.tempo.TempoEstimationProcessor.max_interval">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">max_interval</span></span><a class="headerlink" href="#madmom.features.tempo.TempoEstimationProcessor.max_interval" title="Link to this definition"></a></dt>
+<dd><p>Maximum beat interval [frames].</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.features.tempo.TempoEstimationProcessor.reset">
+<span class="sig-name descname"><span class="pre">reset</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#madmom.features.tempo.TempoEstimationProcessor.reset" title="Link to this definition"></a></dt>
+<dd><p>Reset to initial state.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.features.tempo.TempoEstimationProcessor.process_offline">
+<span class="sig-name descname"><span class="pre">process_offline</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">activations</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.features.tempo.TempoEstimationProcessor.process_offline" title="Link to this definition"></a></dt>
+<dd><p>Detect the tempi from the (beat) activations.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>activations</strong><span class="classifier">numpy array</span></dt><dd><p>Beat activation function.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>tempi</strong><span class="classifier">numpy array</span></dt><dd><p>Array with the dominant tempi [bpm] (first column) and their
+relative strengths (second column).</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.features.tempo.TempoEstimationProcessor.process_online">
+<span class="sig-name descname"><span class="pre">process_online</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">activations</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reset</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.features.tempo.TempoEstimationProcessor.process_online" title="Link to this definition"></a></dt>
+<dd><p>Detect the tempi from the (beat) activations in online mode.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>activations</strong><span class="classifier">numpy array</span></dt><dd><p>Beat activation function processed frame by frame.</p>
+</dd>
+<dt><strong>reset</strong><span class="classifier">bool, optional</span></dt><dd><p>Reset the TempoEstimationProcessor to its initial state before
+processing.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>tempi</strong><span class="classifier">numpy array</span></dt><dd><p>Array with the dominant tempi [bpm] (first column) and their
+relative strengths (second column).</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.features.tempo.TempoEstimationProcessor.interval_histogram">
+<span class="sig-name descname"><span class="pre">interval_histogram</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">activations</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.features.tempo.TempoEstimationProcessor.interval_histogram" title="Link to this definition"></a></dt>
+<dd><p>Compute the histogram of the beat intervals.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>activations</strong><span class="classifier">numpy array</span></dt><dd><p>Beat activation function.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>histogram_bins</strong><span class="classifier">numpy array</span></dt><dd><p>Bins of the beat interval histogram.</p>
+</dd>
+<dt><strong>histogram_delays</strong><span class="classifier">numpy array</span></dt><dd><p>Corresponding delays [frames].</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.features.tempo.TempoEstimationProcessor.dominant_interval">
+<span class="sig-name descname"><span class="pre">dominant_interval</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">histogram</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.features.tempo.TempoEstimationProcessor.dominant_interval" title="Link to this definition"></a></dt>
+<dd><p>Extract the dominant interval of the given histogram.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>histogram</strong><span class="classifier">tuple</span></dt><dd><p>Histogram (tuple of 2 numpy arrays, the first giving the strengths
+of the bins and the second corresponding delay values).</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>interval</strong><span class="classifier">int</span></dt><dd><p>Dominant interval.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.features.tempo.TempoEstimationProcessor.add_arguments">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">add_arguments</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parser</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">method</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">min_bpm</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_bpm</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">act_smooth</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hist_smooth</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hist_buffer</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">alpha</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">interpolate</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.features.tempo.TempoEstimationProcessor.add_arguments" title="Link to this definition"></a></dt>
+<dd><p>Add tempo estimation related arguments to an existing parser.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>parser</strong><span class="classifier">argparse parser instance</span></dt><dd><p>Existing argparse parser.</p>
+</dd>
+<dt><strong>method</strong><span class="classifier">{‘comb’, ‘acf’, ‘dbn’}</span></dt><dd><p>Method used for tempo estimation.</p>
+</dd>
+<dt><strong>min_bpm</strong><span class="classifier">float, optional</span></dt><dd><p>Minimum tempo to detect [bpm].</p>
+</dd>
+<dt><strong>max_bpm</strong><span class="classifier">float, optional</span></dt><dd><p>Maximum tempo to detect [bpm].</p>
+</dd>
+<dt><strong>act_smooth</strong><span class="classifier">float, optional</span></dt><dd><p>Smooth the activation function over <cite>act_smooth</cite> seconds.</p>
+</dd>
+<dt><strong>hist_smooth</strong><span class="classifier">int, optional</span></dt><dd><p>Smooth the tempo histogram over <cite>hist_smooth</cite> bins.</p>
+</dd>
+<dt><strong>hist_buffer</strong><span class="classifier">float, optional</span></dt><dd><p>Aggregate the tempo histogram over <cite>hist_buffer</cite> seconds.</p>
+</dd>
+<dt><strong>alpha</strong><span class="classifier">float, optional</span></dt><dd><p>Scaling factor for the comb filter.</p>
+</dd>
+<dt><strong>interpolate</strong><span class="classifier">bool, optional</span></dt><dd><p>Interpolate tempo with quadratic interpolation.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>parser_group</strong><span class="classifier">argparse argument group</span></dt><dd><p>Tempo argument parser group.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>Parameters are included in the group only if they are not ‘None’.</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="onsets.html" class="btn btn-neutral float-left" title="madmom.features.onsets" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../io.html" class="btn btn-neutral float-right" title="madmom.io" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2015, madmom development team.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

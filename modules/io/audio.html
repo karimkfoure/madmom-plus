@@ -1,0 +1,547 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>madmom.io.audio &mdash; madmom-plus 0.17.0.dev1 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=be04d461"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="madmom.io.midi" href="midi.html" />
+    <link rel="prev" title="madmom.io" href="../io.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            madmom-plus
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../compatibility.html">Compatibility and source credits</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../native.html">Native online beat core</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../online-processing.html">Downbeat tracking options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../usage.html">Usage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../tutorial.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../development.html">Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../citation.html">Citation</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API Reference</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../audio.html">madmom.audio</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../features.html">madmom.features</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../io.html">madmom.io</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../io.html#madmom.io.open_file"><code class="docutils literal notranslate"><span class="pre">open_file()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../io.html#madmom.io.load_events"><code class="docutils literal notranslate"><span class="pre">load_events()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../io.html#madmom.io.write_events"><code class="docutils literal notranslate"><span class="pre">write_events()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../io.html#madmom.io.load_onsets"><code class="docutils literal notranslate"><span class="pre">load_onsets()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../io.html#madmom.io.write_onsets"><code class="docutils literal notranslate"><span class="pre">write_onsets()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../io.html#madmom.io.load_beats"><code class="docutils literal notranslate"><span class="pre">load_beats()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../io.html#madmom.io.write_beats"><code class="docutils literal notranslate"><span class="pre">write_beats()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../io.html#madmom.io.load_downbeats"><code class="docutils literal notranslate"><span class="pre">load_downbeats()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../io.html#madmom.io.write_downbeats"><code class="docutils literal notranslate"><span class="pre">write_downbeats()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../io.html#madmom.io.load_notes"><code class="docutils literal notranslate"><span class="pre">load_notes()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../io.html#madmom.io.write_notes"><code class="docutils literal notranslate"><span class="pre">write_notes()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../io.html#madmom.io.load_segments"><code class="docutils literal notranslate"><span class="pre">load_segments()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../io.html#madmom.io.write_segments"><code class="docutils literal notranslate"><span class="pre">write_segments()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../io.html#madmom.io.load_chords"><code class="docutils literal notranslate"><span class="pre">load_chords()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../io.html#madmom.io.write_chords"><code class="docutils literal notranslate"><span class="pre">write_chords()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../io.html#madmom.io.load_key"><code class="docutils literal notranslate"><span class="pre">load_key()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../io.html#madmom.io.write_key"><code class="docutils literal notranslate"><span class="pre">write_key()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../io.html#madmom.io.load_tempo"><code class="docutils literal notranslate"><span class="pre">load_tempo()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../io.html#madmom.io.write_tempo"><code class="docutils literal notranslate"><span class="pre">write_tempo()</span></code></a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../io.html#submodules">Submodules</a><ul class="current">
+<li class="toctree-l3 current"><a class="current reference internal" href="#">madmom.io.audio</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.io.audio.LoadAudioFileError"><code class="docutils literal notranslate"><span class="pre">LoadAudioFileError</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.io.audio.decode_to_disk"><code class="docutils literal notranslate"><span class="pre">decode_to_disk()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.io.audio.decode_to_pipe"><code class="docutils literal notranslate"><span class="pre">decode_to_pipe()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.io.audio.nonstreamable_mp4_file_object"><code class="docutils literal notranslate"><span class="pre">nonstreamable_mp4_file_object()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.io.audio.decode_to_memory"><code class="docutils literal notranslate"><span class="pre">decode_to_memory()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.io.audio.get_file_info"><code class="docutils literal notranslate"><span class="pre">get_file_info()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.io.audio.load_ffmpeg_file"><code class="docutils literal notranslate"><span class="pre">load_ffmpeg_file()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.io.audio.load_wave_file"><code class="docutils literal notranslate"><span class="pre">load_wave_file()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.io.audio.write_wave_file"><code class="docutils literal notranslate"><span class="pre">write_wave_file()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.io.audio.load_audio_file"><code class="docutils literal notranslate"><span class="pre">load_audio_file()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="midi.html">madmom.io.midi</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../ml.html">madmom.ml</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../utils.html">madmom.utils</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../processors.html">madmom.processors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../evaluation.html">madmom.evaluation</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">madmom-plus</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../io.html">madmom.io</a></li>
+      <li class="breadcrumb-item active">madmom.io.audio</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/modules/io/audio.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-madmom.io.audio">
+<span id="madmom-io-audio"></span><h1>madmom.io.audio<a class="headerlink" href="#module-madmom.io.audio" title="Link to this heading"></a></h1>
+<p>This module contains audio input/output functionality.</p>
+<dl class="py exception">
+<dt class="sig sig-object py" id="madmom.io.audio.LoadAudioFileError">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">madmom.io.audio.</span></span><span class="sig-name descname"><span class="pre">LoadAudioFileError</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.io.audio.LoadAudioFileError" title="Link to this definition"></a></dt>
+<dd><p>Exception to be raised whenever an audio file could not be loaded.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="madmom.io.audio.decode_to_disk">
+<span class="sig-prename descclassname"><span class="pre">madmom.io.audio.</span></span><span class="sig-name descname"><span class="pre">decode_to_disk</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">infile</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fmt</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'f32le'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sample_rate</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_channels</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">channel</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">skip</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_len</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">outfile</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tmp_dir</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tmp_suffix</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cmd</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'ffmpeg'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">replaygain_mode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">replaygain_preamp</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.io.audio.decode_to_disk" title="Link to this definition"></a></dt>
+<dd><p>Decode the given audio file to another file.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>infile</strong><span class="classifier">str</span></dt><dd><p>Name of the audio sound file to decode.</p>
+</dd>
+<dt><strong>fmt</strong><span class="classifier">{‘f32le’, ‘s16le’}, optional</span></dt><dd><p>Format of the samples:
+- ‘f32le’ for float32, little-endian,
+- ‘s16le’ for signed 16-bit int, little-endian.</p>
+</dd>
+<dt><strong>sample_rate</strong><span class="classifier">int, optional</span></dt><dd><p>Sample rate to re-sample the signal to (if set) [Hz].</p>
+</dd>
+<dt><strong>num_channels</strong><span class="classifier">int, optional</span></dt><dd><p>Number of channels to reduce the signal to.
+If ‘None’, return the signal with its original channels,
+or whatever is selected by <cite>channel</cite>.</p>
+</dd>
+<dt><strong>channel</strong><span class="classifier">int, optional</span></dt><dd><p>When reducing a signal to <cite>num_channels</cite> of 1, use this channel,
+or ‘None’ to return the average across all channels.</p>
+</dd>
+<dt><strong>skip</strong><span class="classifier">float, optional</span></dt><dd><p>Number of seconds to skip at beginning of file.</p>
+</dd>
+<dt><strong>max_len</strong><span class="classifier">float, optional</span></dt><dd><p>Maximum length in seconds to decode.</p>
+</dd>
+<dt><strong>outfile</strong><span class="classifier">str, optional</span></dt><dd><p>The file to decode the sound file to; if not given, a temporary file
+will be created.</p>
+</dd>
+<dt><strong>tmp_dir</strong><span class="classifier">str, optional</span></dt><dd><p>The directory to create the temporary file in (if no <cite>outfile</cite> is
+given).</p>
+</dd>
+<dt><strong>tmp_suffix</strong><span class="classifier">str, optional</span></dt><dd><p>The file suffix for the temporary file if no <cite>outfile</cite> is given; e.g.
+“.pcm” (including the dot).</p>
+</dd>
+<dt><strong>cmd</strong><span class="classifier">{‘ffmpeg’, ‘avconv’}, optional</span></dt><dd><p>Decoding command (defaults to ffmpeg, alternatively supports avconv).</p>
+</dd>
+<dt><strong>replaygain_mode</strong><span class="classifier">{None, ‘track’,’album’}, optional</span></dt><dd><p>Specify the ReplayGain volume-levelling mode (None to disable).</p>
+</dd>
+<dt><strong>replaygain_preamp</strong><span class="classifier">float, optional</span></dt><dd><p>ReplayGain preamp volume change level (in dB).</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>outfile</strong><span class="classifier">str</span></dt><dd><p>The output file name.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="madmom.io.audio.decode_to_pipe">
+<span class="sig-prename descclassname"><span class="pre">madmom.io.audio.</span></span><span class="sig-name descname"><span class="pre">decode_to_pipe</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">infile</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fmt</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'f32le'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sample_rate</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_channels</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">channel</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">skip</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_len</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">buf_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">-1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cmd</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'ffmpeg'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">replaygain_mode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">replaygain_preamp</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.io.audio.decode_to_pipe" title="Link to this definition"></a></dt>
+<dd><p>Decode the given audio and return a file-like object for reading the
+samples, as well as a process object.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>infile</strong><span class="classifier">str</span></dt><dd><p>Name of the audio sound file to decode.</p>
+</dd>
+<dt><strong>fmt</strong><span class="classifier">{‘f32le’, ‘s16le’}, optional</span></dt><dd><p>Format of the samples:
+- ‘f32le’ for float32, little-endian,
+- ‘s16le’ for signed 16-bit int, little-endian.</p>
+</dd>
+<dt><strong>sample_rate</strong><span class="classifier">int, optional</span></dt><dd><p>Sample rate to re-sample the signal to (if set) [Hz].</p>
+</dd>
+<dt><strong>num_channels</strong><span class="classifier">int, optional</span></dt><dd><p>Number of channels to reduce the signal to.
+If ‘None’, return the signal with its original channels,
+or whatever is selected by <cite>channel</cite>.</p>
+</dd>
+<dt><strong>channel</strong><span class="classifier">int, optional</span></dt><dd><p>When reducing a signal to <cite>num_channels</cite> of 1, use this channel,
+or ‘None’ to return the average across all channels.</p>
+</dd>
+<dt><strong>skip</strong><span class="classifier">float, optional</span></dt><dd><p>Number of seconds to skip at beginning of file.</p>
+</dd>
+<dt><strong>max_len</strong><span class="classifier">float, optional</span></dt><dd><p>Maximum length in seconds to decode.</p>
+</dd>
+<dt><strong>buf_size</strong><span class="classifier">int, optional</span></dt><dd><p>Size of buffer for the file-like object:
+- ‘-1’ means OS default (default),
+- ‘0’ means unbuffered,
+- ‘1’ means line-buffered, any other value is the buffer size in bytes.</p>
+</dd>
+<dt><strong>cmd</strong><span class="classifier">{‘ffmpeg’,’avconv’}, optional</span></dt><dd><p>Decoding command (defaults to ffmpeg, alternatively supports avconv).</p>
+</dd>
+<dt><strong>replaygain_mode</strong><span class="classifier">{None, ‘track’,’album’}, optional</span></dt><dd><p>Specify the ReplayGain volume-levelling mode (None to disable).</p>
+</dd>
+<dt><strong>replaygain_preamp</strong><span class="classifier">float, optional</span></dt><dd><p>ReplayGain preamp volume change level (in dB).</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>pipe</strong><span class="classifier">file-like object</span></dt><dd><p>File-like object for reading the decoded samples.</p>
+</dd>
+<dt><strong>proc</strong><span class="classifier">process object</span></dt><dd><p>Process object for the decoding process.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>To stop decoding the file, call close() on the returned file-like object,
+then call wait() on the returned process object.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="madmom.io.audio.nonstreamable_mp4_file_object">
+<span class="sig-prename descclassname"><span class="pre">madmom.io.audio.</span></span><span class="sig-name descname"><span class="pre">nonstreamable_mp4_file_object</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">infile</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cmd</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'ffprobe'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.io.audio.nonstreamable_mp4_file_object" title="Link to this definition"></a></dt>
+<dd><p>Test if the given audio file object is a non-streamable MPEG4 container.
+Decode the given audio and return a file-like object for reading the
+samples, as well as a process object.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>infile</strong><span class="classifier">file_types</span></dt><dd><p>File object to decode.</p>
+</dd>
+<dt><strong>cmd</strong><span class="classifier">{‘ffprobe’, ‘avprobe’}, optional</span></dt><dd><p>Probing command (defaults to ffprobe, alternatively supports avprobe).</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>boolean</dt><dd><p>True when audio is non-streamable container, False otherwise.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="madmom.io.audio.decode_to_memory">
+<span class="sig-prename descclassname"><span class="pre">madmom.io.audio.</span></span><span class="sig-name descname"><span class="pre">decode_to_memory</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">infile</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fmt</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'f32le'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sample_rate</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_channels</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">channel</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">skip</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_len</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cmd_decode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'ffmpeg'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cmd_probe</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'ffprobe'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">replaygain_mode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">replaygain_preamp</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.io.audio.decode_to_memory" title="Link to this definition"></a></dt>
+<dd><p>Decode the given audio and return it as a binary string representation.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>infile</strong><span class="classifier">str</span></dt><dd><p>Name of the audio sound file to decode.</p>
+</dd>
+<dt><strong>fmt</strong><span class="classifier">{‘f32le’, ‘s16le’}, optional</span></dt><dd><p>Format of the samples:
+- ‘f32le’ for float32, little-endian,
+- ‘s16le’ for signed 16-bit int, little-endian.</p>
+</dd>
+<dt><strong>sample_rate</strong><span class="classifier">int, optional</span></dt><dd><p>Sample rate to re-sample the signal to (if set) [Hz].</p>
+</dd>
+<dt><strong>num_channels</strong><span class="classifier">int, optional</span></dt><dd><p>Number of channels to reduce the signal to.
+If ‘None’, return the signal with its original channels,
+or whatever is selected by <cite>channel</cite>.</p>
+</dd>
+<dt><strong>channel</strong><span class="classifier">int, optional</span></dt><dd><p>When reducing a signal to <cite>num_channels</cite> of 1, use this channel,
+or ‘None’ to return the average across all channels.</p>
+</dd>
+<dt><strong>skip</strong><span class="classifier">float, optional</span></dt><dd><p>Number of seconds to skip at beginning of file.</p>
+</dd>
+<dt><strong>max_len</strong><span class="classifier">float, optional</span></dt><dd><p>Maximum length in seconds to decode.</p>
+</dd>
+<dt><strong>cmd_decode</strong><span class="classifier">{‘ffmpeg’, ‘avconv’}, optional</span></dt><dd><p>Decoding command (defaults to ffmpeg, alternatively supports avconv).</p>
+</dd>
+<dt><strong>cmd_probe</strong><span class="classifier">{‘ffprobe’, ‘avprobe’}, optional</span></dt><dd><p>Probing command (defaults to ffprobe, alternatively supports avprobe).</p>
+</dd>
+<dt><strong>replaygain_mode</strong><span class="classifier">{None, ‘track’,’album’}, optional</span></dt><dd><p>Specify the ReplayGain volume-levelling mode (None to disable).</p>
+</dd>
+<dt><strong>replaygain_preamp</strong><span class="classifier">float, optional</span></dt><dd><p>ReplayGain preamp volume change level (in dB).</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>samples</strong><span class="classifier">str</span></dt><dd><p>Binary string representation of the audio samples.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="madmom.io.audio.get_file_info">
+<span class="sig-prename descclassname"><span class="pre">madmom.io.audio.</span></span><span class="sig-name descname"><span class="pre">get_file_info</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">infile</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cmd</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'ffprobe'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.io.audio.get_file_info" title="Link to this definition"></a></dt>
+<dd><p>Extract and return information about audio files.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>infile</strong><span class="classifier">str</span></dt><dd><p>Name of the audio file.</p>
+</dd>
+<dt><strong>cmd</strong><span class="classifier">{‘ffprobe’, ‘avprobe’}, optional</span></dt><dd><p>Probing command (defaults to ffprobe, alternatively supports avprobe).</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>dict</dt><dd><p>Audio file information.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="madmom.io.audio.load_ffmpeg_file">
+<span class="sig-prename descclassname"><span class="pre">madmom.io.audio.</span></span><span class="sig-name descname"><span class="pre">load_ffmpeg_file</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">filename</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sample_rate</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_channels</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">channel</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">start</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stop</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dtype</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cmd_decode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'ffmpeg'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cmd_probe</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'ffprobe'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">replaygain_mode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">replaygain_preamp</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.io.audio.load_ffmpeg_file" title="Link to this definition"></a></dt>
+<dd><p>Load the audio data from the given file and return it as a numpy array.</p>
+<p>This uses ffmpeg (or avconv) and thus supports a lot of different file
+formats, resampling and channel conversions. The file will be fully decoded
+into memory if no start and stop positions are given.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>filename</strong><span class="classifier">str</span></dt><dd><p>Name of the audio sound file to load.</p>
+</dd>
+<dt><strong>sample_rate</strong><span class="classifier">int, optional</span></dt><dd><p>Sample rate to re-sample the signal to [Hz]; ‘None’ returns the signal
+in its original rate.</p>
+</dd>
+<dt><strong>num_channels</strong><span class="classifier">int, optional</span></dt><dd><p>Reduce or expand the signal to <cite>num_channels</cite> channels.
+If ‘None’, return the signal with its original channels,
+or whatever is selected by <cite>channel</cite>.</p>
+</dd>
+<dt><strong>channel</strong><span class="classifier">int, optional</span></dt><dd><p>When reducing a signal to <cite>num_channels</cite> of 1, use this channel,
+or ‘None’ to return the average across all channels.</p>
+</dd>
+<dt><strong>start</strong><span class="classifier">float, optional</span></dt><dd><p>Start position [seconds].</p>
+</dd>
+<dt><strong>stop</strong><span class="classifier">float, optional</span></dt><dd><p>Stop position [seconds].</p>
+</dd>
+<dt><strong>dtype</strong><span class="classifier">numpy dtype, optional</span></dt><dd><p>Numpy dtype to return the signal in (supports signed and unsigned
+8/16/32-bit integers, and single and double precision floats,
+each in little or big endian). If ‘None’, np.int16 is used.</p>
+</dd>
+<dt><strong>cmd_decode</strong><span class="classifier">{‘ffmpeg’, ‘avconv’}, optional</span></dt><dd><p>Decoding command (defaults to ffmpeg, alternatively supports avconv).</p>
+</dd>
+<dt><strong>cmd_probe</strong><span class="classifier">{‘ffprobe’, ‘avprobe’}, optional</span></dt><dd><p>Probing command (defaults to ffprobe, alternatively supports avprobe).</p>
+</dd>
+<dt><strong>replaygain_mode</strong><span class="classifier">{None, ‘track’,’album’}, optional</span></dt><dd><p>Specify the ReplayGain volume-levelling mode (None to disable).</p>
+</dd>
+<dt><strong>replaygain_preamp</strong><span class="classifier">float, optional</span></dt><dd><p>ReplayGain preamp volume change level (in dB).</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>signal</strong><span class="classifier">numpy array</span></dt><dd><p>Audio samples.</p>
+</dd>
+<dt><strong>sample_rate</strong><span class="classifier">int</span></dt><dd><p>Sample rate of the audio samples.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="madmom.io.audio.load_wave_file">
+<span class="sig-prename descclassname"><span class="pre">madmom.io.audio.</span></span><span class="sig-name descname"><span class="pre">load_wave_file</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">filename</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sample_rate</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_channels</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">channel</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">start</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stop</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dtype</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.io.audio.load_wave_file" title="Link to this definition"></a></dt>
+<dd><p>Load the audio data from the given file and return it as a numpy array.</p>
+<p>Only supports wave files, does not support re-sampling or arbitrary
+channel number conversions. Reads the data as a memory-mapped file with
+copy-on-write semantics to defer I/O costs until needed.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>filename</strong><span class="classifier">str</span></dt><dd><p>Name of the file.</p>
+</dd>
+<dt><strong>sample_rate</strong><span class="classifier">int, optional</span></dt><dd><p>Desired sample rate of the signal [Hz], or ‘None’ to return the
+signal in its original rate.</p>
+</dd>
+<dt><strong>num_channels</strong><span class="classifier">int, optional</span></dt><dd><p>Reduce or expand the signal to <cite>num_channels</cite> channels
+If ‘None’, return the signal with its original channels,
+or whichever is selected by <cite>channel</cite>.</p>
+</dd>
+<dt><strong>channel</strong><span class="classifier">int, optional</span></dt><dd><p>When reducing a signal to <cite>num_channels</cite> of 1, use this channel,
+or ‘None’ to return the average across all channels.</p>
+</dd>
+<dt><strong>start</strong><span class="classifier">float, optional</span></dt><dd><p>Start position [seconds].</p>
+</dd>
+<dt><strong>stop</strong><span class="classifier">float, optional</span></dt><dd><p>Stop position [seconds].</p>
+</dd>
+<dt><strong>dtype</strong><span class="classifier">numpy data type, optional</span></dt><dd><p>The data is returned with the given dtype. If ‘None’, it is returned
+with its original dtype, otherwise the signal gets rescaled. Integer
+dtypes use the complete value range, float dtypes the range [-1, +1].</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>signal</strong><span class="classifier">numpy array</span></dt><dd><p>Audio signal.</p>
+</dd>
+<dt><strong>sample_rate</strong><span class="classifier">int</span></dt><dd><p>Sample rate of the signal [Hz].</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>The <cite>start</cite> and <cite>stop</cite> positions are rounded to the closest sample; the
+sample corresponding to the <cite>stop</cite> value is not returned, thus consecutive
+segment starting with the previous <cite>stop</cite> can be concatenated to obtain
+the original signal without gaps or overlaps.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="madmom.io.audio.write_wave_file">
+<span class="sig-prename descclassname"><span class="pre">madmom.io.audio.</span></span><span class="sig-name descname"><span class="pre">write_wave_file</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">signal</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filename</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sample_rate</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.io.audio.write_wave_file" title="Link to this definition"></a></dt>
+<dd><p>Write the signal to disk as a .wav file.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>signal</strong><span class="classifier">numpy array or Signal</span></dt><dd><p>The signal to be written to file.</p>
+</dd>
+<dt><strong>filename</strong><span class="classifier">str</span></dt><dd><p>Name of the file.</p>
+</dd>
+<dt><strong>sample_rate</strong><span class="classifier">int, optional</span></dt><dd><p>Sample rate of the signal [Hz].</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>filename</strong><span class="classifier">str</span></dt><dd><p>Name of the file.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p><cite>sample_rate</cite> can be ‘None’ if <cite>signal</cite> is a <code class="xref py py-class docutils literal notranslate"><span class="pre">Signal</span></code> instance. If
+set, the given <cite>sample_rate</cite> is used instead of the signal’s sample rate.
+Must be given if <cite>signal</cite> is a ndarray.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="madmom.io.audio.load_audio_file">
+<span class="sig-prename descclassname"><span class="pre">madmom.io.audio.</span></span><span class="sig-name descname"><span class="pre">load_audio_file</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">filename</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sample_rate</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_channels</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">channel</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">start</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stop</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dtype</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">replaygain_mode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">replaygain_preamp</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.io.audio.load_audio_file" title="Link to this definition"></a></dt>
+<dd><p>Load the audio data from the given file and return it as a numpy array.
+This tries load_wave_file() load_ffmpeg_file() (for ffmpeg and avconv).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>filename</strong><span class="classifier">str or file handle</span></dt><dd><p>Name of the file or file handle.</p>
+</dd>
+<dt><strong>sample_rate</strong><span class="classifier">int, optional</span></dt><dd><p>Desired sample rate of the signal [Hz], or ‘None’ to return the
+signal in its original rate.</p>
+</dd>
+<dt><strong>num_channels</strong><span class="classifier">int, optional</span></dt><dd><p>Reduce or expand the signal to <cite>num_channels</cite> channels.
+If ‘None’, return the signal with its original channels,
+or whatever is selected by <cite>channel</cite>.</p>
+</dd>
+<dt><strong>channel</strong><span class="classifier">int, optional</span></dt><dd><p>When reducing a signal to <cite>num_channels</cite> of 1, use this channel,
+or ‘None’ to return the average across all channels.</p>
+</dd>
+<dt><strong>start</strong><span class="classifier">float, optional</span></dt><dd><p>Start position [seconds].</p>
+</dd>
+<dt><strong>stop</strong><span class="classifier">float, optional</span></dt><dd><p>Stop position [seconds].</p>
+</dd>
+<dt><strong>dtype</strong><span class="classifier">numpy data type, optional</span></dt><dd><p>The data is returned with the given dtype. If ‘None’, it is returned
+with its original dtype, otherwise the signal gets rescaled. Integer
+dtypes use the complete value range, float dtypes the range [-1, +1].</p>
+</dd>
+<dt><strong>replaygain_mode</strong><span class="classifier">{None, ‘track’,’album’}, optional</span></dt><dd><p>Specify the ReplayGain volume-levelling mode (None to disable).</p>
+</dd>
+<dt><strong>replaygain_preamp</strong><span class="classifier">float, optional</span></dt><dd><p>ReplayGain preamp volume change level (in dB).</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>signal</strong><span class="classifier">numpy array</span></dt><dd><p>Audio signal.</p>
+</dd>
+<dt><strong>sample_rate</strong><span class="classifier">int</span></dt><dd><p>Sample rate of the signal [Hz].</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>For wave files, the <cite>start</cite> and <cite>stop</cite> positions are rounded to the closest
+sample; the sample corresponding to the <cite>stop</cite> value is not returned, thus
+consecutive segment starting with the previous <cite>stop</cite> can be concatenated
+to obtain the original signal without gaps or overlaps.
+For all other audio files, this can not be guaranteed.</p>
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../io.html" class="btn btn-neutral float-left" title="madmom.io" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="midi.html" class="btn btn-neutral float-right" title="madmom.io.midi" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2015, madmom development team.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

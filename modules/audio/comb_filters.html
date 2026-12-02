@@ -1,0 +1,344 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>madmom.audio.comb_filters &mdash; madmom-plus 0.17.0.dev1 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=be04d461"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="madmom.audio.stft" href="stft.html" />
+    <link rel="prev" title="madmom.audio.filters" href="filters.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            madmom-plus
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../compatibility.html">Compatibility and source credits</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../native.html">Native online beat core</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../online-processing.html">Downbeat tracking options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../usage.html">Usage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../tutorial.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../development.html">Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../citation.html">Citation</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API Reference</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../audio.html">madmom.audio</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../audio.html#notes">Notes</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../audio.html#submodules">Submodules</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="signal.html">madmom.audio.signal</a></li>
+<li class="toctree-l3"><a class="reference internal" href="filters.html">madmom.audio.filters</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">madmom.audio.comb_filters</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.audio.comb_filters.CombFilterbankProcessor"><code class="docutils literal notranslate"><span class="pre">CombFilterbankProcessor</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.audio.comb_filters.comb_filter"><code class="docutils literal notranslate"><span class="pre">comb_filter()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.audio.comb_filters.feed_backward_comb_filter"><code class="docutils literal notranslate"><span class="pre">feed_backward_comb_filter()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.audio.comb_filters.feed_forward_comb_filter"><code class="docutils literal notranslate"><span class="pre">feed_forward_comb_filter()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="stft.html">madmom.audio.stft</a></li>
+<li class="toctree-l3"><a class="reference internal" href="spectrogram.html">madmom.audio.spectrogram</a></li>
+<li class="toctree-l3"><a class="reference internal" href="cepstrogram.html">madmom.audio.cepstrogram</a></li>
+<li class="toctree-l3"><a class="reference internal" href="chroma.html">madmom.audio.chroma</a></li>
+<li class="toctree-l3"><a class="reference internal" href="hpss.html">madmom.audio.hpss</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../features.html">madmom.features</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../io.html">madmom.io</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ml.html">madmom.ml</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../utils.html">madmom.utils</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../processors.html">madmom.processors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../evaluation.html">madmom.evaluation</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">madmom-plus</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../audio.html">madmom.audio</a></li>
+      <li class="breadcrumb-item active">madmom.audio.comb_filters</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/modules/audio/comb_filters.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-madmom.audio.comb_filters">
+<span id="madmom-audio-comb-filters"></span><h1>madmom.audio.comb_filters<a class="headerlink" href="#module-madmom.audio.comb_filters" title="Link to this heading"></a></h1>
+<p>This module contains comb-filter and comb-filterbank functionality.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="madmom.audio.comb_filters.CombFilterbankProcessor">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">madmom.audio.comb_filters.</span></span><span class="sig-name descname"><span class="pre">CombFilterbankProcessor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">filter_function</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tau</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">alpha</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.audio.comb_filters.CombFilterbankProcessor" title="Link to this definition"></a></dt>
+<dd><p>CombFilterbankProcessor class.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>filter_function</strong><span class="classifier">filter function or str</span></dt><dd><p>Filter function to use {feed_forward_comb_filter,
+feed_backward_comb_filter} or a string literal {‘forward’, ‘backward’}.</p>
+</dd>
+<dt><strong>tau</strong><span class="classifier">list or numpy array, shape (N,)</span></dt><dd><p>Delay length(s) [frames].</p>
+</dd>
+<dt><strong>alpha</strong><span class="classifier">list or numpy array, shape (N,)</span></dt><dd><p>Corresponding scaling factor(s).</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p><cite>tau</cite> and <cite>alpha</cite> must have the same length.</p>
+<p class="rubric">Examples</p>
+<p>Create a processor and then filter the given signal with it.
+The direction of the comb filter function can be given as a literal:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">proc</span> <span class="o">=</span> <span class="n">CombFilterbankProcessor</span><span class="p">(</span><span class="s1">'forward'</span><span class="p">,</span> <span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">proc</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+<span class="go">array([[ 0. ,  0. ],</span>
+<span class="go">       [ 0. ,  0. ],</span>
+<span class="go">       [ 1. ,  1. ],</span>
+<span class="go">       [ 0. ,  0. ],</span>
+<span class="go">       [ 0.5,  0. ],</span>
+<span class="go">       [ 1. ,  1.5],</span>
+<span class="go">       [ 0. ,  0. ],</span>
+<span class="go">       [ 0.5,  0. ],</span>
+<span class="go">       [ 1. ,  1.5]])</span>
+</pre></div>
+</div>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">proc</span> <span class="o">=</span> <span class="n">CombFilterbankProcessor</span><span class="p">(</span><span class="s1">'backward'</span><span class="p">,</span> <span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">proc</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+<span class="go">array([[ 0.   ,  0.   ],</span>
+<span class="go">       [ 0.   ,  0.   ],</span>
+<span class="go">       [ 1.   ,  1.   ],</span>
+<span class="go">       [ 0.   ,  0.   ],</span>
+<span class="go">       [ 0.5  ,  0.   ],</span>
+<span class="go">       [ 1.   ,  1.5  ],</span>
+<span class="go">       [ 0.25 ,  0.   ],</span>
+<span class="go">       [ 0.5  ,  0.   ],</span>
+<span class="go">       [ 1.125,  1.75 ]])</span>
+</pre></div>
+</div>
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.audio.comb_filters.CombFilterbankProcessor.process">
+<span class="sig-name descname"><span class="pre">process</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.audio.comb_filters.CombFilterbankProcessor.process" title="Link to this definition"></a></dt>
+<dd><p>Process the given data with the comb filter.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>data</strong><span class="classifier">numpy array</span></dt><dd><p>Data to be filtered/processed.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>comb_filtered_data</strong><span class="classifier">numpy array</span></dt><dd><p>Comb filtered data with the different taus aligned along the (new)
+last dimension.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="madmom.audio.comb_filters.comb_filter">
+<span class="sig-prename descclassname"><span class="pre">madmom.audio.comb_filters.</span></span><span class="sig-name descname"><span class="pre">comb_filter</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">signal</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filter_function</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tau</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">alpha</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.audio.comb_filters.comb_filter" title="Link to this definition"></a></dt>
+<dd><p>Filter the signal with a bank of either feed forward or backward comb
+filters.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>signal</strong><span class="classifier">numpy array</span></dt><dd><p>Signal.</p>
+</dd>
+<dt><strong>filter_function</strong><span class="classifier">{feed_forward_comb_filter, feed_backward_comb_filter}</span></dt><dd><p>Filter function to use (feed forward or backward).</p>
+</dd>
+<dt><strong>tau</strong><span class="classifier">list or numpy array, shape (N,)</span></dt><dd><p>Delay length(s) [frames].</p>
+</dd>
+<dt><strong>alpha</strong><span class="classifier">list or numpy array, shape (N,)</span></dt><dd><p>Corresponding scaling factor(s).</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>comb_filtered_signal</strong><span class="classifier">numpy array</span></dt><dd><p>Comb filtered signal with the different taus aligned along the (new)
+last dimension.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p><cite>tau</cite> and <cite>alpha</cite> must be of same length.</p>
+<p class="rubric">Examples</p>
+<p>Filter the given signal with a bank of resonating comb filters.</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">comb_filter</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">feed_forward_comb_filter</span><span class="p">,</span> <span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">])</span>
+<span class="go">array([[ 0. ,  0. ],</span>
+<span class="go">       [ 0. ,  0. ],</span>
+<span class="go">       [ 1. ,  1. ],</span>
+<span class="go">       [ 0. ,  0. ],</span>
+<span class="go">       [ 0.5,  0. ],</span>
+<span class="go">       [ 1. ,  1.5],</span>
+<span class="go">       [ 0. ,  0. ],</span>
+<span class="go">       [ 0.5,  0. ],</span>
+<span class="go">       [ 1. ,  1.5]])</span>
+</pre></div>
+</div>
+<p>Same for a backward filter:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">comb_filter</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">feed_backward_comb_filter</span><span class="p">,</span> <span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">])</span>
+<span class="go">array([[ 0.   ,  0.   ],</span>
+<span class="go">       [ 0.   ,  0.   ],</span>
+<span class="go">       [ 1.   ,  1.   ],</span>
+<span class="go">       [ 0.   ,  0.   ],</span>
+<span class="go">       [ 0.5  ,  0.   ],</span>
+<span class="go">       [ 1.   ,  1.5  ],</span>
+<span class="go">       [ 0.25 ,  0.   ],</span>
+<span class="go">       [ 0.5  ,  0.   ],</span>
+<span class="go">       [ 1.125,  1.75 ]])</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="madmom.audio.comb_filters.feed_backward_comb_filter">
+<span class="sig-prename descclassname"><span class="pre">madmom.audio.comb_filters.</span></span><span class="sig-name descname"><span class="pre">feed_backward_comb_filter</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">signal</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tau</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">alpha</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.audio.comb_filters.feed_backward_comb_filter" title="Link to this definition"></a></dt>
+<dd><p>Filter the signal with a feed backward comb filter.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>signal</strong><span class="classifier">numpy array</span></dt><dd><p>Signal.</p>
+</dd>
+<dt><strong>tau</strong><span class="classifier">int</span></dt><dd><p>Delay length.</p>
+</dd>
+<dt><strong>alpha</strong><span class="classifier">float</span></dt><dd><p>Scaling factor.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>comb_filtered_signal</strong><span class="classifier">numpy array</span></dt><dd><p>Comb filtered signal, float dtype.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>y[n] = x[n] + α * y[n - τ] is used as a filter function.</p>
+<p class="rubric">Examples</p>
+<p>Comb filter the given signal:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">feed_backward_comb_filter</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">tau</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span>
+<span class="go">array([ 0.  ,  0.  ,  1.  ,  0.  ,  0.  ,  1.5 ,  0.  ,  0.  ,  1.75])</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="madmom.audio.comb_filters.feed_forward_comb_filter">
+<span class="sig-prename descclassname"><span class="pre">madmom.audio.comb_filters.</span></span><span class="sig-name descname"><span class="pre">feed_forward_comb_filter</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">signal</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tau</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">alpha</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.audio.comb_filters.feed_forward_comb_filter" title="Link to this definition"></a></dt>
+<dd><p>Filter the signal with a feed forward comb filter.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>signal</strong><span class="classifier">numpy array</span></dt><dd><p>Signal.</p>
+</dd>
+<dt><strong>tau</strong><span class="classifier">int</span></dt><dd><p>Delay length.</p>
+</dd>
+<dt><strong>alpha</strong><span class="classifier">float</span></dt><dd><p>Scaling factor.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>comb_filtered_signal</strong><span class="classifier">numpy array</span></dt><dd><p>Comb filtered signal, float dtype</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>y[n] = x[n] + α * x[n - τ] is used as a filter function.</p>
+<p class="rubric">Examples</p>
+<p>Comb filter the given signal:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">feed_forward_comb_filter</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">tau</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span>
+<span class="go">array([ 0. ,  0. ,  1. ,  0. ,  0. ,  1.5,  0. ,  0. ,  1.5])</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="filters.html" class="btn btn-neutral float-left" title="madmom.audio.filters" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="stft.html" class="btn btn-neutral float-right" title="madmom.audio.stft" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2015, madmom development team.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

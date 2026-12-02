@@ -1,0 +1,418 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>madmom.features.notes &mdash; madmom-plus 0.17.0.dev1 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=be04d461"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="madmom.features.notes_hmm" href="notes_hmm.html" />
+    <link rel="prev" title="madmom.features.key" href="key.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            madmom-plus
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../compatibility.html">Compatibility and source credits</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../native.html">Native online beat core</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../online-processing.html">Downbeat tracking options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../usage.html">Usage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../tutorial.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../development.html">Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../citation.html">Citation</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API Reference</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../audio.html">madmom.audio</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../features.html">madmom.features</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../features.html#notes">Notes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../features.html#madmom.features.Activations"><code class="docutils literal notranslate"><span class="pre">Activations</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../features.html#madmom.features.ActivationsProcessor"><code class="docutils literal notranslate"><span class="pre">ActivationsProcessor</span></code></a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../features.html#submodules">Submodules</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="beats.html">madmom.features.beats</a></li>
+<li class="toctree-l3"><a class="reference internal" href="beats_crf.html">madmom.features.beats_crf</a></li>
+<li class="toctree-l3"><a class="reference internal" href="beats_hmm.html">madmom.features.beats_hmm</a></li>
+<li class="toctree-l3"><a class="reference internal" href="chords.html">madmom.features.chords</a></li>
+<li class="toctree-l3"><a class="reference internal" href="downbeats.html">madmom.features.downbeats</a></li>
+<li class="toctree-l3"><a class="reference internal" href="key.html">madmom.features.key</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">madmom.features.notes</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.features.notes.RNNPianoNoteProcessor"><code class="docutils literal notranslate"><span class="pre">RNNPianoNoteProcessor</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.features.notes.NoteOnsetPeakPickingProcessor"><code class="docutils literal notranslate"><span class="pre">NoteOnsetPeakPickingProcessor</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.features.notes.NotePeakPickingProcessor"><code class="docutils literal notranslate"><span class="pre">NotePeakPickingProcessor</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.features.notes.CNNPianoNoteProcessor"><code class="docutils literal notranslate"><span class="pre">CNNPianoNoteProcessor</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.features.notes.ADSRNoteTrackingProcessor"><code class="docutils literal notranslate"><span class="pre">ADSRNoteTrackingProcessor</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="notes_hmm.html">madmom.features.notes_hmm</a></li>
+<li class="toctree-l3"><a class="reference internal" href="onsets.html">madmom.features.onsets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tempo.html">madmom.features.tempo</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../io.html">madmom.io</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ml.html">madmom.ml</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../utils.html">madmom.utils</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../processors.html">madmom.processors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../evaluation.html">madmom.evaluation</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">madmom-plus</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../features.html">madmom.features</a></li>
+      <li class="breadcrumb-item active">madmom.features.notes</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/modules/features/notes.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-madmom.features.notes">
+<span id="madmom-features-notes"></span><h1>madmom.features.notes<a class="headerlink" href="#module-madmom.features.notes" title="Link to this heading"></a></h1>
+<p>This module contains note transcription related functionality.</p>
+<p>Notes are stored as numpy arrays with the following column definition:</p>
+<p>‘note_time’ ‘MIDI_note’ [‘duration’ [‘MIDI_velocity’]]</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="madmom.features.notes.RNNPianoNoteProcessor">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">madmom.features.notes.</span></span><span class="sig-name descname"><span class="pre">RNNPianoNoteProcessor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.features.notes.RNNPianoNoteProcessor" title="Link to this definition"></a></dt>
+<dd><p>Processor to get a (piano) note onset activation function from a RNN.</p>
+<p class="rubric">References</p>
+<div role="list" class="citation-list">
+<div class="citation" id="r9be66abc3c8f-1" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></span>
+<p>Sebastian Böck and Markus Schedl,
+“Polyphonic Piano Note Transcription with Recurrent Neural Networks”
+Proceedings of the 37th International Conference on Acoustics,
+Speech and Signal Processing (ICASSP), 2012.</p>
+</div>
+</div>
+<p class="rubric">Examples</p>
+<p>Create a RNNPianoNoteProcessor and pass a file through the processor to
+obtain a note onset activation function (sampled with 100 frames per
+second).</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">proc</span> <span class="o">=</span> <span class="n">RNNPianoNoteProcessor</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">proc</span>
+<span class="go">&lt;madmom.features.notes.RNNPianoNoteProcessor object at 0x...&gt;</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">act</span> <span class="o">=</span> <span class="n">proc</span><span class="p">(</span><span class="s1">'tests/data/audio/sample.wav'</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">act</span><span class="o">.</span><span class="n">shape</span>
+<span class="go">(281, 88)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">act</span>
+<span class="go">array([[-0.00014,  0.0002 , ..., -0.     ,  0.     ],</span>
+<span class="go">       [ 0.00008,  0.0001 , ...,  0.00006, -0.00001],</span>
+<span class="go">       ...,</span>
+<span class="go">       [-0.00005, -0.00011, ...,  0.00005, -0.00001],</span>
+<span class="go">       [-0.00017,  0.00002, ...,  0.00009, -0.00009]], dtype=float32)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="madmom.features.notes.NoteOnsetPeakPickingProcessor">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">madmom.features.notes.</span></span><span class="sig-name descname"><span class="pre">NoteOnsetPeakPickingProcessor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">threshold</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.5</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">smooth</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pre_avg</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">post_avg</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pre_max</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">post_max</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">combine</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.03</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">delay</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fps</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pitch_offset</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.features.notes.NoteOnsetPeakPickingProcessor" title="Link to this definition"></a></dt>
+<dd><p>This class implements the note onset peak-picking functionality.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>threshold</strong><span class="classifier">float</span></dt><dd><p>Threshold for peak-picking.</p>
+</dd>
+<dt><strong>smooth</strong><span class="classifier">float, optional</span></dt><dd><p>Smooth the activation function over <cite>smooth</cite> seconds.</p>
+</dd>
+<dt><strong>pre_avg</strong><span class="classifier">float, optional</span></dt><dd><p>Use <cite>pre_avg</cite> seconds past information for moving average.</p>
+</dd>
+<dt><strong>post_avg</strong><span class="classifier">float, optional</span></dt><dd><p>Use <cite>post_avg</cite> seconds future information for moving average.</p>
+</dd>
+<dt><strong>pre_max</strong><span class="classifier">float, optional</span></dt><dd><p>Use <cite>pre_max</cite> seconds past information for moving maximum.</p>
+</dd>
+<dt><strong>post_max</strong><span class="classifier">float, optional</span></dt><dd><p>Use <cite>post_max</cite> seconds future information for moving maximum.</p>
+</dd>
+<dt><strong>combine</strong><span class="classifier">float, optional</span></dt><dd><p>Only report one note per pitch within <cite>combine</cite> seconds.</p>
+</dd>
+<dt><strong>delay</strong><span class="classifier">float, optional</span></dt><dd><p>Report the detected notes <cite>delay</cite> seconds delayed.</p>
+</dd>
+<dt><strong>online</strong><span class="classifier">bool, optional</span></dt><dd><p>Use online peak-picking, i.e. no future information.</p>
+</dd>
+<dt><strong>fps</strong><span class="classifier">float, optional</span></dt><dd><p>Frames per second used for conversion of timings.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>notes</strong><span class="classifier">numpy array</span></dt><dd><p>Detected notes [seconds, pitch].</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>If no moving average is needed (e.g. the activations are independent of
+the signal’s level as for neural network activations), <cite>pre_avg</cite> and
+<cite>post_avg</cite> should be set to 0.
+For peak picking of local maxima, set <cite>pre_max</cite> &gt;= 1. / <cite>fps</cite> and
+<cite>post_max</cite> &gt;= 1. / <cite>fps</cite>.
+For online peak picking, all <cite>post_</cite> parameters are set to 0.</p>
+<p class="rubric">Examples</p>
+<p>Create a NoteOnsetPeakPickingProcessor. The returned array represents the
+positions of the onsets in seconds, thus the frame rate has to be given.
+To obtain piano MIDI note numbers, the pitch offset must be set to 21.</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">proc</span> <span class="o">=</span> <span class="n">NoteOnsetPeakPickingProcessor</span><span class="p">(</span><span class="n">fps</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span> <span class="n">pitch_offset</span><span class="o">=</span><span class="mi">21</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">proc</span>
+<span class="go">&lt;madmom.features.notes.NoteOnsetPeakPickingProcessor object at 0x...&gt;</span>
+</pre></div>
+</div>
+<p>Call this NoteOnsetPeakPickingProcessor with the note activations from an
+RNNPianoNoteProcessor.</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">act</span> <span class="o">=</span> <span class="n">RNNPianoNoteProcessor</span><span class="p">()(</span><span class="s1">'tests/data/audio/stereo_sample.wav'</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">proc</span><span class="p">(</span><span class="n">act</span><span class="p">)</span>
+<span class="go">array([[ 0.14, 72.  ],</span>
+<span class="go">       [ 1.56, 41.  ],</span>
+<span class="go">       [ 3.37, 75.  ]])</span>
+</pre></div>
+</div>
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.features.notes.NoteOnsetPeakPickingProcessor.process">
+<span class="sig-name descname"><span class="pre">process</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">activations</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.features.notes.NoteOnsetPeakPickingProcessor.process" title="Link to this definition"></a></dt>
+<dd><p>Detect the notes in the given activation function.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>activations</strong><span class="classifier">numpy array</span></dt><dd><p>Note activation function.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>onsets</strong><span class="classifier">numpy array</span></dt><dd><p>Detected notes [seconds, pitches].</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="madmom.features.notes.NotePeakPickingProcessor">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">madmom.features.notes.</span></span><span class="sig-name descname"><span class="pre">NotePeakPickingProcessor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fps</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">100</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pitch_offset</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">21</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.features.notes.NotePeakPickingProcessor" title="Link to this definition"></a></dt>
+<dd><p>Deprecated as of version 0.17. Will be removed in version 0.19. Use
+<a class="reference internal" href="#madmom.features.notes.NoteOnsetPeakPickingProcessor" title="madmom.features.notes.NoteOnsetPeakPickingProcessor"><code class="xref py py-class docutils literal notranslate"><span class="pre">NoteOnsetPeakPickingProcessor</span></code></a> instead and set <cite>fps</cite> and
+<cite>pitch_offset</cite> accordingly.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="madmom.features.notes.CNNPianoNoteProcessor">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">madmom.features.notes.</span></span><span class="sig-name descname"><span class="pre">CNNPianoNoteProcessor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.features.notes.CNNPianoNoteProcessor" title="Link to this definition"></a></dt>
+<dd><p>Processor to get piano note activations from a CNN in a multi-task fashion
+which simultaneously detects onsets and intermediate note features.</p>
+<p class="rubric">References</p>
+<div role="list" class="citation-list">
+<div class="citation" id="rf8e605428cfb-1" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></span>
+<p>Rainer Kelz, Sebastian Böck and Gerhard Widmer,
+“Deep Polyphonic ADSR Piano Note Transcription”,
+Proceedings of the 44th International Conference on Acoustics,
+Speech and Signal Processing (ICASSP), 2019.</p>
+</div>
+</div>
+<p class="rubric">Examples</p>
+<p>Create a CNNPianoNoteProcessor and pass a file through the processor
+to obtain a note activation function (sampled with 50 frames per second).</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">proc</span> <span class="o">=</span> <span class="n">CNNPianoNoteProcessor</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">proc</span>
+<span class="go">&lt;madmom.features.notes.CNNPianoNoteProcessor object at 0x...&gt;</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">act</span> <span class="o">=</span> <span class="n">proc</span><span class="p">(</span><span class="s1">'tests/data/audio/stereo_sample.wav'</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The activations are returned as a 3-dimensional array, the first axis
+representing time, the second the MIDI notes, and the third dimension
+contains the (sounding) note and onset activations (first and second value,
+respectively).</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">act</span><span class="o">.</span><span class="n">shape</span>
+<span class="go">(208, 88, 3)</span>
+</pre></div>
+</div>
+<p>Sounding notes,</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">act</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span>
+<span class="go">array([[0., 0., ..., 0., 0.],</span>
+<span class="go">       [0., 0., ..., 0., 0.],</span>
+<span class="go">       ...,</span>
+<span class="go">       [0., 0., ..., 0., 0.],</span>
+<span class="go">       [0., 0., ..., 0., 0.]], dtype=float32)</span>
+</pre></div>
+</div>
+<p>and onset activations.</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">act</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span>
+<span class="go">array([[0.     , 0.00001, ..., 0.     , 0.     ],</span>
+<span class="go">       [0.     , 0.00002, ..., 0.     , 0.     ],</span>
+<span class="go">       ...,</span>
+<span class="go">       [0.     , 0.     , ..., 0.     , 0.     ],</span>
+<span class="go">       [0.     , 0.     , ..., 0.     , 0.     ]], dtype=float32)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="madmom.features.notes.ADSRNoteTrackingProcessor">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">madmom.features.notes.</span></span><span class="sig-name descname"><span class="pre">ADSRNoteTrackingProcessor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">onset_prob</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.8</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">note_prob</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.8</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">offset_prob</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.5</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">attack_length</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.04</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">decay_length</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.04</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">release_length</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.02</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">complete</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">onset_threshold</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.5</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">note_threshold</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.5</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fps</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">50</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pitch_offset</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">21</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.features.notes.ADSRNoteTrackingProcessor" title="Link to this definition"></a></dt>
+<dd><p>Track the notes with an HMM based on a model of attack, decay, sustain,
+release (ADSR) envelopes.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>onset_prob</strong><span class="classifier">float, optional</span></dt><dd><p>Transition probability to enter an onset state.</p>
+</dd>
+<dt><strong>note_prob</strong><span class="classifier">float, optional</span></dt><dd><p>Transition probability to enter a sounding note state.</p>
+</dd>
+<dt><strong>offset_prob</strong><span class="classifier">float, optional</span></dt><dd><p>Transition probability to enter an offset state.</p>
+</dd>
+<dt><strong>attack_length</strong><span class="classifier">float, optional</span></dt><dd><p>Minimum required attack (i.e. onset activation required) length.</p>
+</dd>
+<dt><strong>decay_length</strong><span class="classifier">float, optional</span></dt><dd><p>Minimum required decay (i.e. note activation required) length.</p>
+</dd>
+<dt><strong>release_length</strong><span class="classifier">float, optional</span></dt><dd><p>Minimum required release (i.e. note activation required) length.</p>
+</dd>
+<dt><strong>complete</strong><span class="classifier">bool, optional</span></dt><dd><p>Require notes to transition all states (i.e. discard incomplete notes).</p>
+</dd>
+<dt><strong>onset_threshold</strong><span class="classifier">float, optional</span></dt><dd><p>Require notes to have an onset activation greater or equal this
+threshold.</p>
+</dd>
+<dt><strong>note_threshold</strong><span class="classifier">float, optional</span></dt><dd><p>Require notes to have a note activation greater equal this threshold.</p>
+</dd>
+<dt><strong>fps</strong><span class="classifier">float, optional</span></dt><dd><p>Frames per second.</p>
+</dd>
+<dt><strong>pitch_offset</strong><span class="classifier">int, optional</span></dt><dd><p>Pitch offset for the detected notes.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">References</p>
+<div role="list" class="citation-list">
+<div class="citation" id="r9bfc060c731f-1" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></span>
+<p>Rainer Kelz, Sebastian Böck and Gerhard Widmer,
+“Deep Polyphonic ADSR Piano Note Transcription”,
+Proceedings of the 44th International Conference on Acoustics,
+Speech and Signal Processing (ICASSP), 2019.</p>
+</div>
+</div>
+<p class="rubric">Examples</p>
+<p>Create a CNNPianoNoteProcessor and pass a file through the processor
+to obtain a note activation function (sampled with 50 frames per second).</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">proc</span> <span class="o">=</span> <span class="n">CNNPianoNoteProcessor</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">act</span> <span class="o">=</span> <span class="n">proc</span><span class="p">(</span><span class="s1">'tests/data/audio/stereo_sample.wav'</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Track the notes by means on ADSR note tracking:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">adsr</span> <span class="o">=</span> <span class="n">ADSRNoteTrackingProcessor</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">adsr</span><span class="p">(</span><span class="n">act</span><span class="p">)</span>
+<span class="go">array([[ 0.12, 72. , 1.44],</span>
+<span class="go">       [ 1.54, 41. , 1.84],</span>
+<span class="go">       [ 2.5 , 77. , 1.  ],</span>
+<span class="go">       [ 2.52, 65. , 0.96],</span>
+<span class="go">       [ 2.54, 60. , 0.82],</span>
+<span class="go">       [ 2.58, 56. , 0.82],</span>
+<span class="go">       [ 3.34, 75. , 0.82],</span>
+<span class="go">       [ 3.42, 43. , 0.74]])</span>
+</pre></div>
+</div>
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.features.notes.ADSRNoteTrackingProcessor.process">
+<span class="sig-name descname"><span class="pre">process</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">activations</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.features.notes.ADSRNoteTrackingProcessor.process" title="Link to this definition"></a></dt>
+<dd><p>Detect the notes in the given activation function.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>activations</strong><span class="classifier">numpy array</span></dt><dd><p>Combined note and onset activation function.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>notes</strong><span class="classifier">numpy array</span></dt><dd><p>Detected notes [seconds, pitches, duration].</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="key.html" class="btn btn-neutral float-left" title="madmom.features.key" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="notes_hmm.html" class="btn btn-neutral float-right" title="madmom.features.notes_hmm" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2015, madmom development team.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

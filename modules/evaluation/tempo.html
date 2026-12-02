@@ -1,0 +1,344 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>madmom.evaluation.tempo &mdash; madmom-plus 0.17.0.dev1 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=be04d461"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="prev" title="madmom.evaluation.onsets" href="onsets.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            madmom-plus
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../compatibility.html">Compatibility and source credits</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../native.html">Native online beat core</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../online-processing.html">Downbeat tracking options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../usage.html">Usage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../tutorial.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../development.html">Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../citation.html">Citation</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API Reference</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../audio.html">madmom.audio</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../features.html">madmom.features</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../io.html">madmom.io</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ml.html">madmom.ml</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../utils.html">madmom.utils</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../processors.html">madmom.processors</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../evaluation.html">madmom.evaluation</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../evaluation.html#madmom.evaluation.find_closest_matches"><code class="docutils literal notranslate"><span class="pre">find_closest_matches()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../evaluation.html#madmom.evaluation.calc_errors"><code class="docutils literal notranslate"><span class="pre">calc_errors()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../evaluation.html#madmom.evaluation.calc_absolute_errors"><code class="docutils literal notranslate"><span class="pre">calc_absolute_errors()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../evaluation.html#madmom.evaluation.calc_relative_errors"><code class="docutils literal notranslate"><span class="pre">calc_relative_errors()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../evaluation.html#madmom.evaluation.EvaluationMixin"><code class="docutils literal notranslate"><span class="pre">EvaluationMixin</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../evaluation.html#madmom.evaluation.SimpleEvaluation"><code class="docutils literal notranslate"><span class="pre">SimpleEvaluation</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../evaluation.html#madmom.evaluation.Evaluation"><code class="docutils literal notranslate"><span class="pre">Evaluation</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../evaluation.html#madmom.evaluation.MultiClassEvaluation"><code class="docutils literal notranslate"><span class="pre">MultiClassEvaluation</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../evaluation.html#madmom.evaluation.SumEvaluation"><code class="docutils literal notranslate"><span class="pre">SumEvaluation</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../evaluation.html#madmom.evaluation.MeanEvaluation"><code class="docutils literal notranslate"><span class="pre">MeanEvaluation</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../evaluation.html#madmom.evaluation.tostring"><code class="docutils literal notranslate"><span class="pre">tostring()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../evaluation.html#madmom.evaluation.tocsv"><code class="docutils literal notranslate"><span class="pre">tocsv()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../evaluation.html#madmom.evaluation.totex"><code class="docutils literal notranslate"><span class="pre">totex()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../evaluation.html#madmom.evaluation.evaluation_io"><code class="docutils literal notranslate"><span class="pre">evaluation_io()</span></code></a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../evaluation.html#submodules">Submodules</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="beats.html">madmom.evaluation.beats</a></li>
+<li class="toctree-l3"><a class="reference internal" href="chords.html">madmom.evaluation.chords</a></li>
+<li class="toctree-l3"><a class="reference internal" href="key.html">madmom.evaluation.key</a></li>
+<li class="toctree-l3"><a class="reference internal" href="notes.html">madmom.evaluation.notes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="onsets.html">madmom.evaluation.onsets</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">madmom.evaluation.tempo</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.evaluation.tempo.sort_tempo"><code class="docutils literal notranslate"><span class="pre">sort_tempo()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.evaluation.tempo.tempo_evaluation"><code class="docutils literal notranslate"><span class="pre">tempo_evaluation()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.evaluation.tempo.TempoEvaluation"><code class="docutils literal notranslate"><span class="pre">TempoEvaluation</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.evaluation.tempo.TempoMeanEvaluation"><code class="docutils literal notranslate"><span class="pre">TempoMeanEvaluation</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.evaluation.tempo.add_parser"><code class="docutils literal notranslate"><span class="pre">add_parser()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">madmom-plus</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../evaluation.html">madmom.evaluation</a></li>
+      <li class="breadcrumb-item active">madmom.evaluation.tempo</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/modules/evaluation/tempo.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-madmom.evaluation.tempo">
+<span id="madmom-evaluation-tempo"></span><h1>madmom.evaluation.tempo<a class="headerlink" href="#module-madmom.evaluation.tempo" title="Link to this heading"></a></h1>
+<p>This module contains tempo evaluation functionality.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="madmom.evaluation.tempo.sort_tempo">
+<span class="sig-prename descclassname"><span class="pre">madmom.evaluation.tempo.</span></span><span class="sig-name descname"><span class="pre">sort_tempo</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">tempo</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.evaluation.tempo.sort_tempo" title="Link to this definition"></a></dt>
+<dd><p>Sort tempi according to their strengths.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>tempo</strong><span class="classifier">numpy array, shape (num_tempi, 2)</span></dt><dd><p>Tempi (first column) and their relative strength (second column).</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>tempi</strong><span class="classifier">numpy array, shape (num_tempi, 2)</span></dt><dd><p>Tempi sorted according to their strength.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="madmom.evaluation.tempo.tempo_evaluation">
+<span class="sig-prename descclassname"><span class="pre">madmom.evaluation.tempo.</span></span><span class="sig-name descname"><span class="pre">tempo_evaluation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">detections</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">annotations</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tolerance</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.04</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.evaluation.tempo.tempo_evaluation" title="Link to this definition"></a></dt>
+<dd><p>Calculate the tempo P-Score, at least one and all tempi correct.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>detections</strong><span class="classifier">list of tuples or numpy array</span></dt><dd><p>Detected tempi (rows, first column) and their relative strengths
+(second column).</p>
+</dd>
+<dt><strong>annotations</strong><span class="classifier">list or numpy array</span></dt><dd><p>Annotated tempi (rows, first column) and their relative strengths
+(second column).</p>
+</dd>
+<dt><strong>tolerance</strong><span class="classifier">float, optional</span></dt><dd><p>Evaluation tolerance (max. allowed deviation).</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>pscore</strong><span class="classifier">float</span></dt><dd><p>P-Score.</p>
+</dd>
+<dt><strong>at_least_one</strong><span class="classifier">bool</span></dt><dd><p>At least one tempo correctly identified.</p>
+</dd>
+<dt><strong>all</strong><span class="classifier">bool</span></dt><dd><p>All tempi correctly identified.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>All given detections are evaluated against all annotations according to the
+relative strengths given. If no strengths are given, evenly distributed
+strengths are assumed. If the strengths do not sum to 1, they will be
+normalized.</p>
+<p class="rubric">References</p>
+<div role="list" class="citation-list">
+<div class="citation" id="r93274146dfac-1" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></span>
+<p>M. McKinney, D. Moelants, M. Davies and A. Klapuri,
+“Evaluation of audio beat tracking and music tempo extraction
+algorithms”,
+Journal of New Music Research, vol. 36, no. 1, 2007.</p>
+</div>
+</div>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="madmom.evaluation.tempo.TempoEvaluation">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">madmom.evaluation.tempo.</span></span><span class="sig-name descname"><span class="pre">TempoEvaluation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">detections</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">annotations</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tolerance</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.04</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">double</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">triple</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sort</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_len</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.evaluation.tempo.TempoEvaluation" title="Link to this definition"></a></dt>
+<dd><p>Tempo evaluation class.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>detections</strong><span class="classifier">str, list of tuples or numpy array</span></dt><dd><p>Detected tempi (rows) and their strengths (columns).
+If a file name is given, load them from this file.</p>
+</dd>
+<dt><strong>annotations</strong><span class="classifier">str, list or numpy array</span></dt><dd><p>Annotated ground truth tempi (rows) and their strengths (columns).
+If a file name is given, load them from this file.</p>
+</dd>
+<dt><strong>tolerance</strong><span class="classifier">float, optional</span></dt><dd><p>Evaluation tolerance (max. allowed deviation).</p>
+</dd>
+<dt><strong>double</strong><span class="classifier">bool, optional</span></dt><dd><p>Include double and half tempo variations.</p>
+</dd>
+<dt><strong>triple</strong><span class="classifier">bool, optional</span></dt><dd><p>Include triple and third tempo variations.</p>
+</dd>
+<dt><strong>sort</strong><span class="classifier">bool, optional</span></dt><dd><p>Sort the tempi by their strengths (descending order).</p>
+</dd>
+<dt><strong>max_len</strong><span class="classifier">bool, optional</span></dt><dd><p>Evaluate at most <cite>max_len</cite> tempi.</p>
+</dd>
+<dt><strong>name</strong><span class="classifier">str, optional</span></dt><dd><p>Name of the evaluation to be displayed.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>For P-Score, the number of detected tempi will be limited to the number
+of annotations (if not further limited by <cite>max_len</cite>).
+For Accuracy 1 &amp; 2 only one detected tempo is used. Depending on <cite>sort</cite>,
+this can be either the first or the strongest one.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.evaluation.tempo.TempoEvaluation.tostring">
+<span class="sig-name descname"><span class="pre">tostring</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.evaluation.tempo.TempoEvaluation.tostring" title="Link to this definition"></a></dt>
+<dd><p>Format the evaluation metrics as a human readable string.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt>str</dt><dd><p>Evaluation metrics formatted as a human readable string.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="madmom.evaluation.tempo.TempoMeanEvaluation">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">madmom.evaluation.tempo.</span></span><span class="sig-name descname"><span class="pre">TempoMeanEvaluation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">eval_objects</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.evaluation.tempo.TempoMeanEvaluation" title="Link to this definition"></a></dt>
+<dd><p>Class for averaging tempo evaluation scores.</p>
+<dl class="py property">
+<dt class="sig sig-object py" id="madmom.evaluation.tempo.TempoMeanEvaluation.pscore">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">pscore</span></span><a class="headerlink" href="#madmom.evaluation.tempo.TempoMeanEvaluation.pscore" title="Link to this definition"></a></dt>
+<dd><p>P-Score.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="madmom.evaluation.tempo.TempoMeanEvaluation.any">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">any</span></span><a class="headerlink" href="#madmom.evaluation.tempo.TempoMeanEvaluation.any" title="Link to this definition"></a></dt>
+<dd><p>At least one tempo correct.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="madmom.evaluation.tempo.TempoMeanEvaluation.all">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">all</span></span><a class="headerlink" href="#madmom.evaluation.tempo.TempoMeanEvaluation.all" title="Link to this definition"></a></dt>
+<dd><p>All tempi correct.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="madmom.evaluation.tempo.TempoMeanEvaluation.acc1">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">acc1</span></span><a class="headerlink" href="#madmom.evaluation.tempo.TempoMeanEvaluation.acc1" title="Link to this definition"></a></dt>
+<dd><p>Accuracy 1.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="madmom.evaluation.tempo.TempoMeanEvaluation.acc2">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">acc2</span></span><a class="headerlink" href="#madmom.evaluation.tempo.TempoMeanEvaluation.acc2" title="Link to this definition"></a></dt>
+<dd><p>Accuracy 2.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.evaluation.tempo.TempoMeanEvaluation.tostring">
+<span class="sig-name descname"><span class="pre">tostring</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.evaluation.tempo.TempoMeanEvaluation.tostring" title="Link to this definition"></a></dt>
+<dd><p>Format the evaluation metrics as a human readable string.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt>str</dt><dd><p>Evaluation metrics formatted as a human readable string.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="madmom.evaluation.tempo.add_parser">
+<span class="sig-prename descclassname"><span class="pre">madmom.evaluation.tempo.</span></span><span class="sig-name descname"><span class="pre">add_parser</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parser</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.evaluation.tempo.add_parser" title="Link to this definition"></a></dt>
+<dd><p>Add a tempo evaluation sub-parser to an existing parser.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>parser</strong><span class="classifier">argparse parser instance</span></dt><dd><p>Existing argparse parser object.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>sub_parser</strong><span class="classifier">argparse sub-parser instance</span></dt><dd><p>Tempo evaluation sub-parser.</p>
+</dd>
+<dt><strong>parser_group</strong><span class="classifier">argparse argument group</span></dt><dd><p>Tempo evaluation argument group.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="onsets.html" class="btn btn-neutral float-left" title="madmom.evaluation.onsets" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2015, madmom development team.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

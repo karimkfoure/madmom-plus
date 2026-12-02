@@ -1,0 +1,182 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Compatibility and source credits &mdash; madmom-plus 0.17.0.dev1 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=be04d461"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Native online beat core" href="native.html" />
+    <link rel="prev" title="Installation" href="installation.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            madmom-plus
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="installation.html">Installation</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Compatibility and source credits</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#external-sources">External sources</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="native.html">Native online beat core</a></li>
+<li class="toctree-l1"><a class="reference internal" href="online-processing.html">Downbeat tracking options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="usage.html">Usage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tutorial.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="development.html">Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="citation.html">Citation</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="modules/audio.html">madmom.audio</a></li>
+<li class="toctree-l1"><a class="reference internal" href="modules/features.html">madmom.features</a></li>
+<li class="toctree-l1"><a class="reference internal" href="modules/io.html">madmom.io</a></li>
+<li class="toctree-l1"><a class="reference internal" href="modules/ml.html">madmom.ml</a></li>
+<li class="toctree-l1"><a class="reference internal" href="modules/utils.html">madmom.utils</a></li>
+<li class="toctree-l1"><a class="reference internal" href="modules/processors.html">madmom.processors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="modules/evaluation.html">madmom.evaluation</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">madmom-plus</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Compatibility and source credits</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/compatibility.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="compatibility-and-source-credits">
+<h1>Compatibility and source credits<a class="headerlink" href="#compatibility-and-source-credits" title="Link to this heading"></a></h1>
+<p>The distribution is named <code class="docutils literal notranslate"><span class="pre">madmom-plus</span></code>; the Python import remains <code class="docutils literal notranslate"><span class="pre">madmom</span></code>. Existing package, processor and program names remain available. Wheels and source archives include all 92 model pickle files from the pinned upstream submodule without changing their bytes.</p>
+<p>Legacy NumPy reconstruction is limited to <code class="docutils literal notranslate"><span class="pre">Processor.load</span></code> and <code class="docutils literal notranslate"><span class="pre">PickleProcessor</span></code>; it does not change global NumPy state. Signed 16-bit <code class="docutils literal notranslate"><span class="pre">Signal</span></code> resampling selects FFmpeg’s earlier integer intermediate format to retain existing numerical results. Stereo floating-point downmix uses arithmetic averaging in both audio loaders.</p>
+<p>Owned downbeat worker pools close after each parallel call, which prevents worker leaks but adds startup cost. A caller-supplied pool can be reused and remains open. The default is one worker.</p>
+<p>GMM inference remains available, but GMM training uses a removed scikit-learn API and does not work with current scikit-learn.</p>
+<section id="external-sources">
+<h2>External sources<a class="headerlink" href="#external-sources" title="Link to this heading"></a></h2>
+<p>The following upstream changes informed these repairs.</p>
+<table class="docutils align-default" id="id1">
+<caption><span class="caption-text">Source credits</span><a class="headerlink" href="#id1" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 22.0%" />
+<col style="width: 24.0%" />
+<col style="width: 54.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Source</p></th>
+<th class="head"><p>Author</p></th>
+<th class="head"><p>Use</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/CPJKU/madmom/pull/548">PR #548</a></p></td>
+<td><p>Chad Wagner (chadawagner)</p></td>
+<td><p>Use libc.math for infinity constants</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/CPJKU/madmom/pull/532">PR #532</a></p></td>
+<td><p>Carl Thomé</p></td>
+<td><p>Include every model year</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/CPJKU/madmom/pull/559">PR #559</a></p></td>
+<td><p>gzivdo</p></td>
+<td><p>Adapt legacy NumPy loading and use setuptools Extension</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/CPJKU/madmom/pull/562">PR #562</a></p></td>
+<td><p>Emil Zimmermann</p></td>
+<td><p>Adopt continuity tolerance fix and both regression tests</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/CPJKU/madmom/pull/505">PR #505</a></p></td>
+<td><p>Igal Cohen-Hadria</p></td>
+<td><p>Adapt scoped pools; fix worker count; add caller-owned pool support</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/FFmpeg/FFmpeg/commit/3bef108fa9302844180aad8632d54e1b7be1f4a3">FFmpeg change</a></p></td>
+<td><p>Paul B Mahol</p></td>
+<td><p>Reference for the changed resampling default</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/CPJKU/madmom/issues/471">Issue #471</a>; <a class="reference external" href="https://github.com/CPJKU/madmom/issues/508">issue #508</a></p></td>
+<td><p>snownstone; fdlm</p></td>
+<td><p>Fix the optional online device-list flag and stereo gain</p></td>
+</tr>
+</tbody>
+</table>
+<p>Models use the pinned revision of <a class="reference external" href="https://github.com/CPJKU/madmom_models/tree/7e3dc1b0cad499792767074d03c38b194b9b0a79">CPJKU/madmom_models</a>. Research references are in the madmom module documentation.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="installation.html" class="btn btn-neutral float-left" title="Installation" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="native.html" class="btn btn-neutral float-right" title="Native online beat core" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2015, madmom development team.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

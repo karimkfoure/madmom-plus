@@ -1,0 +1,384 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>madmom.ml.gmm &mdash; madmom-plus 0.17.0.dev1 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=be04d461"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="madmom.ml.hmm" href="hmm.html" />
+    <link rel="prev" title="madmom.ml.crf" href="crf.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            madmom-plus
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../compatibility.html">Compatibility and source credits</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../native.html">Native online beat core</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../online-processing.html">Downbeat tracking options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../usage.html">Usage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../tutorial.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../development.html">Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../citation.html">Citation</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API Reference</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../audio.html">madmom.audio</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../features.html">madmom.features</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../io.html">madmom.io</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../ml.html">madmom.ml</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="../ml.html#submodules">Submodules</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="crf.html">madmom.ml.crf</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">madmom.ml.gmm</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.ml.gmm.logsumexp"><code class="docutils literal notranslate"><span class="pre">logsumexp()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.ml.gmm.pinvh"><code class="docutils literal notranslate"><span class="pre">pinvh()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.ml.gmm.log_multivariate_normal_density"><code class="docutils literal notranslate"><span class="pre">log_multivariate_normal_density()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.ml.gmm.GMM"><code class="docutils literal notranslate"><span class="pre">GMM</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="hmm.html">madmom.ml.hmm</a></li>
+<li class="toctree-l3"><a class="reference internal" href="nn.html">madmom.ml.nn</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../utils.html">madmom.utils</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../processors.html">madmom.processors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../evaluation.html">madmom.evaluation</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">madmom-plus</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../ml.html">madmom.ml</a></li>
+      <li class="breadcrumb-item active">madmom.ml.gmm</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/modules/ml/gmm.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-madmom.ml.gmm">
+<span id="madmom-ml-gmm"></span><h1>madmom.ml.gmm<a class="headerlink" href="#module-madmom.ml.gmm" title="Link to this heading"></a></h1>
+<p>This module contains functionality needed for fitting and scoring Gaussian
+Mixture Models (GMMs) (needed e.g. in madmom.features.beats).</p>
+<p>The needed functionality is taken from sklearn.mixture.GMM which is released
+under the BSD license and was written by these authors:</p>
+<ul class="simple">
+<li><p>Ron Weiss &lt;<a class="reference external" href="mailto:ronweiss&#37;&#52;&#48;gmail&#46;com">ronweiss<span>&#64;</span>gmail<span>&#46;</span>com</a>&gt;</p></li>
+<li><p>Fabian Pedregosa &lt;<a class="reference external" href="mailto:fabian&#46;pedregosa&#37;&#52;&#48;inria&#46;fr">fabian<span>&#46;</span>pedregosa<span>&#64;</span>inria<span>&#46;</span>fr</a>&gt;</p></li>
+<li><p>Bertrand Thirion &lt;<a class="reference external" href="mailto:bertrand&#46;thirion&#37;&#52;&#48;inria&#46;fr">bertrand<span>&#46;</span>thirion<span>&#64;</span>inria<span>&#46;</span>fr</a>&gt;</p></li>
+</ul>
+<p>This version works with sklearn v0.16 (and hopefully onwards).
+All commits until 0650d5502e01e6b4245ce99729fc8e7a71aacff3 are incorporated.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="madmom.ml.gmm.logsumexp">
+<span class="sig-prename descclassname"><span class="pre">madmom.ml.gmm.</span></span><span class="sig-name descname"><span class="pre">logsumexp</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">arr</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">axis</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.ml.gmm.logsumexp" title="Link to this definition"></a></dt>
+<dd><p>Computes the sum of arr assuming arr is in the log domain.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>arr</strong><span class="classifier">numpy array</span></dt><dd><p>Input data [log domain].</p>
+</dd>
+<dt><strong>axis</strong><span class="classifier">int, optional</span></dt><dd><p>Axis to operate on.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>numpy array</dt><dd><p>log(sum(exp(arr))) while minimizing the possibility of over/underflow.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>Function copied from sklearn.utils.extmath.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="madmom.ml.gmm.pinvh">
+<span class="sig-prename descclassname"><span class="pre">madmom.ml.gmm.</span></span><span class="sig-name descname"><span class="pre">pinvh</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">a</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cond</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rcond</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lower</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.ml.gmm.pinvh" title="Link to this definition"></a></dt>
+<dd><p>Compute the (Moore-Penrose) pseudo-inverse of a hermetian matrix.</p>
+<p>Calculate a generalized inverse of a symmetric matrix using its
+eigenvalue decomposition and including all ‘large’ eigenvalues.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>a</strong><span class="classifier">array, shape (N, N)</span></dt><dd><p>Real symmetric or complex hermetian matrix to be pseudo-inverted.</p>
+</dd>
+<dt><strong>cond, rcond</strong><span class="classifier">float or None</span></dt><dd><p>Cutoff for ‘small’ eigenvalues. Singular values smaller than rcond *
+largest_eigenvalue are considered zero.
+If None or -1, suitable machine precision is used.</p>
+</dd>
+<dt><strong>lower</strong><span class="classifier">boolean</span></dt><dd><p>Whether the pertinent array data is taken from the lower or upper
+triangle of <cite>a</cite>.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>B</strong><span class="classifier">array, shape (N, N)</span></dt><dd></dd>
+</dl>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt>LinAlgError</dt><dd><p>If eigenvalue does not converge</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>Function copied from sklearn.utils.extmath.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="madmom.ml.gmm.log_multivariate_normal_density">
+<span class="sig-prename descclassname"><span class="pre">madmom.ml.gmm.</span></span><span class="sig-name descname"><span class="pre">log_multivariate_normal_density</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">means</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">covars</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">covariance_type</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'diag'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.ml.gmm.log_multivariate_normal_density" title="Link to this definition"></a></dt>
+<dd><p>Compute the log probability under a multivariate Gaussian distribution.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>x</strong><span class="classifier">array_like, shape (n_samples, n_features)</span></dt><dd><p>List of n_features-dimensional data points.  Each row corresponds to a
+single data point.</p>
+</dd>
+<dt><strong>means</strong><span class="classifier">array_like, shape (n_components, n_features)</span></dt><dd><p>List of n_features-dimensional mean vectors for n_components Gaussians.
+Each row corresponds to a single mean vector.</p>
+</dd>
+<dt><strong>covars</strong><span class="classifier">array_like</span></dt><dd><p>List of n_components covariance parameters for each Gaussian. The shape
+depends on <cite>covariance_type</cite>:</p>
+<ul class="simple">
+<li><p>(n_components, n_features)             if ‘spherical’,</p></li>
+<li><p>(n_features, n_features)               if ‘tied’,</p></li>
+<li><p>(n_components, n_features)             if ‘diag’,</p></li>
+<li><p>(n_components, n_features, n_features) if ‘full’.</p></li>
+</ul>
+</dd>
+<dt><strong>covariance_type</strong><span class="classifier">{‘diag’, ‘spherical’, ‘tied’, ‘full’}</span></dt><dd><p>Type of the covariance parameters. Defaults to ‘diag’.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>lpr</strong><span class="classifier">array_like, shape (n_samples, n_components)</span></dt><dd><p>Array containing the log probabilities of each data point in <cite>x</cite>
+under each of the n_components multivariate Gaussian distributions.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="madmom.ml.gmm.GMM">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">madmom.ml.gmm.</span></span><span class="sig-name descname"><span class="pre">GMM</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">n_components</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">covariance_type</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'full'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.ml.gmm.GMM" title="Link to this definition"></a></dt>
+<dd><p>Gaussian Mixture Model</p>
+<p>Representation of a Gaussian mixture model probability distribution.
+This class allows for easy evaluation of, sampling from, and
+maximum-likelihood estimation of the parameters of a GMM distribution.</p>
+<p>Initializes parameters such that every mixture component has zero
+mean and identity covariance.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>n_components</strong><span class="classifier">int, optional</span></dt><dd><p>Number of mixture components. Defaults to 1.</p>
+</dd>
+<dt><strong>covariance_type</strong><span class="classifier">{‘diag’, ‘spherical’, ‘tied’, ‘full’}</span></dt><dd><p>String describing the type of covariance parameters to
+use. Defaults to ‘diag’.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Attributes<span class="colon">:</span></dt>
+<dd class="field-even"><dl>
+<dt><strong>`weights_`</strong><span class="classifier">array, shape (n_components,)</span></dt><dd><p>This attribute stores the mixing weights for each mixture component.</p>
+</dd>
+<dt><strong>`means_`</strong><span class="classifier">array, shape (n_components, n_features)</span></dt><dd><p>Mean parameters for each mixture component.</p>
+</dd>
+<dt><strong>`covars_`</strong><span class="classifier">array</span></dt><dd><p>Covariance parameters for each mixture component. The shape
+depends on <cite>covariance_type</cite>.:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">-</span> <span class="p">(</span><span class="n">n_components</span><span class="p">,</span> <span class="n">n_features</span><span class="p">)</span>             <span class="k">if</span> <span class="s1">'spherical'</span><span class="p">,</span>
+<span class="o">-</span> <span class="p">(</span><span class="n">n_features</span><span class="p">,</span> <span class="n">n_features</span><span class="p">)</span>               <span class="k">if</span> <span class="s1">'tied'</span><span class="p">,</span>
+<span class="o">-</span> <span class="p">(</span><span class="n">n_components</span><span class="p">,</span> <span class="n">n_features</span><span class="p">)</span>             <span class="k">if</span> <span class="s1">'diag'</span><span class="p">,</span>
+<span class="o">-</span> <span class="p">(</span><span class="n">n_components</span><span class="p">,</span> <span class="n">n_features</span><span class="p">,</span> <span class="n">n_features</span><span class="p">)</span> <span class="k">if</span> <span class="s1">'full'</span><span class="o">.</span>
+</pre></div>
+</div>
+</dd>
+<dt><strong>`converged_`</strong><span class="classifier">bool</span></dt><dd><p>True when convergence was reached in fit(), False otherwise.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><code class="xref py py-obj docutils literal notranslate"><span class="pre">sklearn.mixture.GMM</span></code></dt><dd></dd>
+</dl>
+</div>
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.ml.gmm.GMM.score_samples">
+<span class="sig-name descname"><span class="pre">score_samples</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.ml.gmm.GMM.score_samples" title="Link to this definition"></a></dt>
+<dd><p>Return the per-sample likelihood of the data under the model.</p>
+<p>Compute the log probability of x under the model and
+return the posterior distribution (responsibilities) of each
+mixture component for each element of x.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>x: array_like, shape (n_samples, n_features)</strong></dt><dd><p>List of n_features-dimensional data points. Each row corresponds
+to a single data point.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>log_prob</strong><span class="classifier">array_like, shape (n_samples,)</span></dt><dd><p>Log probabilities of each data point in <cite>x</cite>.</p>
+</dd>
+<dt><strong>responsibilities</strong><span class="classifier">array_like, shape (n_samples, n_components)</span></dt><dd><p>Posterior probabilities of each mixture component for each
+observation.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.ml.gmm.GMM.score">
+<span class="sig-name descname"><span class="pre">score</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.ml.gmm.GMM.score" title="Link to this definition"></a></dt>
+<dd><p>Compute the log probability under the model.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>x</strong><span class="classifier">array_like, shape (n_samples, n_features)</span></dt><dd><p>List of n_features-dimensional data points.  Each row
+corresponds to a single data point.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>log_prob</strong><span class="classifier">array_like, shape (n_samples,)</span></dt><dd><p>Log probabilities of each data point in <cite>x</cite>.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.ml.gmm.GMM.fit">
+<span class="sig-name descname"><span class="pre">fit</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">random_state</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tol</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.001</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">min_covar</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.001</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_iter</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">100</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_init</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">params</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'wmc'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">init_params</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'wmc'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.ml.gmm.GMM.fit" title="Link to this definition"></a></dt>
+<dd><p>Estimate model parameters with the expectation-maximization algorithm.</p>
+<p>A initialization step is performed before entering the em
+algorithm. If you want to avoid this step, set the keyword
+argument init_params to the empty string ‘’ when creating the
+GMM object. Likewise, if you would like just to do an
+initialization, set n_iter=0.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>x</strong><span class="classifier">array_like, shape (n, n_features)</span></dt><dd><p>List of n_features-dimensional data points.  Each row corresponds
+to a single data point.</p>
+</dd>
+<dt><strong>random_state: RandomState or an int seed (0 by default)</strong></dt><dd><p>A random number generator instance.</p>
+</dd>
+<dt><strong>min_covar</strong><span class="classifier">float, optional</span></dt><dd><p>Floor on the diagonal of the covariance matrix to prevent
+overfitting.</p>
+</dd>
+<dt><strong>tol</strong><span class="classifier">float, optional</span></dt><dd><p>Convergence threshold. EM iterations will stop when average
+gain in log-likelihood is below this threshold.</p>
+</dd>
+<dt><strong>n_iter</strong><span class="classifier">int, optional</span></dt><dd><p>Number of EM iterations to perform.</p>
+</dd>
+<dt><strong>n_init</strong><span class="classifier">int, optional</span></dt><dd><p>Number of initializations to perform, the best results is kept.</p>
+</dd>
+<dt><strong>params</strong><span class="classifier">str, optional</span></dt><dd><p>Controls which parameters are updated in the training process.
+Can contain any combination of ‘w’ for weights, ‘m’ for means,
+and ‘c’ for covars.</p>
+</dd>
+<dt><strong>init_params</strong><span class="classifier">str, optional</span></dt><dd><p>Controls which parameters are updated in the initialization
+process.  Can contain any combination of ‘w’ for weights,
+‘m’ for means, and ‘c’ for covars.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="crf.html" class="btn btn-neutral float-left" title="madmom.ml.crf" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="hmm.html" class="btn btn-neutral float-right" title="madmom.ml.hmm" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2015, madmom development team.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

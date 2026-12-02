@@ -1,0 +1,568 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>madmom.features.beats_hmm &mdash; madmom-plus 0.17.0.dev1 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=be04d461"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="madmom.features.chords" href="chords.html" />
+    <link rel="prev" title="madmom.features.beats_crf" href="beats_crf.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            madmom-plus
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../compatibility.html">Compatibility and source credits</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../native.html">Native online beat core</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../online-processing.html">Downbeat tracking options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../usage.html">Usage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../tutorial.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../development.html">Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../citation.html">Citation</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API Reference</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../audio.html">madmom.audio</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../features.html">madmom.features</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../features.html#notes">Notes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../features.html#madmom.features.Activations"><code class="docutils literal notranslate"><span class="pre">Activations</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../features.html#madmom.features.ActivationsProcessor"><code class="docutils literal notranslate"><span class="pre">ActivationsProcessor</span></code></a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../features.html#submodules">Submodules</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="beats.html">madmom.features.beats</a></li>
+<li class="toctree-l3"><a class="reference internal" href="beats_crf.html">madmom.features.beats_crf</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">madmom.features.beats_hmm</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#notes">Notes</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.features.beats_hmm.BeatStateSpace"><code class="docutils literal notranslate"><span class="pre">BeatStateSpace</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.features.beats_hmm.BarStateSpace"><code class="docutils literal notranslate"><span class="pre">BarStateSpace</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.features.beats_hmm.MultiPatternStateSpace"><code class="docutils literal notranslate"><span class="pre">MultiPatternStateSpace</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.features.beats_hmm.exponential_transition"><code class="docutils literal notranslate"><span class="pre">exponential_transition()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.features.beats_hmm.BeatTransitionModel"><code class="docutils literal notranslate"><span class="pre">BeatTransitionModel</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.features.beats_hmm.BarTransitionModel"><code class="docutils literal notranslate"><span class="pre">BarTransitionModel</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.features.beats_hmm.MultiPatternTransitionModel"><code class="docutils literal notranslate"><span class="pre">MultiPatternTransitionModel</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.features.beats_hmm.RNNBeatTrackingObservationModel"><code class="docutils literal notranslate"><span class="pre">RNNBeatTrackingObservationModel</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.features.beats_hmm.RNNDownBeatTrackingObservationModel"><code class="docutils literal notranslate"><span class="pre">RNNDownBeatTrackingObservationModel</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.features.beats_hmm.GMMPatternTrackingObservationModel"><code class="docutils literal notranslate"><span class="pre">GMMPatternTrackingObservationModel</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="chords.html">madmom.features.chords</a></li>
+<li class="toctree-l3"><a class="reference internal" href="downbeats.html">madmom.features.downbeats</a></li>
+<li class="toctree-l3"><a class="reference internal" href="key.html">madmom.features.key</a></li>
+<li class="toctree-l3"><a class="reference internal" href="notes.html">madmom.features.notes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="notes_hmm.html">madmom.features.notes_hmm</a></li>
+<li class="toctree-l3"><a class="reference internal" href="onsets.html">madmom.features.onsets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tempo.html">madmom.features.tempo</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../io.html">madmom.io</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ml.html">madmom.ml</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../utils.html">madmom.utils</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../processors.html">madmom.processors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../evaluation.html">madmom.evaluation</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">madmom-plus</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../features.html">madmom.features</a></li>
+      <li class="breadcrumb-item active">madmom.features.beats_hmm</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/modules/features/beats_hmm.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-madmom.features.beats_hmm">
+<span id="madmom-features-beats-hmm"></span><h1>madmom.features.beats_hmm<a class="headerlink" href="#module-madmom.features.beats_hmm" title="Link to this heading"></a></h1>
+<p>This module contains HMM state spaces, transition and observation models used
+for beat, downbeat and pattern tracking.</p>
+<section id="notes">
+<h2>Notes<a class="headerlink" href="#notes" title="Link to this heading"></a></h2>
+<p>Please note that (almost) everything within this module is discretised to
+integer values because of performance reasons.</p>
+</section>
+<dl class="py class">
+<dt class="sig sig-object py" id="madmom.features.beats_hmm.BeatStateSpace">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">madmom.features.beats_hmm.</span></span><span class="sig-name descname"><span class="pre">BeatStateSpace</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">min_interval</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_interval</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_intervals</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.features.beats_hmm.BeatStateSpace" title="Link to this definition"></a></dt>
+<dd><p>State space for beat tracking with a HMM.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>min_interval</strong><span class="classifier">float</span></dt><dd><p>Minimum interval to model.</p>
+</dd>
+<dt><strong>max_interval</strong><span class="classifier">float</span></dt><dd><p>Maximum interval to model.</p>
+</dd>
+<dt><strong>num_intervals</strong><span class="classifier">int, optional</span></dt><dd><p>Number of intervals to model; if set, limit the number of intervals
+and use a log spacing instead of the default linear spacing.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Attributes<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>num_states</strong><span class="classifier">int</span></dt><dd><p>Number of states.</p>
+</dd>
+<dt><strong>intervals</strong><span class="classifier">numpy array</span></dt><dd><p>Modeled intervals.</p>
+</dd>
+<dt><strong>num_intervals</strong><span class="classifier">int</span></dt><dd><p>Number of intervals.</p>
+</dd>
+<dt><strong>state_positions</strong><span class="classifier">numpy array</span></dt><dd><p>Positions of the states (i.e. 0…1).</p>
+</dd>
+<dt><strong>state_intervals</strong><span class="classifier">numpy array</span></dt><dd><p>Intervals of the states (i.e. 1 / tempo).</p>
+</dd>
+<dt><strong>first_states</strong><span class="classifier">numpy array</span></dt><dd><p>First state of each interval.</p>
+</dd>
+<dt><strong>last_states</strong><span class="classifier">numpy array</span></dt><dd><p>Last state of each interval.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">References</p>
+<div role="list" class="citation-list">
+<div class="citation" id="r9c91425793f8-1" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></span>
+<p>Florian Krebs, Sebastian Böck and Gerhard Widmer,
+“An Efficient State Space Model for Joint Tempo and Meter Tracking”,
+Proceedings of the 16th International Society for Music Information
+Retrieval Conference (ISMIR), 2015.</p>
+</div>
+</div>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="madmom.features.beats_hmm.BarStateSpace">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">madmom.features.beats_hmm.</span></span><span class="sig-name descname"><span class="pre">BarStateSpace</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">num_beats</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">min_interval</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_interval</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_intervals</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.features.beats_hmm.BarStateSpace" title="Link to this definition"></a></dt>
+<dd><p>State space for bar tracking with a HMM.</p>
+<p>Model <cite>num_beat</cite> identical beats with the given arguments in a single state
+space.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>num_beats</strong><span class="classifier">int</span></dt><dd><p>Number of beats to form a bar.</p>
+</dd>
+<dt><strong>min_interval</strong><span class="classifier">float</span></dt><dd><p>Minimum beat interval to model.</p>
+</dd>
+<dt><strong>max_interval</strong><span class="classifier">float</span></dt><dd><p>Maximum beat interval to model.</p>
+</dd>
+<dt><strong>num_intervals</strong><span class="classifier">int, optional</span></dt><dd><p>Number of beat intervals to model; if set, limit the number of
+intervals and use a log spacing instead of the default linear spacing.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Attributes<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>num_beats</strong><span class="classifier">int</span></dt><dd><p>Number of beats.</p>
+</dd>
+<dt><strong>num_states</strong><span class="classifier">int</span></dt><dd><p>Number of states.</p>
+</dd>
+<dt><strong>num_intervals</strong><span class="classifier">int</span></dt><dd><p>Number of intervals.</p>
+</dd>
+<dt><strong>state_positions</strong><span class="classifier">numpy array</span></dt><dd><p>Positions of the states.</p>
+</dd>
+<dt><strong>state_intervals</strong><span class="classifier">numpy array</span></dt><dd><p>Intervals of the states.</p>
+</dd>
+<dt><strong>first_states</strong><span class="classifier">list</span></dt><dd><p>First states of each beat.</p>
+</dd>
+<dt><strong>last_states</strong><span class="classifier">list</span></dt><dd><p>Last states of each beat.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">References</p>
+<div role="list" class="citation-list">
+<div class="citation" id="r0dad32ffbaa8-1" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></span>
+<p>Florian Krebs, Sebastian Böck and Gerhard Widmer,
+“An Efficient State Space Model for Joint Tempo and Meter Tracking”,
+Proceedings of the 16th International Society for Music Information
+Retrieval Conference (ISMIR), 2015.</p>
+</div>
+</div>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="madmom.features.beats_hmm.MultiPatternStateSpace">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">madmom.features.beats_hmm.</span></span><span class="sig-name descname"><span class="pre">MultiPatternStateSpace</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">state_spaces</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.features.beats_hmm.MultiPatternStateSpace" title="Link to this definition"></a></dt>
+<dd><p>State space for rhythmic pattern tracking with a HMM.</p>
+<p>Model a joint state space with the given <cite>state_spaces</cite> by stacking the
+individual state spaces.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>state_spaces</strong><span class="classifier">list</span></dt><dd><p>List with state spaces to model.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">References</p>
+<div role="list" class="citation-list">
+<div class="citation" id="r2e8d81acdbed-1" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></span>
+<p>Florian Krebs, Sebastian Böck and Gerhard Widmer,
+“An Efficient State Space Model for Joint Tempo and Meter Tracking”,
+Proceedings of the 16th International Society for Music Information
+Retrieval Conference (ISMIR), 2015.</p>
+</div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="madmom.features.beats_hmm.exponential_transition">
+<span class="sig-prename descclassname"><span class="pre">madmom.features.beats_hmm.</span></span><span class="sig-name descname"><span class="pre">exponential_transition</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">from_intervals</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">to_intervals</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">transition_lambda</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">threshold</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">np.float64(2.220446049250313e-16)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">norm</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.features.beats_hmm.exponential_transition" title="Link to this definition"></a></dt>
+<dd><p>Exponential tempo transition.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>from_intervals</strong><span class="classifier">numpy array</span></dt><dd><p>Intervals where the transitions originate from.</p>
+</dd>
+<dt><strong>to_intervals</strong><span class="classifier">: numpy array</span></dt><dd><p>Intervals where the transitions terminate.</p>
+</dd>
+<dt><strong>transition_lambda</strong><span class="classifier">float</span></dt><dd><p>Lambda for the exponential tempo change distribution (higher values
+prefer a constant tempo from one beat/bar to the next one). If None,
+allow only transitions from/to the same interval.</p>
+</dd>
+<dt><strong>threshold</strong><span class="classifier">float, optional</span></dt><dd><p>Set transition probabilities below this threshold to zero.</p>
+</dd>
+<dt><strong>norm</strong><span class="classifier">bool, optional</span></dt><dd><p>Normalize the emission probabilities to sum 1.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>probabilities</strong><span class="classifier">numpy array, shape (num_from_intervals, num_to_intervals)</span></dt><dd><p>Probability of each transition from an interval to another.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">References</p>
+<div role="list" class="citation-list">
+<div class="citation" id="r573e12630636-1" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></span>
+<p>Florian Krebs, Sebastian Böck and Gerhard Widmer,
+“An Efficient State Space Model for Joint Tempo and Meter Tracking”,
+Proceedings of the 16th International Society for Music Information
+Retrieval Conference (ISMIR), 2015.</p>
+</div>
+</div>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="madmom.features.beats_hmm.BeatTransitionModel">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">madmom.features.beats_hmm.</span></span><span class="sig-name descname"><span class="pre">BeatTransitionModel</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">state_space</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">transition_lambda</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.features.beats_hmm.BeatTransitionModel" title="Link to this definition"></a></dt>
+<dd><p>Transition model for beat tracking with a HMM.</p>
+<p>Within the beat the tempo stays the same; at beat boundaries transitions
+from one tempo (i.e. interval) to another are allowed, following an
+exponential distribution.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>state_space</strong><span class="classifier"><a class="reference internal" href="#madmom.features.beats_hmm.BeatStateSpace" title="madmom.features.beats_hmm.BeatStateSpace"><code class="xref py py-class docutils literal notranslate"><span class="pre">BeatStateSpace</span></code></a> instance</span></dt><dd><p>BeatStateSpace instance.</p>
+</dd>
+<dt><strong>transition_lambda</strong><span class="classifier">float</span></dt><dd><p>Lambda for the exponential tempo change distribution (higher values
+prefer a constant tempo from one beat to the next one).</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">References</p>
+<div role="list" class="citation-list">
+<div class="citation" id="r8813586a2f4b-1" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></span>
+<p>Florian Krebs, Sebastian Böck and Gerhard Widmer,
+“An Efficient State Space Model for Joint Tempo and Meter Tracking”,
+Proceedings of the 16th International Society for Music Information
+Retrieval Conference (ISMIR), 2015.</p>
+</div>
+</div>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="madmom.features.beats_hmm.BarTransitionModel">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">madmom.features.beats_hmm.</span></span><span class="sig-name descname"><span class="pre">BarTransitionModel</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">state_space</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">transition_lambda</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.features.beats_hmm.BarTransitionModel" title="Link to this definition"></a></dt>
+<dd><p>Transition model for bar tracking with a HMM.</p>
+<p>Within the beats of the bar the tempo stays the same; at beat boundaries
+transitions from one tempo (i.e. interval) to another following an
+exponential distribution are allowed.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>state_space</strong><span class="classifier"><a class="reference internal" href="#madmom.features.beats_hmm.BarStateSpace" title="madmom.features.beats_hmm.BarStateSpace"><code class="xref py py-class docutils literal notranslate"><span class="pre">BarStateSpace</span></code></a> instance</span></dt><dd><p>BarStateSpace instance.</p>
+</dd>
+<dt><strong>transition_lambda</strong><span class="classifier">float or list</span></dt><dd><p>Lambda for the exponential tempo change distribution (higher values
+prefer a constant tempo from one beat to the next one).
+None can be used to set the tempo change probability to 0.
+If a list is given, the individual values represent the lambdas for
+each transition into the beat at this index position.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>Bars performing tempo changes only at bar boundaries (and not at the beat
+boundaries) must have set all but the first <cite>transition_lambda</cite> values to
+None, e.g. [100, None, None] for a bar with 3 beats.</p>
+<p class="rubric">References</p>
+<div role="list" class="citation-list">
+<div class="citation" id="rac47720bbedf-1" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></span>
+<p>Florian Krebs, Sebastian Böck and Gerhard Widmer,
+“An Efficient State Space Model for Joint Tempo and Meter Tracking”,
+Proceedings of the 16th International Society for Music Information
+Retrieval Conference (ISMIR), 2015.</p>
+</div>
+</div>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="madmom.features.beats_hmm.MultiPatternTransitionModel">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">madmom.features.beats_hmm.</span></span><span class="sig-name descname"><span class="pre">MultiPatternTransitionModel</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">transition_models</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">transition_prob</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.features.beats_hmm.MultiPatternTransitionModel" title="Link to this definition"></a></dt>
+<dd><p>Transition model for pattern tracking with a HMM.</p>
+<p>Add transitions with the given probability between the individual
+transition models. These transition models must correspond to the state
+spaces forming a <a class="reference internal" href="#madmom.features.beats_hmm.MultiPatternStateSpace" title="madmom.features.beats_hmm.MultiPatternStateSpace"><code class="xref py py-class docutils literal notranslate"><span class="pre">MultiPatternStateSpace</span></code></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>transition_models</strong><span class="classifier">list</span></dt><dd><p>List with <code class="xref py py-class docutils literal notranslate"><span class="pre">TransitionModel</span></code> instances.</p>
+</dd>
+<dt><strong>transition_prob</strong><span class="classifier">numpy array or float, optional</span></dt><dd><p>Probabilities to change the pattern at pattern boundaries. If an array
+is given, the first dimension corresponds to the origin pattern, the
+second to the destination pattern. If a single value is given, a
+uniform transition distribution to all other patterns is assumed. Set
+to None to stay within the same pattern.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="madmom.features.beats_hmm.RNNBeatTrackingObservationModel">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">madmom.features.beats_hmm.</span></span><span class="sig-name descname"><span class="pre">RNNBeatTrackingObservationModel</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">state_space</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">observation_lambda</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.features.beats_hmm.RNNBeatTrackingObservationModel" title="Link to this definition"></a></dt>
+<dd><p>Observation model for beat tracking with a HMM.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>state_space</strong><span class="classifier"><a class="reference internal" href="#madmom.features.beats_hmm.BeatStateSpace" title="madmom.features.beats_hmm.BeatStateSpace"><code class="xref py py-class docutils literal notranslate"><span class="pre">BeatStateSpace</span></code></a> instance</span></dt><dd><p>BeatStateSpace instance.</p>
+</dd>
+<dt><strong>observation_lambda</strong><span class="classifier">int</span></dt><dd><p>Split one beat period into <cite>observation_lambda</cite> parts, the first
+representing beat states and the remaining non-beat states.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">References</p>
+<div role="list" class="citation-list">
+<div class="citation" id="r4f846b9b29e9-1" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></span>
+<p>Sebastian Böck, Florian Krebs and Gerhard Widmer,
+“A Multi-Model Approach to Beat Tracking Considering Heterogeneous
+Music Styles”,
+Proceedings of the 15th International Society for Music Information
+Retrieval Conference (ISMIR), 2014.</p>
+</div>
+</div>
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.features.beats_hmm.RNNBeatTrackingObservationModel.log_densities">
+<span class="sig-name descname"><span class="pre">log_densities</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">observations</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.features.beats_hmm.RNNBeatTrackingObservationModel.log_densities" title="Link to this definition"></a></dt>
+<dd><p>Compute the log densities of the observations.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>observations</strong><span class="classifier">numpy array, shape (N, )</span></dt><dd><p>Observations (i.e. 1D beat activations of the RNN).</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>numpy array, shape (N, 2)</dt><dd><p>Log densities of the observations, the columns represent the
+observation log probability densities for no-beats and beats.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="madmom.features.beats_hmm.RNNDownBeatTrackingObservationModel">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">madmom.features.beats_hmm.</span></span><span class="sig-name descname"><span class="pre">RNNDownBeatTrackingObservationModel</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">state_space</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">observation_lambda</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.features.beats_hmm.RNNDownBeatTrackingObservationModel" title="Link to this definition"></a></dt>
+<dd><p>Observation model for downbeat tracking with a HMM.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>state_space</strong><span class="classifier"><a class="reference internal" href="#madmom.features.beats_hmm.BarStateSpace" title="madmom.features.beats_hmm.BarStateSpace"><code class="xref py py-class docutils literal notranslate"><span class="pre">BarStateSpace</span></code></a> instance</span></dt><dd><p>BarStateSpace instance.</p>
+</dd>
+<dt><strong>observation_lambda</strong><span class="classifier">int</span></dt><dd><p>Split each (down-)beat period into <cite>observation_lambda</cite> parts, the
+first representing (down-)beat states and the remaining non-beat
+states.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">References</p>
+<div role="list" class="citation-list">
+<div class="citation" id="r58b1cc26a5c8-1" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></span>
+<p>Sebastian Böck, Florian Krebs and Gerhard Widmer,
+“Joint Beat and Downbeat Tracking with Recurrent Neural Networks”
+Proceedings of the 17th International Society for Music Information
+Retrieval Conference (ISMIR), 2016.</p>
+</div>
+</div>
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.features.beats_hmm.RNNDownBeatTrackingObservationModel.log_densities">
+<span class="sig-name descname"><span class="pre">log_densities</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">observations</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.features.beats_hmm.RNNDownBeatTrackingObservationModel.log_densities" title="Link to this definition"></a></dt>
+<dd><p>Compute the log densities of the observations.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>observations</strong><span class="classifier">numpy array, shape (N, 2)</span></dt><dd><p>Observations (i.e. 2D activations of a RNN, the columns represent
+‘beat’ and ‘downbeat’ probabilities)</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>numpy array, shape (N, 3)</dt><dd><p>Log densities of the observations, the columns represent the
+observation log probability densities for no-beats, beats and
+downbeats.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="madmom.features.beats_hmm.GMMPatternTrackingObservationModel">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">madmom.features.beats_hmm.</span></span><span class="sig-name descname"><span class="pre">GMMPatternTrackingObservationModel</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pattern_files</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">state_space</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.features.beats_hmm.GMMPatternTrackingObservationModel" title="Link to this definition"></a></dt>
+<dd><p>Observation model for GMM based beat tracking with a HMM.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>pattern_files</strong><span class="classifier">list</span></dt><dd><p>List with files representing the rhythmic patterns, one entry per
+pattern; each pattern being a list with fitted GMMs.</p>
+</dd>
+<dt><strong>state_space</strong><span class="classifier"><a class="reference internal" href="#madmom.features.beats_hmm.MultiPatternStateSpace" title="madmom.features.beats_hmm.MultiPatternStateSpace"><code class="xref py py-class docutils literal notranslate"><span class="pre">MultiPatternStateSpace</span></code></a> instance</span></dt><dd><p>Multi pattern state space.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">References</p>
+<div role="list" class="citation-list">
+<div class="citation" id="r08efe2d6e899-1" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></span>
+<p>Florian Krebs, Sebastian Böck and Gerhard Widmer,
+“Rhythmic Pattern Modeling for Beat and Downbeat Tracking in Musical
+Audio”,
+Proceedings of the 14th International Society for Music Information
+Retrieval Conference (ISMIR), 2013.</p>
+</div>
+</div>
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.features.beats_hmm.GMMPatternTrackingObservationModel.log_densities">
+<span class="sig-name descname"><span class="pre">log_densities</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">observations</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.features.beats_hmm.GMMPatternTrackingObservationModel.log_densities" title="Link to this definition"></a></dt>
+<dd><p>Compute the log densities of the observations using (a) GMM(s).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>observations</strong><span class="classifier">numpy array</span></dt><dd><p>Observations (i.e. multi-band spectral flux features).</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>numpy array, shape (N, num_gmms)</dt><dd><p>Log densities of the observations, the columns represent the
+observation log probability densities for the individual GMMs.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="beats_crf.html" class="btn btn-neutral float-left" title="madmom.features.beats_crf" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="chords.html" class="btn btn-neutral float-right" title="madmom.features.chords" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2015, madmom development team.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

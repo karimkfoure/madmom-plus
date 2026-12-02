@@ -1,0 +1,244 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>madmom.features.notes_hmm &mdash; madmom-plus 0.17.0.dev1 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=be04d461"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="madmom.features.onsets" href="onsets.html" />
+    <link rel="prev" title="madmom.features.notes" href="notes.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            madmom-plus
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../compatibility.html">Compatibility and source credits</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../native.html">Native online beat core</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../online-processing.html">Downbeat tracking options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../usage.html">Usage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../tutorial.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../development.html">Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../citation.html">Citation</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API Reference</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../audio.html">madmom.audio</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../features.html">madmom.features</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../features.html#notes">Notes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../features.html#madmom.features.Activations"><code class="docutils literal notranslate"><span class="pre">Activations</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../features.html#madmom.features.ActivationsProcessor"><code class="docutils literal notranslate"><span class="pre">ActivationsProcessor</span></code></a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../features.html#submodules">Submodules</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="beats.html">madmom.features.beats</a></li>
+<li class="toctree-l3"><a class="reference internal" href="beats_crf.html">madmom.features.beats_crf</a></li>
+<li class="toctree-l3"><a class="reference internal" href="beats_hmm.html">madmom.features.beats_hmm</a></li>
+<li class="toctree-l3"><a class="reference internal" href="chords.html">madmom.features.chords</a></li>
+<li class="toctree-l3"><a class="reference internal" href="downbeats.html">madmom.features.downbeats</a></li>
+<li class="toctree-l3"><a class="reference internal" href="key.html">madmom.features.key</a></li>
+<li class="toctree-l3"><a class="reference internal" href="notes.html">madmom.features.notes</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">madmom.features.notes_hmm</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#notes">Notes</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.features.notes_hmm.ADSRStateSpace"><code class="docutils literal notranslate"><span class="pre">ADSRStateSpace</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.features.notes_hmm.ADSRTransitionModel"><code class="docutils literal notranslate"><span class="pre">ADSRTransitionModel</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.features.notes_hmm.ADSRObservationModel"><code class="docutils literal notranslate"><span class="pre">ADSRObservationModel</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="onsets.html">madmom.features.onsets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tempo.html">madmom.features.tempo</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../io.html">madmom.io</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ml.html">madmom.ml</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../utils.html">madmom.utils</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../processors.html">madmom.processors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../evaluation.html">madmom.evaluation</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">madmom-plus</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../features.html">madmom.features</a></li>
+      <li class="breadcrumb-item active">madmom.features.notes_hmm</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/modules/features/notes_hmm.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-madmom.features.notes_hmm">
+<span id="madmom-features-notes-hmm"></span><h1>madmom.features.notes_hmm<a class="headerlink" href="#module-madmom.features.notes_hmm" title="Link to this heading"></a></h1>
+<p>This module contains HMM state spaces, transition and observation models used
+for note transcription.</p>
+<section id="notes">
+<h2>Notes<a class="headerlink" href="#notes" title="Link to this heading"></a></h2>
+<p>Please note that (almost) everything within this module is discretised to
+integer values because of performance reasons.</p>
+</section>
+<dl class="py class">
+<dt class="sig sig-object py" id="madmom.features.notes_hmm.ADSRStateSpace">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">madmom.features.notes_hmm.</span></span><span class="sig-name descname"><span class="pre">ADSRStateSpace</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">attack_length</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">decay_length</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">release_length</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.features.notes_hmm.ADSRStateSpace" title="Link to this definition"></a></dt>
+<dd><p>Map state numbers to actual states.</p>
+<p>State 0 refers to silence, the ADSR states (attack, decay, sustain,
+release) are numbered from 1 onwards.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>attack_length</strong><span class="classifier">int, optional</span></dt><dd><p>Length of the attack phase.</p>
+</dd>
+<dt><strong>decay_length</strong><span class="classifier">int, optional</span></dt><dd><p>Length of the decay phase.</p>
+</dd>
+<dt><strong>release_length</strong><span class="classifier">int, optional</span></dt><dd><p>Length of the release phase.</p>
+</dd>
+<dt><strong>Sustain phase has no specific minimum length, since self-transitions from</strong></dt><dd></dd>
+<dt><strong>this state are used to model the note length.</strong></dt><dd></dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="madmom.features.notes_hmm.ADSRTransitionModel">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">madmom.features.notes_hmm.</span></span><span class="sig-name descname"><span class="pre">ADSRTransitionModel</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">state_space</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">onset_prob</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.8</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">note_prob</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.8</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">offset_prob</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.2</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">end_prob</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.features.notes_hmm.ADSRTransitionModel" title="Link to this definition"></a></dt>
+<dd><p>Transition model for note transcription with a HMM.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>state_space</strong><span class="classifier"><a class="reference internal" href="#madmom.features.notes_hmm.ADSRStateSpace" title="madmom.features.notes_hmm.ADSRStateSpace"><code class="xref py py-class docutils literal notranslate"><span class="pre">ADSRStateSpace</span></code></a> instance</span></dt><dd><p>ADSRStateSpace which maps state numbers to states.</p>
+</dd>
+<dt><strong>onset_prob</strong><span class="classifier">float, optional</span></dt><dd><p>Probability to enter/stay in the attack and decay phase. When entering
+this phase from a previously sounding note, this probability will be
+divided by the sum of <cite>onset_prob</cite>, <cite>note_prob</cite>, and <cite>offset_prob</cite>.</p>
+</dd>
+<dt><strong>note_prob</strong><span class="classifier">float, optional</span></dt><dd><p>Probability to enter the sustain phase. Notes can stay in the sustain
+phase given by this probability divided by the sum of <cite>onset_prob</cite>,
+<cite>note_prob</cite>, and <cite>offset_prob</cite>.</p>
+</dd>
+<dt><strong>offset_prob</strong><span class="classifier">float, optional</span></dt><dd><p>Probability to enter/stay in the release phase.</p>
+</dd>
+<dt><strong>end_prob</strong><span class="classifier">float, optional</span></dt><dd><p>Probability to go back from release to silence.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="madmom.features.notes_hmm.ADSRObservationModel">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">madmom.features.notes_hmm.</span></span><span class="sig-name descname"><span class="pre">ADSRObservationModel</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">state_space</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.features.notes_hmm.ADSRObservationModel" title="Link to this definition"></a></dt>
+<dd><p>Observation model for note transcription tracking with a HMM.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>state_space</strong><span class="classifier"><a class="reference internal" href="#madmom.features.notes_hmm.ADSRStateSpace" title="madmom.features.notes_hmm.ADSRStateSpace"><code class="xref py py-class docutils literal notranslate"><span class="pre">ADSRStateSpace</span></code></a> instance</span></dt><dd><p>ADSRStateSpace instance.</p>
+</dd>
+<dt><strong>The observed probabilities for note onsets, sounding notes, and offsets are</strong></dt><dd></dd>
+<dt><strong>mapped to the states defined in the state space. The observation for</strong></dt><dd></dd>
+<dt><strong>‘silence’ is defined as 1 - p(onset), ‘onset’ as p(onset), ‘decay’ and</strong></dt><dd></dd>
+<dt><strong>‘sustain’ as p(note) and ‘offset’ as p(offset).</strong></dt><dd></dd>
+</dl>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.features.notes_hmm.ADSRObservationModel.log_densities">
+<span class="sig-name descname"><span class="pre">log_densities</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">observations</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.features.notes_hmm.ADSRObservationModel.log_densities" title="Link to this definition"></a></dt>
+<dd><p>Computes the log densities of the observations.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>observations</strong><span class="classifier">tuple with two numpy arrays</span></dt><dd><p>Observations (i.e. 3d activations of the CNN).</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>numpy array</dt><dd><p>Log densities of the observations.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="notes.html" class="btn btn-neutral float-left" title="madmom.features.notes" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="onsets.html" class="btn btn-neutral float-right" title="madmom.features.onsets" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2015, madmom development team.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

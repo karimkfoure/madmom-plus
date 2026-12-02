@@ -1,0 +1,588 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>madmom.utils &mdash; madmom-plus 0.17.0.dev1 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=be04d461"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="madmom.utils.midi" href="utils/midi.html" />
+    <link rel="prev" title="madmom.ml.nn" href="ml/nn.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            madmom-plus
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../compatibility.html">Compatibility and source credits</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../native.html">Native online beat core</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../online-processing.html">Downbeat tracking options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../usage.html">Usage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorial.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../development.html">Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../citation.html">Citation</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API Reference</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="audio.html">madmom.audio</a></li>
+<li class="toctree-l1"><a class="reference internal" href="features.html">madmom.features</a></li>
+<li class="toctree-l1"><a class="reference internal" href="io.html">madmom.io</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ml.html">madmom.ml</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">madmom.utils</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#madmom.utils.suppress_warnings"><code class="docutils literal notranslate"><span class="pre">suppress_warnings()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#madmom.utils.filter_files"><code class="docutils literal notranslate"><span class="pre">filter_files()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#madmom.utils.search_path"><code class="docutils literal notranslate"><span class="pre">search_path()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#madmom.utils.search_files"><code class="docutils literal notranslate"><span class="pre">search_files()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#madmom.utils.strip_suffix"><code class="docutils literal notranslate"><span class="pre">strip_suffix()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#madmom.utils.match_file"><code class="docutils literal notranslate"><span class="pre">match_file()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#madmom.utils.combine_events"><code class="docutils literal notranslate"><span class="pre">combine_events()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#madmom.utils.quantize_events"><code class="docutils literal notranslate"><span class="pre">quantize_events()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#madmom.utils.quantize_notes"><code class="docutils literal notranslate"><span class="pre">quantize_notes()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#madmom.utils.expand_notes"><code class="docutils literal notranslate"><span class="pre">expand_notes()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#madmom.utils.OverrideDefaultListAction"><code class="docutils literal notranslate"><span class="pre">OverrideDefaultListAction</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#madmom.utils.segment_axis"><code class="docutils literal notranslate"><span class="pre">segment_axis()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#submodules">Submodules</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="utils/midi.html">madmom.utils.midi</a></li>
+<li class="toctree-l3"><a class="reference internal" href="utils/stats.html">madmom.utils.stats</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="processors.html">madmom.processors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="evaluation.html">madmom.evaluation</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">madmom-plus</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">madmom.utils</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/modules/utils.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-madmom.utils">
+<span id="madmom-utils"></span><h1>madmom.utils<a class="headerlink" href="#module-madmom.utils" title="Link to this heading"></a></h1>
+<p>Utility package.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="madmom.utils.suppress_warnings">
+<span class="sig-prename descclassname"><span class="pre">madmom.utils.</span></span><span class="sig-name descname"><span class="pre">suppress_warnings</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">function</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.utils.suppress_warnings" title="Link to this definition"></a></dt>
+<dd><p>Decorate the given function to suppress any warnings.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>function</strong><span class="classifier">function</span></dt><dd><p>Function to be decorated.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>decorated function</dt><dd><p>Decorated function.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="madmom.utils.filter_files">
+<span class="sig-prename descclassname"><span class="pre">madmom.utils.</span></span><span class="sig-name descname"><span class="pre">filter_files</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">files</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">suffix</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.utils.filter_files" title="Link to this definition"></a></dt>
+<dd><p>Filter the list to contain only files matching the given <cite>suffix</cite>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>files</strong><span class="classifier">list</span></dt><dd><p>List of files to be filtered.</p>
+</dd>
+<dt><strong>suffix</strong><span class="classifier">str</span></dt><dd><p>Return only files matching this suffix.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>list</dt><dd><p>List of files.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="madmom.utils.search_path">
+<span class="sig-prename descclassname"><span class="pre">madmom.utils.</span></span><span class="sig-name descname"><span class="pre">search_path</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">recursion_depth</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.utils.search_path" title="Link to this definition"></a></dt>
+<dd><p>Returns a list of files in a directory (recursively).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>path</strong><span class="classifier">str or list</span></dt><dd><p>Directory to be searched.</p>
+</dd>
+<dt><strong>recursion_depth</strong><span class="classifier">int, optional</span></dt><dd><p>Recursively search sub-directories up to this depth.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>list</dt><dd><p>List of files.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="madmom.utils.search_files">
+<span class="sig-prename descclassname"><span class="pre">madmom.utils.</span></span><span class="sig-name descname"><span class="pre">search_files</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">files</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">suffix</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">recursion_depth</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.utils.search_files" title="Link to this definition"></a></dt>
+<dd><p>Returns the files matching the given <cite>suffix</cite>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>files</strong><span class="classifier">str or list</span></dt><dd><p>File, path or a list thereof to be searched / filtered.</p>
+</dd>
+<dt><strong>suffix</strong><span class="classifier">str, optional</span></dt><dd><p>Return only files matching this suffix.</p>
+</dd>
+<dt><strong>recursion_depth</strong><span class="classifier">int, optional</span></dt><dd><p>Recursively search sub-directories up to this depth.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>list</dt><dd><p>List of files.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>The list of returned files is sorted.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="madmom.utils.strip_suffix">
+<span class="sig-prename descclassname"><span class="pre">madmom.utils.</span></span><span class="sig-name descname"><span class="pre">strip_suffix</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">filename</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">suffix</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.utils.strip_suffix" title="Link to this definition"></a></dt>
+<dd><p>Strip off the suffix of the given filename or string.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>filename</strong><span class="classifier">str</span></dt><dd><p>Filename or string to strip.</p>
+</dd>
+<dt><strong>suffix</strong><span class="classifier">str, optional</span></dt><dd><p>Suffix to be stripped off (e.g. ‘.txt’ including the dot).</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>str</dt><dd><p>Filename or string without suffix.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="madmom.utils.match_file">
+<span class="sig-prename descclassname"><span class="pre">madmom.utils.</span></span><span class="sig-name descname"><span class="pre">match_file</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">filename</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">match_list</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">suffix</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">match_suffix</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">match_exactly</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.utils.match_file" title="Link to this definition"></a></dt>
+<dd><p>Match a filename or string against a list of other filenames or strings.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>filename</strong><span class="classifier">str</span></dt><dd><p>Filename or string to match.</p>
+</dd>
+<dt><strong>match_list</strong><span class="classifier">list</span></dt><dd><p>Match to this list of filenames or strings.</p>
+</dd>
+<dt><strong>suffix</strong><span class="classifier">str, optional</span></dt><dd><p>Suffix of <cite>filename</cite> to be ignored.</p>
+</dd>
+<dt><strong>match_suffix</strong><span class="classifier">str, optional</span></dt><dd><p>Match only files from <cite>match_list</cite> with this suffix.</p>
+</dd>
+<dt><strong>match_exactly</strong><span class="classifier">bool, optional</span></dt><dd><p>Matches must be exact, i.e. have the same base name.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>list</dt><dd><p>List of matched files.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>Asterisks “*” can be used to match any string or suffix.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="madmom.utils.combine_events">
+<span class="sig-prename descclassname"><span class="pre">madmom.utils.</span></span><span class="sig-name descname"><span class="pre">combine_events</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">events</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">delta</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">combine</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'mean'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.utils.combine_events" title="Link to this definition"></a></dt>
+<dd><p>Combine all events within a certain range.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>events</strong><span class="classifier">list or numpy array</span></dt><dd><p>Events to be combined.</p>
+</dd>
+<dt><strong>delta</strong><span class="classifier">float</span></dt><dd><p>Combination delta. All events within this <cite>delta</cite> are combined.</p>
+</dd>
+<dt><strong>combine</strong><span class="classifier">{‘mean’, ‘left’, ‘right’}</span></dt><dd><p>How to combine two adjacent events:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>‘mean’: replace by the mean of the two events</p></li>
+<li><p>‘left’: replace by the left of the two events</p></li>
+<li><p>‘right’: replace by the right of the two events</p></li>
+</ul>
+</div></blockquote>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>numpy array</dt><dd><p>Combined events.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="madmom.utils.quantize_events">
+<span class="sig-prename descclassname"><span class="pre">madmom.utils.</span></span><span class="sig-name descname"><span class="pre">quantize_events</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">events</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fps</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">length</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">shift</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.utils.quantize_events" title="Link to this definition"></a></dt>
+<dd><p>Quantize the events with the given resolution.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>events</strong><span class="classifier">list or numpy array</span></dt><dd><p>Events to be quantized.</p>
+</dd>
+<dt><strong>fps</strong><span class="classifier">float</span></dt><dd><p>Quantize with <cite>fps</cite> frames per second.</p>
+</dd>
+<dt><strong>length</strong><span class="classifier">int, optional</span></dt><dd><p>Length of the returned array. If ‘None’, the length will be set
+according to the latest event.</p>
+</dd>
+<dt><strong>shift</strong><span class="classifier">float, optional</span></dt><dd><p>Shift the events by <cite>shift</cite> seconds before quantization.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>numpy array</dt><dd><p>Quantized events.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="madmom.utils.quantize_notes">
+<span class="sig-prename descclassname"><span class="pre">madmom.utils.</span></span><span class="sig-name descname"><span class="pre">quantize_notes</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">notes</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fps</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">length</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_pitches</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">velocity</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.utils.quantize_notes" title="Link to this definition"></a></dt>
+<dd><p>Quantize the notes with the given resolution.</p>
+<p>Create a sparse 2D array with rows corresponding to points in time
+(according to <cite>fps</cite> and <cite>length</cite>), and columns to note pitches (according
+to <cite>num_pitches</cite>). The values of the array correspond to the velocity of a
+sounding note at a given point in time (based on the note pitch, onset,
+duration and velocity). If no values for <cite>length</cite> and <cite>num_pitches</cite> are
+given, they are inferred from <cite>notes</cite>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>notes</strong><span class="classifier">2D numpy array</span></dt><dd><p>Notes to be quantized. Expected columns:
+‘note_time’ ‘note_number’ [‘duration’ [‘velocity’]]
+If <cite>notes</cite> contains no ‘duration’ column, only the frame of the
+onset will be set. If <cite>notes</cite> has no velocity column, a velocity
+of 1 is assumed.</p>
+</dd>
+<dt><strong>fps</strong><span class="classifier">float</span></dt><dd><p>Quantize with <cite>fps</cite> frames per second.</p>
+</dd>
+<dt><strong>length</strong><span class="classifier">int, optional</span></dt><dd><p>Length of the returned array. If ‘None’, the length will be set
+according to the latest sounding note.</p>
+</dd>
+<dt><strong>num_pitches</strong><span class="classifier">int, optional</span></dt><dd><p>Number of pitches of the returned array. If ‘None’, the number of
+pitches will be based on the highest pitch in the <cite>notes</cite> array.</p>
+</dd>
+<dt><strong>velocity</strong><span class="classifier">float, optional</span></dt><dd><p>Use this velocity for all quantized notes. If set, the last column of
+<cite>notes</cite> (if present) will be ignored.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>numpy array</dt><dd><p>Quantized notes.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="madmom.utils.expand_notes">
+<span class="sig-prename descclassname"><span class="pre">madmom.utils.</span></span><span class="sig-name descname"><span class="pre">expand_notes</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">notes</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">duration</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.6</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">velocity</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">100</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.utils.expand_notes" title="Link to this definition"></a></dt>
+<dd><p>Expand notes to include duration and velocity.</p>
+<p>The given duration and velocity is only used if they are not set already.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>notes</strong><span class="classifier">numpy array, shape (num_notes, 2)</span></dt><dd><p>Notes, one per row. Expected columns:
+‘note_time’ ‘note_number’ [‘duration’ [‘velocity’]]</p>
+</dd>
+<dt><strong>duration</strong><span class="classifier">float, optional</span></dt><dd><p>Note duration if not defined by <cite>notes</cite>.</p>
+</dd>
+<dt><strong>velocity</strong><span class="classifier">int, optional</span></dt><dd><p>Note velocity if not defined by <cite>notes</cite>.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>notes</strong><span class="classifier">numpy array, shape (num_notes, 2)</span></dt><dd><p>Notes (including note duration and velocity).</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="madmom.utils.OverrideDefaultListAction">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">madmom.utils.</span></span><span class="sig-name descname"><span class="pre">OverrideDefaultListAction</span></span><a class="headerlink" href="#madmom.utils.OverrideDefaultListAction" title="Link to this definition"></a></dt>
+<dd><p>An argparse action that works similarly to the regular ‘append’ action.
+The default value is deleted when a new value is specified. The ‘append’
+action would append the new value to the default.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>sep</strong><span class="classifier">str, optional</span></dt><dd><p>Separator to be used if multiple values should be parsed from a list.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="madmom.utils.segment_axis">
+<span class="sig-prename descclassname"><span class="pre">madmom.utils.</span></span><span class="sig-name descname"><span class="pre">segment_axis</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">signal</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">frame_size</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hop_size</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">axis</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">end</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'cut'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">end_value</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.utils.segment_axis" title="Link to this definition"></a></dt>
+<dd><p>Generate a new array that chops the given array along the given axis into
+(overlapping) frames.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>signal</strong><span class="classifier">numpy array</span></dt><dd><p>Signal.</p>
+</dd>
+<dt><strong>frame_size</strong><span class="classifier">int</span></dt><dd><p>Size of each frame [samples].</p>
+</dd>
+<dt><strong>hop_size</strong><span class="classifier">int</span></dt><dd><p>Hop size between adjacent frames [samples].</p>
+</dd>
+<dt><strong>axis</strong><span class="classifier">int, optional</span></dt><dd><p>Axis to operate on; if ‘None’, operate on the flattened array.</p>
+</dd>
+<dt><strong>end</strong><span class="classifier">{‘cut’, ‘wrap’, ‘pad’}, optional</span></dt><dd><p>What to do with the last frame, if the array is not evenly divisible
+into pieces; possible values:</p>
+<ul class="simple">
+<li><p>‘cut’
+simply discard the extra values,</p></li>
+<li><p>‘wrap’
+copy values from the beginning of the array,</p></li>
+<li><p>‘pad’
+pad with a constant value.</p></li>
+</ul>
+</dd>
+<dt><strong>end_value</strong><span class="classifier">float, optional</span></dt><dd><p>Value used to pad if <cite>end</cite> is ‘pad’.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>numpy array, shape (num_frames, frame_size)</dt><dd><p>Array with overlapping frames</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>The array is not copied unless necessary (either because it is unevenly
+strided and being flattened or because end is set to ‘pad’ or ‘wrap’).</p>
+<p>The returned array is always of type np.ndarray.</p>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">segment_axis</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">10</span><span class="p">),</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+<span class="go">array([[0, 1, 2, 3],</span>
+<span class="go">       [2, 3, 4, 5],</span>
+<span class="go">       [4, 5, 6, 7],</span>
+<span class="go">       [6, 7, 8, 9]])</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<section id="submodules">
+<h2>Submodules<a class="headerlink" href="#submodules" title="Link to this heading"></a></h2>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="utils/midi.html">madmom.utils.midi</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="utils/midi.html#madmom.utils.midi.int2byte"><code class="docutils literal notranslate"><span class="pre">int2byte()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="utils/midi.html#madmom.utils.midi.byte2int"><code class="docutils literal notranslate"><span class="pre">byte2int()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="utils/midi.html#madmom.utils.midi.read_variable_length"><code class="docutils literal notranslate"><span class="pre">read_variable_length()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="utils/midi.html#madmom.utils.midi.write_variable_length"><code class="docutils literal notranslate"><span class="pre">write_variable_length()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="utils/midi.html#madmom.utils.midi.EventRegistry"><code class="docutils literal notranslate"><span class="pre">EventRegistry</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="utils/midi.html#madmom.utils.midi.EventRegistry.register_event"><code class="docutils literal notranslate"><span class="pre">EventRegistry.register_event()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="utils/midi.html#madmom.utils.midi.Event"><code class="docutils literal notranslate"><span class="pre">Event</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="utils/midi.html#madmom.utils.midi.ChannelEvent"><code class="docutils literal notranslate"><span class="pre">ChannelEvent</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="utils/midi.html#madmom.utils.midi.NoteEvent"><code class="docutils literal notranslate"><span class="pre">NoteEvent</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="utils/midi.html#madmom.utils.midi.NoteEvent.pitch"><code class="docutils literal notranslate"><span class="pre">NoteEvent.pitch</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="utils/midi.html#madmom.utils.midi.NoteEvent.velocity"><code class="docutils literal notranslate"><span class="pre">NoteEvent.velocity</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="utils/midi.html#madmom.utils.midi.NoteOnEvent"><code class="docutils literal notranslate"><span class="pre">NoteOnEvent</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="utils/midi.html#madmom.utils.midi.NoteOffEvent"><code class="docutils literal notranslate"><span class="pre">NoteOffEvent</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="utils/midi.html#madmom.utils.midi.AfterTouchEvent"><code class="docutils literal notranslate"><span class="pre">AfterTouchEvent</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="utils/midi.html#madmom.utils.midi.AfterTouchEvent.pitch"><code class="docutils literal notranslate"><span class="pre">AfterTouchEvent.pitch</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="utils/midi.html#madmom.utils.midi.AfterTouchEvent.value"><code class="docutils literal notranslate"><span class="pre">AfterTouchEvent.value</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="utils/midi.html#madmom.utils.midi.ControlChangeEvent"><code class="docutils literal notranslate"><span class="pre">ControlChangeEvent</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="utils/midi.html#madmom.utils.midi.ControlChangeEvent.control"><code class="docutils literal notranslate"><span class="pre">ControlChangeEvent.control</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="utils/midi.html#madmom.utils.midi.ControlChangeEvent.value"><code class="docutils literal notranslate"><span class="pre">ControlChangeEvent.value</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="utils/midi.html#madmom.utils.midi.ProgramChangeEvent"><code class="docutils literal notranslate"><span class="pre">ProgramChangeEvent</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="utils/midi.html#madmom.utils.midi.ProgramChangeEvent.value"><code class="docutils literal notranslate"><span class="pre">ProgramChangeEvent.value</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="utils/midi.html#madmom.utils.midi.ChannelAfterTouchEvent"><code class="docutils literal notranslate"><span class="pre">ChannelAfterTouchEvent</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="utils/midi.html#madmom.utils.midi.ChannelAfterTouchEvent.value"><code class="docutils literal notranslate"><span class="pre">ChannelAfterTouchEvent.value</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="utils/midi.html#madmom.utils.midi.PitchWheelEvent"><code class="docutils literal notranslate"><span class="pre">PitchWheelEvent</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="utils/midi.html#madmom.utils.midi.PitchWheelEvent.pitch"><code class="docutils literal notranslate"><span class="pre">PitchWheelEvent.pitch</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="utils/midi.html#madmom.utils.midi.SysExEvent"><code class="docutils literal notranslate"><span class="pre">SysExEvent</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="utils/midi.html#madmom.utils.midi.MetaEvent"><code class="docutils literal notranslate"><span class="pre">MetaEvent</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="utils/midi.html#madmom.utils.midi.MetaEventWithText"><code class="docutils literal notranslate"><span class="pre">MetaEventWithText</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="utils/midi.html#madmom.utils.midi.SequenceNumberMetaEvent"><code class="docutils literal notranslate"><span class="pre">SequenceNumberMetaEvent</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="utils/midi.html#madmom.utils.midi.TextMetaEvent"><code class="docutils literal notranslate"><span class="pre">TextMetaEvent</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="utils/midi.html#madmom.utils.midi.CopyrightMetaEvent"><code class="docutils literal notranslate"><span class="pre">CopyrightMetaEvent</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="utils/midi.html#madmom.utils.midi.TrackNameEvent"><code class="docutils literal notranslate"><span class="pre">TrackNameEvent</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="utils/midi.html#madmom.utils.midi.InstrumentNameEvent"><code class="docutils literal notranslate"><span class="pre">InstrumentNameEvent</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="utils/midi.html#madmom.utils.midi.LyricsEvent"><code class="docutils literal notranslate"><span class="pre">LyricsEvent</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="utils/midi.html#madmom.utils.midi.MarkerEvent"><code class="docutils literal notranslate"><span class="pre">MarkerEvent</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="utils/midi.html#madmom.utils.midi.CuePointEvent"><code class="docutils literal notranslate"><span class="pre">CuePointEvent</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="utils/midi.html#madmom.utils.midi.ProgramNameEvent"><code class="docutils literal notranslate"><span class="pre">ProgramNameEvent</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="utils/midi.html#madmom.utils.midi.UnknownMetaEvent"><code class="docutils literal notranslate"><span class="pre">UnknownMetaEvent</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="utils/midi.html#madmom.utils.midi.ChannelPrefixEvent"><code class="docutils literal notranslate"><span class="pre">ChannelPrefixEvent</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="utils/midi.html#madmom.utils.midi.PortEvent"><code class="docutils literal notranslate"><span class="pre">PortEvent</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="utils/midi.html#madmom.utils.midi.TrackLoopEvent"><code class="docutils literal notranslate"><span class="pre">TrackLoopEvent</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="utils/midi.html#madmom.utils.midi.EndOfTrackEvent"><code class="docutils literal notranslate"><span class="pre">EndOfTrackEvent</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="utils/midi.html#madmom.utils.midi.SetTempoEvent"><code class="docutils literal notranslate"><span class="pre">SetTempoEvent</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="utils/midi.html#madmom.utils.midi.SetTempoEvent.microseconds_per_quarter_note"><code class="docutils literal notranslate"><span class="pre">SetTempoEvent.microseconds_per_quarter_note</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="utils/midi.html#madmom.utils.midi.SmpteOffsetEvent"><code class="docutils literal notranslate"><span class="pre">SmpteOffsetEvent</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="utils/midi.html#madmom.utils.midi.TimeSignatureEvent"><code class="docutils literal notranslate"><span class="pre">TimeSignatureEvent</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="utils/midi.html#madmom.utils.midi.TimeSignatureEvent.numerator"><code class="docutils literal notranslate"><span class="pre">TimeSignatureEvent.numerator</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="utils/midi.html#madmom.utils.midi.TimeSignatureEvent.denominator"><code class="docutils literal notranslate"><span class="pre">TimeSignatureEvent.denominator</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="utils/midi.html#madmom.utils.midi.TimeSignatureEvent.metronome"><code class="docutils literal notranslate"><span class="pre">TimeSignatureEvent.metronome</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="utils/midi.html#madmom.utils.midi.TimeSignatureEvent.thirty_seconds"><code class="docutils literal notranslate"><span class="pre">TimeSignatureEvent.thirty_seconds</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="utils/midi.html#madmom.utils.midi.KeySignatureEvent"><code class="docutils literal notranslate"><span class="pre">KeySignatureEvent</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="utils/midi.html#madmom.utils.midi.KeySignatureEvent.alternatives"><code class="docutils literal notranslate"><span class="pre">KeySignatureEvent.alternatives</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="utils/midi.html#madmom.utils.midi.KeySignatureEvent.minor"><code class="docutils literal notranslate"><span class="pre">KeySignatureEvent.minor</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="utils/midi.html#madmom.utils.midi.SequencerSpecificEvent"><code class="docutils literal notranslate"><span class="pre">SequencerSpecificEvent</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="utils/midi.html#madmom.utils.midi.MIDITrack"><code class="docutils literal notranslate"><span class="pre">MIDITrack</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="utils/midi.html#madmom.utils.midi.MIDITrack.data_stream"><code class="docutils literal notranslate"><span class="pre">MIDITrack.data_stream</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="utils/midi.html#madmom.utils.midi.MIDITrack.from_stream"><code class="docutils literal notranslate"><span class="pre">MIDITrack.from_stream()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="utils/midi.html#madmom.utils.midi.MIDITrack.from_notes"><code class="docutils literal notranslate"><span class="pre">MIDITrack.from_notes()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="utils/midi.html#madmom.utils.midi.MIDIFile"><code class="docutils literal notranslate"><span class="pre">MIDIFile</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="utils/midi.html#madmom.utils.midi.MIDIFile.ticks_per_quarter_note"><code class="docutils literal notranslate"><span class="pre">MIDIFile.ticks_per_quarter_note</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="utils/midi.html#madmom.utils.midi.MIDIFile.tempi"><code class="docutils literal notranslate"><span class="pre">MIDIFile.tempi()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="utils/midi.html#madmom.utils.midi.MIDIFile.time_signatures"><code class="docutils literal notranslate"><span class="pre">MIDIFile.time_signatures()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="utils/midi.html#madmom.utils.midi.MIDIFile.notes"><code class="docutils literal notranslate"><span class="pre">MIDIFile.notes()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="utils/midi.html#madmom.utils.midi.MIDIFile.data_stream"><code class="docutils literal notranslate"><span class="pre">MIDIFile.data_stream</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="utils/midi.html#madmom.utils.midi.MIDIFile.write"><code class="docutils literal notranslate"><span class="pre">MIDIFile.write()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="utils/midi.html#madmom.utils.midi.MIDIFile.from_file"><code class="docutils literal notranslate"><span class="pre">MIDIFile.from_file()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="utils/midi.html#madmom.utils.midi.MIDIFile.from_notes"><code class="docutils literal notranslate"><span class="pre">MIDIFile.from_notes()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="utils/midi.html#madmom.utils.midi.MIDIFile.add_arguments"><code class="docutils literal notranslate"><span class="pre">MIDIFile.add_arguments()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="utils/midi.html#madmom.utils.midi.process_notes"><code class="docutils literal notranslate"><span class="pre">process_notes()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="utils/stats.html">madmom.utils.stats</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="utils/stats.html#madmom.utils.stats.mcnemar_test"><code class="docutils literal notranslate"><span class="pre">mcnemar_test()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="ml/nn.html" class="btn btn-neutral float-left" title="madmom.ml.nn" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="utils/midi.html" class="btn btn-neutral float-right" title="madmom.utils.midi" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2015, madmom development team.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

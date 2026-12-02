@@ -1,0 +1,799 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>madmom.evaluation.beats &mdash; madmom-plus 0.17.0.dev1 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=be04d461"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="madmom.evaluation.chords" href="chords.html" />
+    <link rel="prev" title="madmom.evaluation" href="../evaluation.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            madmom-plus
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../compatibility.html">Compatibility and source credits</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../native.html">Native online beat core</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../online-processing.html">Downbeat tracking options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../usage.html">Usage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../tutorial.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../development.html">Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../citation.html">Citation</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API Reference</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../audio.html">madmom.audio</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../features.html">madmom.features</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../io.html">madmom.io</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ml.html">madmom.ml</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../utils.html">madmom.utils</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../processors.html">madmom.processors</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../evaluation.html">madmom.evaluation</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../evaluation.html#madmom.evaluation.find_closest_matches"><code class="docutils literal notranslate"><span class="pre">find_closest_matches()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../evaluation.html#madmom.evaluation.calc_errors"><code class="docutils literal notranslate"><span class="pre">calc_errors()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../evaluation.html#madmom.evaluation.calc_absolute_errors"><code class="docutils literal notranslate"><span class="pre">calc_absolute_errors()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../evaluation.html#madmom.evaluation.calc_relative_errors"><code class="docutils literal notranslate"><span class="pre">calc_relative_errors()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../evaluation.html#madmom.evaluation.EvaluationMixin"><code class="docutils literal notranslate"><span class="pre">EvaluationMixin</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../evaluation.html#madmom.evaluation.SimpleEvaluation"><code class="docutils literal notranslate"><span class="pre">SimpleEvaluation</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../evaluation.html#madmom.evaluation.Evaluation"><code class="docutils literal notranslate"><span class="pre">Evaluation</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../evaluation.html#madmom.evaluation.MultiClassEvaluation"><code class="docutils literal notranslate"><span class="pre">MultiClassEvaluation</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../evaluation.html#madmom.evaluation.SumEvaluation"><code class="docutils literal notranslate"><span class="pre">SumEvaluation</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../evaluation.html#madmom.evaluation.MeanEvaluation"><code class="docutils literal notranslate"><span class="pre">MeanEvaluation</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../evaluation.html#madmom.evaluation.tostring"><code class="docutils literal notranslate"><span class="pre">tostring()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../evaluation.html#madmom.evaluation.tocsv"><code class="docutils literal notranslate"><span class="pre">tocsv()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../evaluation.html#madmom.evaluation.totex"><code class="docutils literal notranslate"><span class="pre">totex()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../evaluation.html#madmom.evaluation.evaluation_io"><code class="docutils literal notranslate"><span class="pre">evaluation_io()</span></code></a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../evaluation.html#submodules">Submodules</a><ul class="current">
+<li class="toctree-l3 current"><a class="current reference internal" href="#">madmom.evaluation.beats</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#notes">Notes</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#references">References</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.evaluation.beats.BeatIntervalError"><code class="docutils literal notranslate"><span class="pre">BeatIntervalError</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.evaluation.beats.array"><code class="docutils literal notranslate"><span class="pre">array()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.evaluation.beats.score_10"><code class="docutils literal notranslate"><span class="pre">score_10()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.evaluation.beats.score_1100"><code class="docutils literal notranslate"><span class="pre">score_1100()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.evaluation.beats.variations"><code class="docutils literal notranslate"><span class="pre">variations()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.evaluation.beats.calc_intervals"><code class="docutils literal notranslate"><span class="pre">calc_intervals()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.evaluation.beats.find_closest_intervals"><code class="docutils literal notranslate"><span class="pre">find_closest_intervals()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.evaluation.beats.find_longest_continuous_segment"><code class="docutils literal notranslate"><span class="pre">find_longest_continuous_segment()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.evaluation.beats.calc_relative_errors"><code class="docutils literal notranslate"><span class="pre">calc_relative_errors()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.evaluation.beats.pscore"><code class="docutils literal notranslate"><span class="pre">pscore()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.evaluation.beats.cemgil"><code class="docutils literal notranslate"><span class="pre">cemgil()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.evaluation.beats.goto"><code class="docutils literal notranslate"><span class="pre">goto()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.evaluation.beats.cml"><code class="docutils literal notranslate"><span class="pre">cml()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.evaluation.beats.continuity"><code class="docutils literal notranslate"><span class="pre">continuity()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.evaluation.beats.information_gain"><code class="docutils literal notranslate"><span class="pre">information_gain()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.evaluation.beats.tostring"><code class="docutils literal notranslate"><span class="pre">tostring()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.evaluation.beats.BeatEvaluation"><code class="docutils literal notranslate"><span class="pre">BeatEvaluation</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.evaluation.beats.BeatMeanEvaluation"><code class="docutils literal notranslate"><span class="pre">BeatMeanEvaluation</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.evaluation.beats.add_parser"><code class="docutils literal notranslate"><span class="pre">add_parser()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="chords.html">madmom.evaluation.chords</a></li>
+<li class="toctree-l3"><a class="reference internal" href="key.html">madmom.evaluation.key</a></li>
+<li class="toctree-l3"><a class="reference internal" href="notes.html">madmom.evaluation.notes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="onsets.html">madmom.evaluation.onsets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tempo.html">madmom.evaluation.tempo</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">madmom-plus</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../evaluation.html">madmom.evaluation</a></li>
+      <li class="breadcrumb-item active">madmom.evaluation.beats</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/modules/evaluation/beats.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-madmom.evaluation.beats">
+<span id="madmom-evaluation-beats"></span><h1>madmom.evaluation.beats<a class="headerlink" href="#module-madmom.evaluation.beats" title="Link to this heading"></a></h1>
+<p>This module contains beat evaluation functionality.</p>
+<p>The measures are described in <a class="reference internal" href="#r84778d1bb8cd-1" id="id1">[1]</a>, a Matlab implementation exists here:
+<a class="reference external" href="http://code.soundsoftware.ac.uk/projects/beat-evaluation/repository">http://code.soundsoftware.ac.uk/projects/beat-evaluation/repository</a></p>
+<section id="notes">
+<h2>Notes<a class="headerlink" href="#notes" title="Link to this heading"></a></h2>
+<p>Please note that this is a complete re-implementation, which took some other
+design decisions. For example, the beat detections and annotations are not
+quantised before being evaluated with F-measure, P-score and other metrics.
+Hence these evaluation functions DO NOT report the exact same results/scores.
+This approach was chosen, because it is simpler and produces more accurate
+results.</p>
+</section>
+<section id="references">
+<h2>References<a class="headerlink" href="#references" title="Link to this heading"></a></h2>
+<div role="list" class="citation-list">
+<div class="citation" id="r84778d1bb8cd-1" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id1">1</a><span class="fn-bracket">]</span></span>
+<p>Matthew E. P. Davies, Norberto Degara, and Mark D. Plumbley,
+“Evaluation Methods for Musical Audio Beat Tracking Algorithms”,
+Technical Report C4DM-TR-09-06,
+Centre for Digital Music, Queen Mary University of London, 2009.</p>
+</div>
+</div>
+</section>
+<dl class="py exception">
+<dt class="sig sig-object py" id="madmom.evaluation.beats.BeatIntervalError">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">madmom.evaluation.beats.</span></span><span class="sig-name descname"><span class="pre">BeatIntervalError</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.evaluation.beats.BeatIntervalError" title="Link to this definition"></a></dt>
+<dd><p>Exception to be raised whenever an interval cannot be computed.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="madmom.evaluation.beats.array">
+<span class="sig-prename descclassname"><span class="pre">madmom.evaluation.beats.</span></span><span class="sig-name descname"><span class="pre">array</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">metric</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.evaluation.beats.array" title="Link to this definition"></a></dt>
+<dd><p>Decorate metric to convert annotations and detections to numpy arrays.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="madmom.evaluation.beats.score_10">
+<span class="sig-prename descclassname"><span class="pre">madmom.evaluation.beats.</span></span><span class="sig-name descname"><span class="pre">score_10</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">metric</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.evaluation.beats.score_10" title="Link to this definition"></a></dt>
+<dd><p>Metric to decorate</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="madmom.evaluation.beats.score_1100">
+<span class="sig-prename descclassname"><span class="pre">madmom.evaluation.beats.</span></span><span class="sig-name descname"><span class="pre">score_1100</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">metric</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.evaluation.beats.score_1100" title="Link to this definition"></a></dt>
+<dd><p>Metric to decorate</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="madmom.evaluation.beats.variations">
+<span class="sig-prename descclassname"><span class="pre">madmom.evaluation.beats.</span></span><span class="sig-name descname"><span class="pre">variations</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sequence</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">offbeat</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">double</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">half</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">triple</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">third</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.evaluation.beats.variations" title="Link to this definition"></a></dt>
+<dd><p>Create variations of the given beat sequence.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>sequence</strong><span class="classifier">numpy array</span></dt><dd><p>Beat sequence.</p>
+</dd>
+<dt><strong>offbeat</strong><span class="classifier">bool, optional</span></dt><dd><p>Create an offbeat sequence.</p>
+</dd>
+<dt><strong>double</strong><span class="classifier">bool, optional</span></dt><dd><p>Create a double tempo sequence.</p>
+</dd>
+<dt><strong>half</strong><span class="classifier">bool, optional</span></dt><dd><p>Create half tempo sequences (includes offbeat version).</p>
+</dd>
+<dt><strong>triple</strong><span class="classifier">bool, optional</span></dt><dd><p>Create triple tempo sequence.</p>
+</dd>
+<dt><strong>third</strong><span class="classifier">bool, optional</span></dt><dd><p>Create third tempo sequences (includes offbeat versions).</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>list</dt><dd><p>Beat sequence variations.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="madmom.evaluation.beats.calc_intervals">
+<span class="sig-prename descclassname"><span class="pre">madmom.evaluation.beats.</span></span><span class="sig-name descname"><span class="pre">calc_intervals</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">events</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fwd</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.evaluation.beats.calc_intervals" title="Link to this definition"></a></dt>
+<dd><p>Calculate the intervals of all events to the previous/next event.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>events</strong><span class="classifier">numpy array</span></dt><dd><p>Beat sequence.</p>
+</dd>
+<dt><strong>fwd</strong><span class="classifier">bool, optional</span></dt><dd><p>Calculate the intervals towards the next event (instead of previous).</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>numpy array</dt><dd><p>Beat intervals.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>The sequence must be ordered. The first (last) interval will be set to
+the same value as the second (second to last) interval (when used in
+<cite>fwd</cite> mode).</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="madmom.evaluation.beats.find_closest_intervals">
+<span class="sig-prename descclassname"><span class="pre">madmom.evaluation.beats.</span></span><span class="sig-name descname"><span class="pre">find_closest_intervals</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">detections</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">annotations</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">matches</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.evaluation.beats.find_closest_intervals" title="Link to this definition"></a></dt>
+<dd><p>Find the closest annotated interval to each beat detection.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>detections</strong><span class="classifier">list or numpy array</span></dt><dd><p>Detected beats.</p>
+</dd>
+<dt><strong>annotations</strong><span class="classifier">list or numpy array</span></dt><dd><p>Annotated beats.</p>
+</dd>
+<dt><strong>matches</strong><span class="classifier">list or numpy array</span></dt><dd><p>Indices of the closest beats.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>numpy array</dt><dd><p>Closest annotated beat intervals.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>The sequences must be ordered. To speed up the calculation, a list of
+pre-computed indices of the closest matches can be used.</p>
+<p>The function does NOT test if each detection has a surrounding interval,
+it always returns the closest interval.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="madmom.evaluation.beats.find_longest_continuous_segment">
+<span class="sig-prename descclassname"><span class="pre">madmom.evaluation.beats.</span></span><span class="sig-name descname"><span class="pre">find_longest_continuous_segment</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sequence_indices</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.evaluation.beats.find_longest_continuous_segment" title="Link to this definition"></a></dt>
+<dd><p>ind the longest consecutive segment in the given sequence.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>sequence_indices</strong><span class="classifier">numpy array</span></dt><dd><p>Indices of the beats</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>length</strong><span class="classifier">int</span></dt><dd><p>Length of the longest consecutive segment.</p>
+</dd>
+<dt><strong>start</strong><span class="classifier">int</span></dt><dd><p>Start position of the longest continuous segment.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="madmom.evaluation.beats.calc_relative_errors">
+<span class="sig-prename descclassname"><span class="pre">madmom.evaluation.beats.</span></span><span class="sig-name descname"><span class="pre">calc_relative_errors</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">detections</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">annotations</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">matches</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.evaluation.beats.calc_relative_errors" title="Link to this definition"></a></dt>
+<dd><p>Errors of the detections relative to the closest annotated interval.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>detections</strong><span class="classifier">list or numpy array</span></dt><dd><p>Detected beats.</p>
+</dd>
+<dt><strong>annotations</strong><span class="classifier">list or numpy array</span></dt><dd><p>Annotated beats.</p>
+</dd>
+<dt><strong>matches</strong><span class="classifier">list or numpy array</span></dt><dd><p>Indices of the closest beats.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>numpy array</dt><dd><p>Errors relative to the closest annotated beat interval.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>The sequences must be ordered! To speed up the calculation, a list of
+pre-computed indices of the closest matches can be used.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="madmom.evaluation.beats.pscore">
+<span class="sig-prename descclassname"><span class="pre">madmom.evaluation.beats.</span></span><span class="sig-name descname"><span class="pre">pscore</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">detections</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">annotations</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tolerance</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.2</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.evaluation.beats.pscore" title="Link to this definition"></a></dt>
+<dd><p>Calculate the P-score accuracy for the given detections and annotations.</p>
+<p>The P-score is determined by taking the sum of the cross-correlation
+between two impulse trains, representing the detections and annotations
+allowing for a tolerance of 20% of the median annotated interval <a class="reference internal" href="#r4338cc4ff583-1" id="id2">[1]</a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>detections</strong><span class="classifier">list or numpy array</span></dt><dd><p>Detected beats.</p>
+</dd>
+<dt><strong>annotations</strong><span class="classifier">list or numpy array</span></dt><dd><p>Annotated beats.</p>
+</dd>
+<dt><strong>tolerance</strong><span class="classifier">float, optional</span></dt><dd><p>Evaluation tolerance (fraction of the median beat interval).</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>pscore</strong><span class="classifier">float</span></dt><dd><p>P-Score.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>Contrary to the original implementation which samples the two impulse
+trains with 100Hz, we do not quantise the annotations and detections but
+rather count all detections falling withing the defined tolerance window.</p>
+<p class="rubric">References</p>
+<div role="list" class="citation-list">
+<div class="citation" id="r4338cc4ff583-1" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id2">1</a><span class="fn-bracket">]</span></span>
+<p>M. McKinney, D. Moelants, M. Davies and A. Klapuri,
+“Evaluation of audio beat tracking and music tempo extraction
+algorithms”,
+Journal of New Music Research, vol. 36, no. 1, 2007.</p>
+</div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="madmom.evaluation.beats.cemgil">
+<span class="sig-prename descclassname"><span class="pre">madmom.evaluation.beats.</span></span><span class="sig-name descname"><span class="pre">cemgil</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">detections</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">annotations</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sigma</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.04</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.evaluation.beats.cemgil" title="Link to this definition"></a></dt>
+<dd><p>Calculate the Cemgil accuracy for the given detections and annotations.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>detections</strong><span class="classifier">list or numpy array</span></dt><dd><p>Detected beats.</p>
+</dd>
+<dt><strong>annotations</strong><span class="classifier">list or numpy array</span></dt><dd><p>Annotated beats.</p>
+</dd>
+<dt><strong>sigma</strong><span class="classifier">float, optional</span></dt><dd><p>Sigma for Gaussian error function.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>cemgil</strong><span class="classifier">float</span></dt><dd><p>Cemgil beat tracking accuracy.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">References</p>
+<div role="list" class="citation-list">
+<div class="citation" id="read7d2900c08-1" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></span>
+<p>A.T. Cemgil, B. Kappen, P. Desain, and H. Honing,
+“On tempo tracking: Tempogram representation and Kalman filtering”,
+Journal Of New Music Research, vol. 28, no. 4, 2001.</p>
+</div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="madmom.evaluation.beats.goto">
+<span class="sig-prename descclassname"><span class="pre">madmom.evaluation.beats.</span></span><span class="sig-name descname"><span class="pre">goto</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">detections</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">annotations</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">threshold</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.175</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sigma</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mu</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.1</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.evaluation.beats.goto" title="Link to this definition"></a></dt>
+<dd><p>Calculate the Goto and Muraoka accuracy for the given detections and
+annotations.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>detections</strong><span class="classifier">list or numpy array</span></dt><dd><p>Detected beats.</p>
+</dd>
+<dt><strong>annotations</strong><span class="classifier">list or numpy array</span></dt><dd><p>Annotated beats.</p>
+</dd>
+<dt><strong>threshold</strong><span class="classifier">float, optional</span></dt><dd><p>Threshold.</p>
+</dd>
+<dt><strong>sigma</strong><span class="classifier">float, optional</span></dt><dd><p>Allowed std. dev. of the errors in the longest segment.</p>
+</dd>
+<dt><strong>mu</strong><span class="classifier">float, optional</span></dt><dd><p>Allowed mean. of the errors in the longest segment.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>goto</strong><span class="classifier">float</span></dt><dd><p>Goto beat tracking accuracy.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p><a class="reference internal" href="#r9c210e7056ee-1" id="id5">[1]</a> requires that the first correct beat detection must occur within the
+first 3/4 of the excerpt. In order to be able to deal with audio with
+varying tempo, this was altered that the length of the longest continuously
+tracked segment must be at least 1/4 of the total length <a class="reference internal" href="#r9c210e7056ee-2" id="id6">[2]</a>.</p>
+<p class="rubric">References</p>
+<div role="list" class="citation-list">
+<div class="citation" id="r9c210e7056ee-1" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id5">1</a><span class="fn-bracket">]</span></span>
+<p>M. Goto and Y. Muraoka,
+“Issues in evaluating beat tracking systems”,
+Working Notes of the IJCAI-97 Workshop on Issues in AI and Music -
+Evaluation and Assessment, 1997.</p>
+</div>
+<div class="citation" id="r9c210e7056ee-2" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id6">2</a><span class="fn-bracket">]</span></span>
+<p>Matthew E. P. Davies, Norberto Degara, and Mark D. Plumbley,
+“Evaluation Methods for Musical Audio Beat Tracking Algorithms”,
+Technical Report C4DM-TR-09-06,
+Centre for Digital Music, Queen Mary University of London, 2009.</p>
+</div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="madmom.evaluation.beats.cml">
+<span class="sig-prename descclassname"><span class="pre">madmom.evaluation.beats.</span></span><span class="sig-name descname"><span class="pre">cml</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">detections</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">annotations</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">phase_tolerance</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.175</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tempo_tolerance</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.175</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.evaluation.beats.cml" title="Link to this definition"></a></dt>
+<dd><p>Calculate the cmlc and cmlt scores for the given detections and
+annotations.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>detections</strong><span class="classifier">list or numpy array</span></dt><dd><p>Detected beats.</p>
+</dd>
+<dt><strong>annotations</strong><span class="classifier">list or numpy array</span></dt><dd><p>Annotated beats.</p>
+</dd>
+<dt><strong>phase_tolerance</strong><span class="classifier">float, optional</span></dt><dd><p>Allowed phase tolerance.</p>
+</dd>
+<dt><strong>tempo_tolerance</strong><span class="classifier">float, optional</span></dt><dd><p>Allowed tempo tolerance.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>cmlc</strong><span class="classifier">float</span></dt><dd><p>Longest continuous segment of correct detections normalized by the
+maximum length of both sequences (detection and annotations).</p>
+</dd>
+<dt><strong>cmlt</strong><span class="classifier">float</span></dt><dd><p>Same as cmlc, but no continuity required.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">References</p>
+<div role="list" class="citation-list">
+<div class="citation" id="ra0af2ceb59d1-1" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></span>
+<p>S. Hainsworth,
+“Techniques for the automated analysis of musical audio”,
+PhD. dissertation, Department of Engineering, Cambridge University,
+2004.</p>
+</div>
+<div class="citation" id="ra0af2ceb59d1-2" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></span>
+<p>A.P. Klapuri, A. Eronen, and J. Astola,
+“Analysis of the meter of acoustic musical signals”,
+IEEE Transactions on Audio, Speech and Language Processing, vol. 14,
+no. 1, 2006.</p>
+</div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="madmom.evaluation.beats.continuity">
+<span class="sig-prename descclassname"><span class="pre">madmom.evaluation.beats.</span></span><span class="sig-name descname"><span class="pre">continuity</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">detections</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">annotations</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">phase_tolerance</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.175</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tempo_tolerance</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.175</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">offbeat</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">double</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">triple</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.evaluation.beats.continuity" title="Link to this definition"></a></dt>
+<dd><p>Calculate the cmlc, cmlt, amlc and amlt scores for the given detections and
+annotations.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>detections</strong><span class="classifier">list or numpy array</span></dt><dd><p>Detected beats.</p>
+</dd>
+<dt><strong>annotations</strong><span class="classifier">list or numpy array</span></dt><dd><p>Annotated beats.</p>
+</dd>
+<dt><strong>phase_tolerance</strong><span class="classifier">float, optional</span></dt><dd><p>Allowed phase tolerance.</p>
+</dd>
+<dt><strong>tempo_tolerance</strong><span class="classifier">float, optional</span></dt><dd><p>Allowed tempo tolerance.</p>
+</dd>
+<dt><strong>offbeat</strong><span class="classifier">bool, optional</span></dt><dd><p>Include offbeat variation.</p>
+</dd>
+<dt><strong>double</strong><span class="classifier">bool, optional</span></dt><dd><p>Include double and half tempo variations (and offbeat thereof).</p>
+</dd>
+<dt><strong>triple</strong><span class="classifier">bool, optional</span></dt><dd><p>Include triple and third tempo variations (and offbeats thereof).</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>cmlc</strong><span class="classifier">float</span></dt><dd><p>Tracking accuracy, continuity at the correct metrical level required.</p>
+</dd>
+<dt><strong>cmlt</strong><span class="classifier">float</span></dt><dd><p>Same as cmlc, continuity at the correct metrical level not required.</p>
+</dd>
+<dt><strong>amlc</strong><span class="classifier">float</span></dt><dd><p>Same as cmlc, alternate metrical levels allowed.</p>
+</dd>
+<dt><strong>amlt</strong><span class="classifier">float</span></dt><dd><p>Same as cmlt, alternate metrical levels allowed.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><a class="reference internal" href="#madmom.evaluation.beats.cml" title="madmom.evaluation.beats.cml"><code class="xref py py-func docutils literal notranslate"><span class="pre">cml()</span></code></a></dt><dd></dd>
+</dl>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="madmom.evaluation.beats.information_gain">
+<span class="sig-prename descclassname"><span class="pre">madmom.evaluation.beats.</span></span><span class="sig-name descname"><span class="pre">information_gain</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">detections</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">annotations</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_bins</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">40</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.evaluation.beats.information_gain" title="Link to this definition"></a></dt>
+<dd><p>Calculate information gain for the given detections and annotations.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>detections</strong><span class="classifier">list or numpy array</span></dt><dd><p>Detected beats.</p>
+</dd>
+<dt><strong>annotations</strong><span class="classifier">list or numpy array</span></dt><dd><p>Annotated beats.</p>
+</dd>
+<dt><strong>num_bins</strong><span class="classifier">int, optional</span></dt><dd><p>Number of bins for the beat error histogram.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>information_gain</strong><span class="classifier">float</span></dt><dd><p>Information gain.</p>
+</dd>
+<dt><strong>error_histogram</strong><span class="classifier">numpy array</span></dt><dd><p>Error histogram.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">References</p>
+<div role="list" class="citation-list">
+<div class="citation" id="r9f2d2b5d2a79-1" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></span>
+<p>M. E.P. Davies, N. Degara and M. D. Plumbley,
+“Measuring the performance of beat tracking algorithms algorithms
+using a beat error histogram”,
+IEEE Signal Processing Letters, vol. 18, vo. 3, 2011.</p>
+</div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="madmom.evaluation.beats.tostring">
+<span class="sig-prename descclassname"><span class="pre">madmom.evaluation.beats.</span></span><span class="sig-name descname"><span class="pre">tostring</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">obj</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.evaluation.beats.tostring" title="Link to this definition"></a></dt>
+<dd><p>Format the evaluation metrics as a human readable string.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt>str</dt><dd><p>Evaluation metrics formatted as a human readable string.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="madmom.evaluation.beats.BeatEvaluation">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">madmom.evaluation.beats.</span></span><span class="sig-name descname"><span class="pre">BeatEvaluation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">detections</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">annotations</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fmeasure_window</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.07</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pscore_tolerance</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.2</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cemgil_sigma</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.04</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">goto_threshold</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.175</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">goto_sigma</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">goto_mu</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">continuity_phase_tolerance</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.175</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">continuity_tempo_tolerance</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.175</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">information_gain_bins</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">40</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">offbeat</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">double</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">triple</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">skip</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">downbeats</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.evaluation.beats.BeatEvaluation" title="Link to this definition"></a></dt>
+<dd><p>Beat evaluation class.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>detections</strong><span class="classifier">str, list or numpy array</span></dt><dd><p>Detected beats.</p>
+</dd>
+<dt><strong>annotations</strong><span class="classifier">str, list or numpy array</span></dt><dd><p>Annotated ground truth beats.</p>
+</dd>
+<dt><strong>fmeasure_window</strong><span class="classifier">float, optional</span></dt><dd><p>F-measure evaluation window [seconds]</p>
+</dd>
+<dt><strong>pscore_tolerance</strong><span class="classifier">float, optional</span></dt><dd><p>P-Score tolerance [fraction of the median beat interval].</p>
+</dd>
+<dt><strong>cemgil_sigma</strong><span class="classifier">float, optional</span></dt><dd><p>Sigma of Gaussian window for Cemgil accuracy.</p>
+</dd>
+<dt><strong>goto_threshold</strong><span class="classifier">float, optional</span></dt><dd><p>Threshold for Goto error.</p>
+</dd>
+<dt><strong>goto_sigma</strong><span class="classifier">float, optional</span></dt><dd><p>Sigma for Goto error.</p>
+</dd>
+<dt><strong>goto_mu</strong><span class="classifier">float, optional</span></dt><dd><p>Mu for Goto error.</p>
+</dd>
+<dt><strong>continuity_phase_tolerance</strong><span class="classifier">float, optional</span></dt><dd><p>Continuity phase tolerance.</p>
+</dd>
+<dt><strong>continuity_tempo_tolerance</strong><span class="classifier">float, optional</span></dt><dd><p>Continuity tempo tolerance.</p>
+</dd>
+<dt><strong>information_gain_bins</strong><span class="classifier">int, optional</span></dt><dd><p>Number of bins for for the information gain beat error histogram.</p>
+</dd>
+<dt><strong>offbeat</strong><span class="classifier">bool, optional</span></dt><dd><p>Include offbeat variation.</p>
+</dd>
+<dt><strong>double</strong><span class="classifier">bool, optional</span></dt><dd><p>Include double and half tempo variations (and offbeat thereof).</p>
+</dd>
+<dt><strong>triple</strong><span class="classifier">bool, optional</span></dt><dd><p>Include triple and third tempo variations (and offbeats thereof).</p>
+</dd>
+<dt><strong>skip</strong><span class="classifier">float, optional</span></dt><dd><p>Skip the first <cite>skip</cite> seconds for evaluation.</p>
+</dd>
+<dt><strong>downbeats</strong><span class="classifier">bool, optional</span></dt><dd><p>Evaluate downbeats instead of beats.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>The <cite>offbeat</cite>, <cite>double</cite>, and <cite>triple</cite> variations of the beat sequences are
+used only for AMLc/AMLt.</p>
+<dl class="py property">
+<dt class="sig sig-object py" id="madmom.evaluation.beats.BeatEvaluation.global_information_gain">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">global_information_gain</span></span><a class="headerlink" href="#madmom.evaluation.beats.BeatEvaluation.global_information_gain" title="Link to this definition"></a></dt>
+<dd><p>Global information gain.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.evaluation.beats.BeatEvaluation.tostring">
+<span class="sig-name descname"><span class="pre">tostring</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.evaluation.beats.BeatEvaluation.tostring" title="Link to this definition"></a></dt>
+<dd><p>Format the evaluation metrics as a human readable string.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt>str</dt><dd><p>Evaluation metrics formatted as a human readable string.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="madmom.evaluation.beats.BeatMeanEvaluation">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">madmom.evaluation.beats.</span></span><span class="sig-name descname"><span class="pre">BeatMeanEvaluation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">eval_objects</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.evaluation.beats.BeatMeanEvaluation" title="Link to this definition"></a></dt>
+<dd><p>Class for averaging beat evaluation scores.</p>
+<dl class="py property">
+<dt class="sig sig-object py" id="madmom.evaluation.beats.BeatMeanEvaluation.fmeasure">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">fmeasure</span></span><a class="headerlink" href="#madmom.evaluation.beats.BeatMeanEvaluation.fmeasure" title="Link to this definition"></a></dt>
+<dd><p>F-measure.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="madmom.evaluation.beats.BeatMeanEvaluation.pscore">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">pscore</span></span><a class="headerlink" href="#madmom.evaluation.beats.BeatMeanEvaluation.pscore" title="Link to this definition"></a></dt>
+<dd><p>P-score.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="madmom.evaluation.beats.BeatMeanEvaluation.cemgil">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">cemgil</span></span><a class="headerlink" href="#madmom.evaluation.beats.BeatMeanEvaluation.cemgil" title="Link to this definition"></a></dt>
+<dd><p>Cemgil accuracy.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="madmom.evaluation.beats.BeatMeanEvaluation.goto">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">goto</span></span><a class="headerlink" href="#madmom.evaluation.beats.BeatMeanEvaluation.goto" title="Link to this definition"></a></dt>
+<dd><p>Goto accuracy.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="madmom.evaluation.beats.BeatMeanEvaluation.cmlc">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">cmlc</span></span><a class="headerlink" href="#madmom.evaluation.beats.BeatMeanEvaluation.cmlc" title="Link to this definition"></a></dt>
+<dd><p>CMLc.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="madmom.evaluation.beats.BeatMeanEvaluation.cmlt">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">cmlt</span></span><a class="headerlink" href="#madmom.evaluation.beats.BeatMeanEvaluation.cmlt" title="Link to this definition"></a></dt>
+<dd><p>CMLt.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="madmom.evaluation.beats.BeatMeanEvaluation.amlc">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">amlc</span></span><a class="headerlink" href="#madmom.evaluation.beats.BeatMeanEvaluation.amlc" title="Link to this definition"></a></dt>
+<dd><p>AMLc.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="madmom.evaluation.beats.BeatMeanEvaluation.amlt">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">amlt</span></span><a class="headerlink" href="#madmom.evaluation.beats.BeatMeanEvaluation.amlt" title="Link to this definition"></a></dt>
+<dd><p>AMLt.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="madmom.evaluation.beats.BeatMeanEvaluation.information_gain">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">information_gain</span></span><a class="headerlink" href="#madmom.evaluation.beats.BeatMeanEvaluation.information_gain" title="Link to this definition"></a></dt>
+<dd><p>Information gain.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="madmom.evaluation.beats.BeatMeanEvaluation.error_histogram">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">error_histogram</span></span><a class="headerlink" href="#madmom.evaluation.beats.BeatMeanEvaluation.error_histogram" title="Link to this definition"></a></dt>
+<dd><p>Error histogram.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="madmom.evaluation.beats.BeatMeanEvaluation.global_information_gain">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">global_information_gain</span></span><a class="headerlink" href="#madmom.evaluation.beats.BeatMeanEvaluation.global_information_gain" title="Link to this definition"></a></dt>
+<dd><p>Global information gain.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.evaluation.beats.BeatMeanEvaluation.tostring">
+<span class="sig-name descname"><span class="pre">tostring</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.evaluation.beats.BeatMeanEvaluation.tostring" title="Link to this definition"></a></dt>
+<dd><p>Format the evaluation metrics as a human readable string.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt>str</dt><dd><p>Evaluation metrics formatted as a human readable string.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="madmom.evaluation.beats.add_parser">
+<span class="sig-prename descclassname"><span class="pre">madmom.evaluation.beats.</span></span><span class="sig-name descname"><span class="pre">add_parser</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parser</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.evaluation.beats.add_parser" title="Link to this definition"></a></dt>
+<dd><p>Add a beat evaluation sub-parser to an existing parser.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>parser</strong><span class="classifier">argparse parser instance</span></dt><dd><p>Existing argparse parser object.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>sub_parser</strong><span class="classifier">argparse sub-parser instance</span></dt><dd><p>Beat evaluation sub-parser.</p>
+</dd>
+<dt><strong>parser_group</strong><span class="classifier">argparse argument group</span></dt><dd><p>Beat evaluation argument group.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../evaluation.html" class="btn btn-neutral float-left" title="madmom.evaluation" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="chords.html" class="btn btn-neutral float-right" title="madmom.evaluation.chords" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2015, madmom development team.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

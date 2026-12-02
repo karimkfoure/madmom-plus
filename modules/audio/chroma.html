@@ -1,0 +1,381 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>madmom.audio.chroma &mdash; madmom-plus 0.17.0.dev1 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=be04d461"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="madmom.audio.hpss" href="hpss.html" />
+    <link rel="prev" title="madmom.audio.cepstrogram" href="cepstrogram.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            madmom-plus
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../compatibility.html">Compatibility and source credits</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../native.html">Native online beat core</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../online-processing.html">Downbeat tracking options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../usage.html">Usage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../tutorial.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../development.html">Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../citation.html">Citation</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API Reference</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../audio.html">madmom.audio</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../audio.html#notes">Notes</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../audio.html#submodules">Submodules</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="signal.html">madmom.audio.signal</a></li>
+<li class="toctree-l3"><a class="reference internal" href="filters.html">madmom.audio.filters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="comb_filters.html">madmom.audio.comb_filters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="stft.html">madmom.audio.stft</a></li>
+<li class="toctree-l3"><a class="reference internal" href="spectrogram.html">madmom.audio.spectrogram</a></li>
+<li class="toctree-l3"><a class="reference internal" href="cepstrogram.html">madmom.audio.cepstrogram</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">madmom.audio.chroma</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.audio.chroma.PitchClassProfile"><code class="docutils literal notranslate"><span class="pre">PitchClassProfile</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.audio.chroma.HarmonicPitchClassProfile"><code class="docutils literal notranslate"><span class="pre">HarmonicPitchClassProfile</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.audio.chroma.DeepChromaProcessor"><code class="docutils literal notranslate"><span class="pre">DeepChromaProcessor</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.audio.chroma.CLPChroma"><code class="docutils literal notranslate"><span class="pre">CLPChroma</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.audio.chroma.CLPChromaProcessor"><code class="docutils literal notranslate"><span class="pre">CLPChromaProcessor</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="hpss.html">madmom.audio.hpss</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../features.html">madmom.features</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../io.html">madmom.io</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ml.html">madmom.ml</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../utils.html">madmom.utils</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../processors.html">madmom.processors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../evaluation.html">madmom.evaluation</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">madmom-plus</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../audio.html">madmom.audio</a></li>
+      <li class="breadcrumb-item active">madmom.audio.chroma</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/modules/audio/chroma.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-madmom.audio.chroma">
+<span id="madmom-audio-chroma"></span><h1>madmom.audio.chroma<a class="headerlink" href="#module-madmom.audio.chroma" title="Link to this heading"></a></h1>
+<p>This module contains chroma related functionality.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="madmom.audio.chroma.PitchClassProfile">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">madmom.audio.chroma.</span></span><span class="sig-name descname"><span class="pre">PitchClassProfile</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">spectrogram</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filterbank</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;class</span> <span class="pre">'madmom.audio.filters.PitchClassProfileFilterbank'&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_classes</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">12</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fmin</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">100.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fmax</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">5000.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fref</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">440.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">**kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.audio.chroma.PitchClassProfile" title="Link to this definition"></a></dt>
+<dd><p>Simple class for extracting pitch class profiles (PCP), i.e. chroma
+vectors from a spectrogram.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>spectrogram</strong><span class="classifier"><a class="reference internal" href="spectrogram.html#madmom.audio.spectrogram.Spectrogram" title="madmom.audio.spectrogram.Spectrogram"><code class="xref py py-class docutils literal notranslate"><span class="pre">audio.spectrogram.Spectrogram</span></code></a> instance</span></dt><dd><p><a class="reference internal" href="spectrogram.html#madmom.audio.spectrogram.Spectrogram" title="madmom.audio.spectrogram.Spectrogram"><code class="xref py py-class docutils literal notranslate"><span class="pre">audio.spectrogram.Spectrogram</span></code></a> instance.</p>
+</dd>
+<dt><strong>filterbank</strong><span class="classifier"><a class="reference internal" href="filters.html#madmom.audio.filters.Filterbank" title="madmom.audio.filters.Filterbank"><code class="xref py py-class docutils literal notranslate"><span class="pre">audio.filters.Filterbank</span></code></a> class or instance</span></dt><dd><p><a class="reference internal" href="filters.html#madmom.audio.filters.Filterbank" title="madmom.audio.filters.Filterbank"><code class="xref py py-class docutils literal notranslate"><span class="pre">audio.filters.Filterbank</span></code></a> class or instance.</p>
+</dd>
+<dt><strong>num_classes</strong><span class="classifier">int, optional</span></dt><dd><p>Number of pitch classes.</p>
+</dd>
+<dt><strong>fmin</strong><span class="classifier">float, optional</span></dt><dd><p>Minimum frequency of the PCP filterbank [Hz].</p>
+</dd>
+<dt><strong>fmax</strong><span class="classifier">float, optional</span></dt><dd><p>Maximum frequency of the PCP filterbank [Hz].</p>
+</dd>
+<dt><strong>fref</strong><span class="classifier">float, optional</span></dt><dd><p>Reference frequency for the first PCP bin [Hz].</p>
+</dd>
+<dt><strong>kwargs</strong><span class="classifier">dict, optional</span></dt><dd><p>If no <a class="reference internal" href="spectrogram.html#madmom.audio.spectrogram.Spectrogram" title="madmom.audio.spectrogram.Spectrogram"><code class="xref py py-class docutils literal notranslate"><span class="pre">audio.spectrogram.Spectrogram</span></code></a> instance was given,
+one is instantiated with these additional keyword arguments.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>If <cite>fref</cite> is ‘None’, the reference frequency is estimated from the given
+spectrogram.</p>
+<p class="rubric">References</p>
+<div role="list" class="citation-list">
+<div class="citation" id="r21fbc377062d-1" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></span>
+<p>T. Fujishima,
+“Realtime chord recognition of musical sound: a system using Common
+Lisp Music”,
+Proceedings of the International Computer Music Conference (ICMC),
+1999.</p>
+</div>
+</div>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="madmom.audio.chroma.HarmonicPitchClassProfile">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">madmom.audio.chroma.</span></span><span class="sig-name descname"><span class="pre">HarmonicPitchClassProfile</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">spectrogram</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filterbank</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;class</span> <span class="pre">'madmom.audio.filters.HarmonicPitchClassProfileFilterbank'&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_classes</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">36</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fmin</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">100.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fmax</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">5000.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fref</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">440.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">window</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">4</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">**kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.audio.chroma.HarmonicPitchClassProfile" title="Link to this definition"></a></dt>
+<dd><p>Class for extracting harmonic pitch class profiles (HPCP) from a
+spectrogram.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>spectrogram</strong><span class="classifier"><a class="reference internal" href="spectrogram.html#madmom.audio.spectrogram.Spectrogram" title="madmom.audio.spectrogram.Spectrogram"><code class="xref py py-class docutils literal notranslate"><span class="pre">audio.spectrogram.Spectrogram</span></code></a> instance</span></dt><dd><p><a class="reference internal" href="spectrogram.html#madmom.audio.spectrogram.Spectrogram" title="madmom.audio.spectrogram.Spectrogram"><code class="xref py py-class docutils literal notranslate"><span class="pre">audio.spectrogram.Spectrogram</span></code></a> instance.</p>
+</dd>
+<dt><strong>filterbank</strong><span class="classifier"><a class="reference internal" href="filters.html#madmom.audio.filters.Filterbank" title="madmom.audio.filters.Filterbank"><code class="xref py py-class docutils literal notranslate"><span class="pre">audio.filters.Filterbank</span></code></a> class or instance</span></dt><dd><p>Filterbank class or instance.</p>
+</dd>
+<dt><strong>num_classes</strong><span class="classifier">int, optional</span></dt><dd><p>Number of harmonic pitch classes.</p>
+</dd>
+<dt><strong>fmin</strong><span class="classifier">float, optional</span></dt><dd><p>Minimum frequency of the HPCP filterbank [Hz].</p>
+</dd>
+<dt><strong>fmax</strong><span class="classifier">float, optional</span></dt><dd><p>Maximum frequency of the HPCP filterbank [Hz].</p>
+</dd>
+<dt><strong>fref</strong><span class="classifier">float, optional</span></dt><dd><p>Reference frequency for the first HPCP bin [Hz].</p>
+</dd>
+<dt><strong>window</strong><span class="classifier">int, optional</span></dt><dd><p>Length of the weighting window [bins].</p>
+</dd>
+<dt><strong>kwargs</strong><span class="classifier">dict, optional</span></dt><dd><p>If no <a class="reference internal" href="spectrogram.html#madmom.audio.spectrogram.Spectrogram" title="madmom.audio.spectrogram.Spectrogram"><code class="xref py py-class docutils literal notranslate"><span class="pre">audio.spectrogram.Spectrogram</span></code></a> instance was given,
+one is instantiated with these additional keyword arguments.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>If <cite>fref</cite> is ‘None’, the reference frequency is estimated from the given
+spectrogram.</p>
+<p class="rubric">References</p>
+<div role="list" class="citation-list">
+<div class="citation" id="r4b42381aaccc-1" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></span>
+<p>Emilia Gómez,
+“Tonal Description of Music Audio Signals”,
+PhD thesis, Universitat Pompeu Fabra, Barcelona, Spain, 2006.</p>
+</div>
+</div>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="madmom.audio.chroma.DeepChromaProcessor">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">madmom.audio.chroma.</span></span><span class="sig-name descname"><span class="pre">DeepChromaProcessor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fmin</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">65</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fmax</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">2100</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">unique_filters</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">models</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.audio.chroma.DeepChromaProcessor" title="Link to this definition"></a></dt>
+<dd><p>Compute chroma vectors from an audio file using a deep neural network
+that focuses on harmonically relevant spectral content.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>fmin</strong><span class="classifier">int, optional</span></dt><dd><p>Minimum frequency of the filterbank [Hz].</p>
+</dd>
+<dt><strong>fmax</strong><span class="classifier">float, optional</span></dt><dd><p>Maximum frequency of the filterbank [Hz].</p>
+</dd>
+<dt><strong>unique_filters</strong><span class="classifier">bool, optional</span></dt><dd><p>Indicate if the filterbank should contain only unique filters, i.e.
+remove duplicate filters resulting from insufficient resolution at
+low frequencies.</p>
+</dd>
+<dt><strong>models</strong><span class="classifier">list of filenames, optional</span></dt><dd><p>List of model filenames.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>Provided model files must be compatible with the processing pipeline and
+the values of <cite>fmin</cite>, <cite>fmax</cite>, and <cite>unique_filters</cite>. The
+general use case for the <cite>models</cite> parameter is to use a specific
+model instead of an ensemble of all models.</p>
+<p>The models shipped with madmom differ slightly from those presented in the
+paper (less hidden units, narrower frequency band for spectrogram), but
+achieve similar results.</p>
+<p class="rubric">References</p>
+<div role="list" class="citation-list">
+<div class="citation" id="rdecee5b646d3-1" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></span>
+<p>Filip Korzeniowski and Gerhard Widmer,
+“Feature Learning for Chord Recognition: The Deep Chroma Extractor”,
+Proceedings of the 17th International Society for Music Information
+Retrieval Conference (ISMIR), 2016.</p>
+</div>
+</div>
+<p class="rubric">Examples</p>
+<p>Extract a chroma vector using the deep chroma extractor:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">dcp</span> <span class="o">=</span> <span class="n">DeepChromaProcessor</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">chroma</span> <span class="o">=</span> <span class="n">dcp</span><span class="p">(</span><span class="s1">'tests/data/audio/sample2.wav'</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">chroma</span>
+<span class="go">array([[0.01317, 0.00721, ..., 0.00546, 0.00943],</span>
+<span class="go">       [0.36809, 0.01314, ..., 0.02213, 0.01838],</span>
+<span class="go">       ...,</span>
+<span class="go">       [0.1534 , 0.06475, ..., 0.00896, 0.05789],</span>
+<span class="go">       [0.17513, 0.0729 , ..., 0.00945, 0.06913]], dtype=float32)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">chroma</span><span class="o">.</span><span class="n">shape</span>
+<span class="go">(41, 12)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="madmom.audio.chroma.CLPChroma">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">madmom.audio.chroma.</span></span><span class="sig-name descname"><span class="pre">CLPChroma</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fps</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">50</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fmin</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">27.5</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fmax</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">4200.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">compression_factor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">100</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">norm</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">threshold</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.001</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.audio.chroma.CLPChroma" title="Link to this definition"></a></dt>
+<dd><p>Compressed Log Pitch (CLP) chroma as proposed in <a class="reference internal" href="#r7649e701b5e2-1" id="id4">[1]</a> and <a class="reference internal" href="#r7649e701b5e2-2" id="id5">[2]</a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>data</strong><span class="classifier">str, Signal, or SemitoneBandpassSpectrogram</span></dt><dd><p>Input data.</p>
+</dd>
+<dt><strong>fps</strong><span class="classifier">int, optional</span></dt><dd><p>Desired frame rate of the signal [Hz].</p>
+</dd>
+<dt><strong>fmin</strong><span class="classifier">float, optional</span></dt><dd><p>Lowest frequency of the spectrogram [Hz].</p>
+</dd>
+<dt><strong>fmax</strong><span class="classifier">float, optional</span></dt><dd><p>Highest frequency of the spectrogram [Hz].</p>
+</dd>
+<dt><strong>compression_factor</strong><span class="classifier">float, optional</span></dt><dd><p>Factor for compression of the energy.</p>
+</dd>
+<dt><strong>norm</strong><span class="classifier">bool, optional</span></dt><dd><p>Normalize the energy of each frame to one (divide by the L2 norm).</p>
+</dd>
+<dt><strong>threshold</strong><span class="classifier">float, optional</span></dt><dd><p>If the energy of a frame is below a threshold, the energy is equally
+distributed among all chroma bins.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>The resulting chromagrams differ slightly from those obtained by the
+MATLAB chroma toolbox <a class="reference internal" href="#r7649e701b5e2-2" id="id6">[2]</a> because of different resampling and filter
+methods.</p>
+<p class="rubric">References</p>
+<div role="list" class="citation-list">
+<div class="citation" id="r7649e701b5e2-1" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id4">1</a><span class="fn-bracket">]</span></span>
+<p>Meinard Müller,
+“Information retrieval for music and motion”, Springer, 2007.</p>
+</div>
+<div class="citation" id="r7649e701b5e2-2" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id5">1</a>,<a role="doc-backlink" href="#id6">2</a>)</span>
+<p>Meinard Müller and Sebastian Ewert,
+“Chroma Toolbox: MATLAB Implementations for Extracting Variants of
+Chroma-Based Audio Features”,
+Proceedings of the International Conference on Music Information
+Retrieval (ISMIR), 2011.</p>
+</div>
+</div>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="madmom.audio.chroma.CLPChromaProcessor">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">madmom.audio.chroma.</span></span><span class="sig-name descname"><span class="pre">CLPChromaProcessor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fps</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">50</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fmin</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">27.5</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fmax</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">4200.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">compression_factor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">100</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">norm</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">threshold</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.001</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.audio.chroma.CLPChromaProcessor" title="Link to this definition"></a></dt>
+<dd><p>Compressed Log Pitch (CLP) Chroma Processor.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>fps</strong><span class="classifier">int, optional</span></dt><dd><p>Desired frame rate of the signal [Hz].</p>
+</dd>
+<dt><strong>fmin</strong><span class="classifier">float, optional</span></dt><dd><p>Lowest frequency of the spectrogram [Hz].</p>
+</dd>
+<dt><strong>fmax</strong><span class="classifier">float, optional</span></dt><dd><p>Highest frequency of the spectrogram [Hz].</p>
+</dd>
+<dt><strong>compression_factor</strong><span class="classifier">float, optional</span></dt><dd><p>Factor for compression of the energy.</p>
+</dd>
+<dt><strong>norm</strong><span class="classifier">bool, optional</span></dt><dd><p>Normalize the energy of each frame to one (divide by the L2 norm).</p>
+</dd>
+<dt><strong>threshold</strong><span class="classifier">float, optional</span></dt><dd><p>If the energy of a frame is below a threshold, the energy is equally
+distributed among all chroma bins.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.audio.chroma.CLPChromaProcessor.process">
+<span class="sig-name descname"><span class="pre">process</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.audio.chroma.CLPChromaProcessor.process" title="Link to this definition"></a></dt>
+<dd><p>Create a CLPChroma from the given data.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>data</strong><span class="classifier">Signal instance or filename</span></dt><dd><p>Data to be processed.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl>
+<dt><strong>clp</strong><span class="classifier"><a class="reference internal" href="#madmom.audio.chroma.CLPChroma" title="madmom.audio.chroma.CLPChroma"><code class="xref py py-class docutils literal notranslate"><span class="pre">CLPChroma</span></code></a> instance</span></dt><dd><p>CLPChroma.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="cepstrogram.html" class="btn btn-neutral float-left" title="madmom.audio.cepstrogram" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="hpss.html" class="btn btn-neutral float-right" title="madmom.audio.hpss" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2015, madmom development team.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

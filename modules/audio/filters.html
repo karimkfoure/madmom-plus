@@ -1,0 +1,1153 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>madmom.audio.filters &mdash; madmom-plus 0.17.0.dev1 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=be04d461"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="madmom.audio.comb_filters" href="comb_filters.html" />
+    <link rel="prev" title="madmom.audio.signal" href="signal.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            madmom-plus
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../compatibility.html">Compatibility and source credits</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../native.html">Native online beat core</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../online-processing.html">Downbeat tracking options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../usage.html">Usage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../tutorial.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../development.html">Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../citation.html">Citation</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API Reference</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../audio.html">madmom.audio</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../audio.html#notes">Notes</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../audio.html#submodules">Submodules</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="signal.html">madmom.audio.signal</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">madmom.audio.filters</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.audio.filters.hz2mel"><code class="docutils literal notranslate"><span class="pre">hz2mel()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.audio.filters.mel2hz"><code class="docutils literal notranslate"><span class="pre">mel2hz()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.audio.filters.mel_frequencies"><code class="docutils literal notranslate"><span class="pre">mel_frequencies()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.audio.filters.hz2bark"><code class="docutils literal notranslate"><span class="pre">hz2bark()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.audio.filters.bark2hz"><code class="docutils literal notranslate"><span class="pre">bark2hz()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.audio.filters.bark_frequencies"><code class="docutils literal notranslate"><span class="pre">bark_frequencies()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.audio.filters.bark_double_frequencies"><code class="docutils literal notranslate"><span class="pre">bark_double_frequencies()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.audio.filters.log_frequencies"><code class="docutils literal notranslate"><span class="pre">log_frequencies()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.audio.filters.semitone_frequencies"><code class="docutils literal notranslate"><span class="pre">semitone_frequencies()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.audio.filters.hz2midi"><code class="docutils literal notranslate"><span class="pre">hz2midi()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.audio.filters.midi2hz"><code class="docutils literal notranslate"><span class="pre">midi2hz()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.audio.filters.midi_frequencies"><code class="docutils literal notranslate"><span class="pre">midi_frequencies()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.audio.filters.hz2erb"><code class="docutils literal notranslate"><span class="pre">hz2erb()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.audio.filters.erb2hz"><code class="docutils literal notranslate"><span class="pre">erb2hz()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.audio.filters.frequencies2bins"><code class="docutils literal notranslate"><span class="pre">frequencies2bins()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.audio.filters.bins2frequencies"><code class="docutils literal notranslate"><span class="pre">bins2frequencies()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.audio.filters.Filter"><code class="docutils literal notranslate"><span class="pre">Filter</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.audio.filters.TriangularFilter"><code class="docutils literal notranslate"><span class="pre">TriangularFilter</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.audio.filters.RectangularFilter"><code class="docutils literal notranslate"><span class="pre">RectangularFilter</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.audio.filters.Filterbank"><code class="docutils literal notranslate"><span class="pre">Filterbank</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.audio.filters.FilterbankProcessor"><code class="docutils literal notranslate"><span class="pre">FilterbankProcessor</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.audio.filters.MelFilterbank"><code class="docutils literal notranslate"><span class="pre">MelFilterbank</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.audio.filters.BarkFilterbank"><code class="docutils literal notranslate"><span class="pre">BarkFilterbank</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.audio.filters.LogarithmicFilterbank"><code class="docutils literal notranslate"><span class="pre">LogarithmicFilterbank</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.audio.filters.LogFilterbank"><code class="docutils literal notranslate"><span class="pre">LogFilterbank</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.audio.filters.RectangularFilterbank"><code class="docutils literal notranslate"><span class="pre">RectangularFilterbank</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.audio.filters.SimpleChromaFilterbank"><code class="docutils literal notranslate"><span class="pre">SimpleChromaFilterbank</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.audio.filters.HarmonicFilterbank"><code class="docutils literal notranslate"><span class="pre">HarmonicFilterbank</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.audio.filters.PitchClassProfileFilterbank"><code class="docutils literal notranslate"><span class="pre">PitchClassProfileFilterbank</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.audio.filters.HarmonicPitchClassProfileFilterbank"><code class="docutils literal notranslate"><span class="pre">HarmonicPitchClassProfileFilterbank</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.audio.filters.SemitoneBandpassFilterbank"><code class="docutils literal notranslate"><span class="pre">SemitoneBandpassFilterbank</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="comb_filters.html">madmom.audio.comb_filters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="stft.html">madmom.audio.stft</a></li>
+<li class="toctree-l3"><a class="reference internal" href="spectrogram.html">madmom.audio.spectrogram</a></li>
+<li class="toctree-l3"><a class="reference internal" href="cepstrogram.html">madmom.audio.cepstrogram</a></li>
+<li class="toctree-l3"><a class="reference internal" href="chroma.html">madmom.audio.chroma</a></li>
+<li class="toctree-l3"><a class="reference internal" href="hpss.html">madmom.audio.hpss</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../features.html">madmom.features</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../io.html">madmom.io</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ml.html">madmom.ml</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../utils.html">madmom.utils</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../processors.html">madmom.processors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../evaluation.html">madmom.evaluation</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">madmom-plus</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../audio.html">madmom.audio</a></li>
+      <li class="breadcrumb-item active">madmom.audio.filters</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/modules/audio/filters.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-madmom.audio.filters">
+<span id="madmom-audio-filters"></span><h1>madmom.audio.filters<a class="headerlink" href="#module-madmom.audio.filters" title="Link to this heading"></a></h1>
+<p>This module contains filter and filterbank related functionality.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="madmom.audio.filters.hz2mel">
+<span class="sig-prename descclassname"><span class="pre">madmom.audio.filters.</span></span><span class="sig-name descname"><span class="pre">hz2mel</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">f</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.audio.filters.hz2mel" title="Link to this definition"></a></dt>
+<dd><p>Convert Hz frequencies to Mel.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>f</strong><span class="classifier">numpy array</span></dt><dd><p>Input frequencies [Hz].</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>m</strong><span class="classifier">numpy array</span></dt><dd><p>Frequencies in Mel [Mel].</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="madmom.audio.filters.mel2hz">
+<span class="sig-prename descclassname"><span class="pre">madmom.audio.filters.</span></span><span class="sig-name descname"><span class="pre">mel2hz</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">m</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.audio.filters.mel2hz" title="Link to this definition"></a></dt>
+<dd><p>Convert Mel frequencies to Hz.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>m</strong><span class="classifier">numpy array</span></dt><dd><p>Input frequencies [Mel].</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>f: numpy array</dt><dd><p>Frequencies in Hz [Hz].</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="madmom.audio.filters.mel_frequencies">
+<span class="sig-prename descclassname"><span class="pre">madmom.audio.filters.</span></span><span class="sig-name descname"><span class="pre">mel_frequencies</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">num_bands</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fmin</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fmax</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.audio.filters.mel_frequencies" title="Link to this definition"></a></dt>
+<dd><p>Returns frequencies aligned on the Mel scale.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>num_bands</strong><span class="classifier">int</span></dt><dd><p>Number of bands.</p>
+</dd>
+<dt><strong>fmin</strong><span class="classifier">float</span></dt><dd><p>Minimum frequency [Hz].</p>
+</dd>
+<dt><strong>fmax</strong><span class="classifier">float</span></dt><dd><p>Maximum frequency [Hz].</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>mel_frequencies: numpy array</dt><dd><p>Frequencies with Mel spacing [Hz].</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="madmom.audio.filters.hz2bark">
+<span class="sig-prename descclassname"><span class="pre">madmom.audio.filters.</span></span><span class="sig-name descname"><span class="pre">hz2bark</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">f</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.audio.filters.hz2bark" title="Link to this definition"></a></dt>
+<dd><p>Convert Hz frequencies to Bark.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>f</strong><span class="classifier">numpy array</span></dt><dd><p>Input frequencies [Hz].</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>z</strong><span class="classifier">numpy array</span></dt><dd><p>Frequencies in Bark [Bark].</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="madmom.audio.filters.bark2hz">
+<span class="sig-prename descclassname"><span class="pre">madmom.audio.filters.</span></span><span class="sig-name descname"><span class="pre">bark2hz</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">z</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.audio.filters.bark2hz" title="Link to this definition"></a></dt>
+<dd><p>Convert Bark frequencies to Hz.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>z</strong><span class="classifier">numpy array</span></dt><dd><p>Input frequencies [Bark].</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>f</strong><span class="classifier">numpy array</span></dt><dd><p>Frequencies in Hz [Hz].</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="madmom.audio.filters.bark_frequencies">
+<span class="sig-prename descclassname"><span class="pre">madmom.audio.filters.</span></span><span class="sig-name descname"><span class="pre">bark_frequencies</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fmin</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">20.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fmax</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">15500.0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.audio.filters.bark_frequencies" title="Link to this definition"></a></dt>
+<dd><p>Returns frequencies aligned on the Bark scale.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>fmin</strong><span class="classifier">float</span></dt><dd><p>Minimum frequency [Hz].</p>
+</dd>
+<dt><strong>fmax</strong><span class="classifier">float</span></dt><dd><p>Maximum frequency [Hz].</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>bark_frequencies</strong><span class="classifier">numpy array</span></dt><dd><p>Frequencies with Bark spacing [Hz].</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="madmom.audio.filters.bark_double_frequencies">
+<span class="sig-prename descclassname"><span class="pre">madmom.audio.filters.</span></span><span class="sig-name descname"><span class="pre">bark_double_frequencies</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fmin</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">20.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fmax</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">15500.0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.audio.filters.bark_double_frequencies" title="Link to this definition"></a></dt>
+<dd><p>Returns frequencies aligned on the Bark-scale.</p>
+<p>The list also includes center frequencies between the corner frequencies.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>fmin</strong><span class="classifier">float</span></dt><dd><p>Minimum frequency [Hz].</p>
+</dd>
+<dt><strong>fmax</strong><span class="classifier">float</span></dt><dd><p>Maximum frequency [Hz].</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>bark_frequencies</strong><span class="classifier">numpy array</span></dt><dd><p>Frequencies with Bark spacing [Hz].</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="madmom.audio.filters.log_frequencies">
+<span class="sig-prename descclassname"><span class="pre">madmom.audio.filters.</span></span><span class="sig-name descname"><span class="pre">log_frequencies</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">bands_per_octave</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fmin</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fmax</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fref</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">440.0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.audio.filters.log_frequencies" title="Link to this definition"></a></dt>
+<dd><p>Returns frequencies aligned on a logarithmic frequency scale.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>bands_per_octave</strong><span class="classifier">int</span></dt><dd><p>Number of filter bands per octave.</p>
+</dd>
+<dt><strong>fmin</strong><span class="classifier">float</span></dt><dd><p>Minimum frequency [Hz].</p>
+</dd>
+<dt><strong>fmax</strong><span class="classifier">float</span></dt><dd><p>Maximum frequency [Hz].</p>
+</dd>
+<dt><strong>fref</strong><span class="classifier">float, optional</span></dt><dd><p>Tuning frequency [Hz].</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>log_frequencies</strong><span class="classifier">numpy array</span></dt><dd><p>Logarithmically spaced frequencies [Hz].</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>If <cite>bands_per_octave</cite> = 12 and <cite>fref</cite> = 440 are used, the frequencies are
+equivalent to MIDI notes.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="madmom.audio.filters.semitone_frequencies">
+<span class="sig-prename descclassname"><span class="pre">madmom.audio.filters.</span></span><span class="sig-name descname"><span class="pre">semitone_frequencies</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fmin</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fmax</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fref</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">440.0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.audio.filters.semitone_frequencies" title="Link to this definition"></a></dt>
+<dd><p>Returns frequencies separated by semitones.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>fmin</strong><span class="classifier">float</span></dt><dd><p>Minimum frequency [Hz].</p>
+</dd>
+<dt><strong>fmax</strong><span class="classifier">float</span></dt><dd><p>Maximum frequency [Hz].</p>
+</dd>
+<dt><strong>fref</strong><span class="classifier">float, optional</span></dt><dd><p>Tuning frequency of A4 [Hz].</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>semitone_frequencies</strong><span class="classifier">numpy array</span></dt><dd><p>Semitone frequencies [Hz].</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="madmom.audio.filters.hz2midi">
+<span class="sig-prename descclassname"><span class="pre">madmom.audio.filters.</span></span><span class="sig-name descname"><span class="pre">hz2midi</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">f</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fref</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">440.0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.audio.filters.hz2midi" title="Link to this definition"></a></dt>
+<dd><p>Convert frequencies to the corresponding MIDI notes.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>f</strong><span class="classifier">numpy array</span></dt><dd><p>Input frequencies [Hz].</p>
+</dd>
+<dt><strong>fref</strong><span class="classifier">float, optional</span></dt><dd><p>Tuning frequency of A4 [Hz].</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>m</strong><span class="classifier">numpy array</span></dt><dd><p>MIDI notes</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>For details see: at <a class="reference external" href="http://www.phys.unsw.edu.au/jw/notes.html">http://www.phys.unsw.edu.au/jw/notes.html</a>
+This function does not necessarily return a valid MIDI Note, you may need
+to round it to the nearest integer.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="madmom.audio.filters.midi2hz">
+<span class="sig-prename descclassname"><span class="pre">madmom.audio.filters.</span></span><span class="sig-name descname"><span class="pre">midi2hz</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">m</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fref</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">440.0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.audio.filters.midi2hz" title="Link to this definition"></a></dt>
+<dd><p>Convert MIDI notes to corresponding frequencies.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>m</strong><span class="classifier">numpy array</span></dt><dd><p>Input MIDI notes.</p>
+</dd>
+<dt><strong>fref</strong><span class="classifier">float, optional</span></dt><dd><p>Tuning frequency of A4 [Hz].</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>f</strong><span class="classifier">numpy array</span></dt><dd><p>Corresponding frequencies [Hz].</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="madmom.audio.filters.midi_frequencies">
+<span class="sig-prename descclassname"><span class="pre">madmom.audio.filters.</span></span><span class="sig-name descname"><span class="pre">midi_frequencies</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fmin</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fmax</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fref</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">440.0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.audio.filters.midi_frequencies" title="Link to this definition"></a></dt>
+<dd><p>Returns frequencies separated by semitones.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>fmin</strong><span class="classifier">float</span></dt><dd><p>Minimum frequency [Hz].</p>
+</dd>
+<dt><strong>fmax</strong><span class="classifier">float</span></dt><dd><p>Maximum frequency [Hz].</p>
+</dd>
+<dt><strong>fref</strong><span class="classifier">float, optional</span></dt><dd><p>Tuning frequency of A4 [Hz].</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>semitone_frequencies</strong><span class="classifier">numpy array</span></dt><dd><p>Semitone frequencies [Hz].</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="madmom.audio.filters.hz2erb">
+<span class="sig-prename descclassname"><span class="pre">madmom.audio.filters.</span></span><span class="sig-name descname"><span class="pre">hz2erb</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">f</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.audio.filters.hz2erb" title="Link to this definition"></a></dt>
+<dd><p>Convert Hz to ERB.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>f</strong><span class="classifier">numpy array</span></dt><dd><p>Input frequencies [Hz].</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>e</strong><span class="classifier">numpy array</span></dt><dd><p>Frequencies in ERB [ERB].</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>Information about the ERB scale can be found at:
+<a class="reference external" href="https://ccrma.stanford.edu/~jos/bbt/Equivalent_Rectangular_Bandwidth.html">https://ccrma.stanford.edu/~jos/bbt/Equivalent_Rectangular_Bandwidth.html</a></p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="madmom.audio.filters.erb2hz">
+<span class="sig-prename descclassname"><span class="pre">madmom.audio.filters.</span></span><span class="sig-name descname"><span class="pre">erb2hz</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">e</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.audio.filters.erb2hz" title="Link to this definition"></a></dt>
+<dd><p>Convert ERB scaled frequencies to Hz.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>e</strong><span class="classifier">numpy array</span></dt><dd><p>Input frequencies [ERB].</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>f</strong><span class="classifier">numpy array</span></dt><dd><p>Frequencies in Hz [Hz].</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>Information about the ERB scale can be found at:
+<a class="reference external" href="https://ccrma.stanford.edu/~jos/bbt/Equivalent_Rectangular_Bandwidth.html">https://ccrma.stanford.edu/~jos/bbt/Equivalent_Rectangular_Bandwidth.html</a></p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="madmom.audio.filters.frequencies2bins">
+<span class="sig-prename descclassname"><span class="pre">madmom.audio.filters.</span></span><span class="sig-name descname"><span class="pre">frequencies2bins</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">frequencies</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bin_frequencies</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">unique_bins</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.audio.filters.frequencies2bins" title="Link to this definition"></a></dt>
+<dd><p>Map frequencies to the closest corresponding bins.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>frequencies</strong><span class="classifier">numpy array</span></dt><dd><p>Input frequencies [Hz].</p>
+</dd>
+<dt><strong>bin_frequencies</strong><span class="classifier">numpy array</span></dt><dd><p>Frequencies of the (FFT) bins [Hz].</p>
+</dd>
+<dt><strong>unique_bins</strong><span class="classifier">bool, optional</span></dt><dd><p>Return only unique bins, i.e. remove all duplicate bins resulting from
+insufficient resolution at low frequencies.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>bins</strong><span class="classifier">numpy array</span></dt><dd><p>Corresponding (unique) bins.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>It can be important to return only unique bins, otherwise the lower
+frequency bins can be given too much weight if all bins are simply summed
+up (as in the spectral flux onset detection).</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="madmom.audio.filters.bins2frequencies">
+<span class="sig-prename descclassname"><span class="pre">madmom.audio.filters.</span></span><span class="sig-name descname"><span class="pre">bins2frequencies</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">bins</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bin_frequencies</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.audio.filters.bins2frequencies" title="Link to this definition"></a></dt>
+<dd><p>Convert bins to the corresponding frequencies.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>bins</strong><span class="classifier">numpy array</span></dt><dd><p>Bins (e.g. FFT bins).</p>
+</dd>
+<dt><strong>bin_frequencies</strong><span class="classifier">numpy array</span></dt><dd><p>Frequencies of the (FFT) bins [Hz].</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>f</strong><span class="classifier">numpy array</span></dt><dd><p>Corresponding frequencies [Hz].</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="madmom.audio.filters.Filter">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">madmom.audio.filters.</span></span><span class="sig-name descname"><span class="pre">Filter</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">start</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">norm</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.audio.filters.Filter" title="Link to this definition"></a></dt>
+<dd><p>Generic Filter class.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>data</strong><span class="classifier">1D numpy array</span></dt><dd><p>Filter data.</p>
+</dd>
+<dt><strong>start</strong><span class="classifier">int, optional</span></dt><dd><p>Start position (see notes).</p>
+</dd>
+<dt><strong>norm</strong><span class="classifier">bool, optional</span></dt><dd><p>Normalize the filter area to 1.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>The start position is mandatory if a Filter should be used for the creation
+of a Filterbank.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.audio.filters.Filter.band_bins">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">band_bins</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">bins</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.audio.filters.Filter.band_bins" title="Link to this definition"></a></dt>
+<dd><p>Must yield the center/crossover bins needed for filter creation.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>bins</strong><span class="classifier">numpy array</span></dt><dd><p>Center/crossover bins used for the creation of filters.</p>
+</dd>
+<dt><strong>kwargs</strong><span class="classifier">dict, optional</span></dt><dd><p>Additional parameters for for the creation of filters
+(e.g. if the filters should overlap or not).</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.audio.filters.Filter.filters">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">filters</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">bins</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">norm</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.audio.filters.Filter.filters" title="Link to this definition"></a></dt>
+<dd><p>Create a list with filters for the given bins.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>bins</strong><span class="classifier">list or numpy array</span></dt><dd><p>Center/crossover bins of the filters.</p>
+</dd>
+<dt><strong>norm</strong><span class="classifier">bool</span></dt><dd><p>Normalize the area of the filter(s) to 1.</p>
+</dd>
+<dt><strong>kwargs</strong><span class="classifier">dict, optional</span></dt><dd><p>Additional parameters passed to <a class="reference internal" href="#madmom.audio.filters.Filter.band_bins" title="madmom.audio.filters.Filter.band_bins"><code class="xref py py-func docutils literal notranslate"><span class="pre">band_bins()</span></code></a>
+(e.g. if the filters should overlap or not).</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>filters</strong><span class="classifier">list</span></dt><dd><p>Filter(s) for the given bins.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="madmom.audio.filters.TriangularFilter">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">madmom.audio.filters.</span></span><span class="sig-name descname"><span class="pre">TriangularFilter</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">start</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">center</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stop</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">norm</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.audio.filters.TriangularFilter" title="Link to this definition"></a></dt>
+<dd><p>Triangular filter class.</p>
+<p>Create a triangular shaped filter with length <cite>stop</cite>, height 1 (unless
+normalized) with indices &lt;= <cite>start</cite> set to 0.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>start</strong><span class="classifier">int</span></dt><dd><p>Start bin of the filter.</p>
+</dd>
+<dt><strong>center</strong><span class="classifier">int</span></dt><dd><p>Center bin of the filter.</p>
+</dd>
+<dt><strong>stop</strong><span class="classifier">int</span></dt><dd><p>Stop bin of the filter.</p>
+</dd>
+<dt><strong>norm</strong><span class="classifier">bool, optional</span></dt><dd><p>Normalize the area of the filter to 1.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.audio.filters.TriangularFilter.band_bins">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">band_bins</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">bins</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">overlap</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.audio.filters.TriangularFilter.band_bins" title="Link to this definition"></a></dt>
+<dd><p>Yields start, center and stop bins for creation of triangular filters.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>bins</strong><span class="classifier">list or numpy array</span></dt><dd><p>Center bins of filters.</p>
+</dd>
+<dt><strong>overlap</strong><span class="classifier">bool, optional</span></dt><dd><p>Filters should overlap (see notes).</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Yields<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>start</strong><span class="classifier">int</span></dt><dd><p>Start bin of the filter.</p>
+</dd>
+<dt><strong>center</strong><span class="classifier">int</span></dt><dd><p>Center bin of the filter.</p>
+</dd>
+<dt><strong>stop</strong><span class="classifier">int</span></dt><dd><p>Stop bin of the filter.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>If <cite>overlap</cite> is ‘False’, the <cite>start</cite> and <cite>stop</cite> bins of the filters
+are interpolated between the centre bins, normal rounding applies.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="madmom.audio.filters.RectangularFilter">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">madmom.audio.filters.</span></span><span class="sig-name descname"><span class="pre">RectangularFilter</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">start</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stop</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">norm</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.audio.filters.RectangularFilter" title="Link to this definition"></a></dt>
+<dd><p>Rectangular filter class.</p>
+<p>Create a rectangular shaped filter with length <cite>stop</cite>, height 1 (unless
+normalized) with indices &lt; <cite>start</cite> set to 0.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>start</strong><span class="classifier">int</span></dt><dd><p>Start bin of the filter.</p>
+</dd>
+<dt><strong>stop</strong><span class="classifier">int</span></dt><dd><p>Stop bin of the filter.</p>
+</dd>
+<dt><strong>norm</strong><span class="classifier">bool, optional</span></dt><dd><p>Normalize the area of the filter to 1.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.audio.filters.RectangularFilter.band_bins">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">band_bins</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">bins</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">overlap</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.audio.filters.RectangularFilter.band_bins" title="Link to this definition"></a></dt>
+<dd><p>Yields start and stop bins and normalization info for creation of
+rectangular filters.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>bins</strong><span class="classifier">list or numpy array</span></dt><dd><p>Crossover bins of filters.</p>
+</dd>
+<dt><strong>overlap</strong><span class="classifier">bool, optional</span></dt><dd><p>Filters should overlap.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Yields<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>start</strong><span class="classifier">int</span></dt><dd><p>Start bin of the filter.</p>
+</dd>
+<dt><strong>stop</strong><span class="classifier">int</span></dt><dd><p>Stop bin of the filter.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="madmom.audio.filters.Filterbank">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">madmom.audio.filters.</span></span><span class="sig-name descname"><span class="pre">Filterbank</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bin_frequencies</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.audio.filters.Filterbank" title="Link to this definition"></a></dt>
+<dd><p>Generic filterbank class.</p>
+<p>A Filterbank is a simple numpy array enhanced with several additional
+attributes, e.g. number of bands.</p>
+<p>A Filterbank has a shape of (num_bins, num_bands) and can be used to
+filter a spectrogram of shape (num_frames, num_bins) to (num_frames,
+num_bands).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>data</strong><span class="classifier">numpy array, shape (num_bins, num_bands)</span></dt><dd><p>Data of the filterbank .</p>
+</dd>
+<dt><strong>bin_frequencies</strong><span class="classifier">numpy array, shape (num_bins, )</span></dt><dd><p>Frequencies of the bins [Hz].</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>The length of <cite>bin_frequencies</cite> must be equal to the first dimension
+of the given <cite>data</cite> array.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.audio.filters.Filterbank.from_filters">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">from_filters</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">filters</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bin_frequencies</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.audio.filters.Filterbank.from_filters" title="Link to this definition"></a></dt>
+<dd><p>Create a filterbank with possibly multiple filters per band.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>filters</strong><span class="classifier">list (of lists) of Filters</span></dt><dd><p>List of Filters (per band); if multiple filters per band are
+desired, they should be also contained in a list, resulting in a
+list of lists of Filters.</p>
+</dd>
+<dt><strong>bin_frequencies</strong><span class="classifier">numpy array</span></dt><dd><p>Frequencies of the bins (needed to determine the expected size of
+the filterbank).</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl>
+<dt><strong>filterbank</strong><span class="classifier"><a class="reference internal" href="#madmom.audio.filters.Filterbank" title="madmom.audio.filters.Filterbank"><code class="xref py py-class docutils literal notranslate"><span class="pre">Filterbank</span></code></a> instance</span></dt><dd><p>Filterbank with respective filter elements.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="madmom.audio.filters.Filterbank.num_bins">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">num_bins</span></span><a class="headerlink" href="#madmom.audio.filters.Filterbank.num_bins" title="Link to this definition"></a></dt>
+<dd><p>Number of bins.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="madmom.audio.filters.Filterbank.num_bands">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">num_bands</span></span><a class="headerlink" href="#madmom.audio.filters.Filterbank.num_bands" title="Link to this definition"></a></dt>
+<dd><p>Number of bands.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="madmom.audio.filters.Filterbank.corner_frequencies">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">corner_frequencies</span></span><a class="headerlink" href="#madmom.audio.filters.Filterbank.corner_frequencies" title="Link to this definition"></a></dt>
+<dd><p>Corner frequencies of the filter bands.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="madmom.audio.filters.Filterbank.center_frequencies">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">center_frequencies</span></span><a class="headerlink" href="#madmom.audio.filters.Filterbank.center_frequencies" title="Link to this definition"></a></dt>
+<dd><p>Center frequencies of the filter bands.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="madmom.audio.filters.Filterbank.fmin">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">fmin</span></span><a class="headerlink" href="#madmom.audio.filters.Filterbank.fmin" title="Link to this definition"></a></dt>
+<dd><p>Minimum frequency of the filterbank.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="madmom.audio.filters.Filterbank.fmax">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">fmax</span></span><a class="headerlink" href="#madmom.audio.filters.Filterbank.fmax" title="Link to this definition"></a></dt>
+<dd><p>Maximum frequency of the filterbank.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="madmom.audio.filters.FilterbankProcessor">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">madmom.audio.filters.</span></span><span class="sig-name descname"><span class="pre">FilterbankProcessor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bin_frequencies</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.audio.filters.FilterbankProcessor" title="Link to this definition"></a></dt>
+<dd><p>Generic filterbank processor class.</p>
+<p>A FilterbankProcessor is a simple wrapper for Filterbank which adds a
+process() method.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><a class="reference internal" href="#madmom.audio.filters.Filterbank" title="madmom.audio.filters.Filterbank"><code class="xref py py-class docutils literal notranslate"><span class="pre">Filterbank</span></code></a></dt><dd></dd>
+</dl>
+</div>
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.audio.filters.FilterbankProcessor.process">
+<span class="sig-name descname"><span class="pre">process</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.audio.filters.FilterbankProcessor.process" title="Link to this definition"></a></dt>
+<dd><p>Filter the given data with the Filterbank.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>data</strong><span class="classifier">2D numpy array</span></dt><dd><p>Data to be filtered.</p>
+</dd>
+<dt><strong>Returns</strong></dt><dd></dd>
+<dt><strong>——-</strong></dt><dd></dd>
+<dt><strong>filt_data</strong><span class="classifier">numpy array</span></dt><dd><p>Filtered data.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>This method makes the <a class="reference internal" href="#madmom.audio.filters.Filterbank" title="madmom.audio.filters.Filterbank"><code class="xref py py-class docutils literal notranslate"><span class="pre">Filterbank</span></code></a> act as a <code class="xref py py-class docutils literal notranslate"><span class="pre">Processor</span></code>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.audio.filters.FilterbankProcessor.add_arguments">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">add_arguments</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parser</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filterbank</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_bands</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">crossover_frequencies</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fmin</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fmax</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">norm_filters</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">unique_filters</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.audio.filters.FilterbankProcessor.add_arguments" title="Link to this definition"></a></dt>
+<dd><p>Add filterbank related arguments to an existing parser.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>parser</strong><span class="classifier">argparse parser instance</span></dt><dd><p>Existing argparse parser object.</p>
+</dd>
+<dt><strong>filterbank</strong><span class="classifier"><a class="reference internal" href="#madmom.audio.filters.Filterbank" title="madmom.audio.filters.Filterbank"><code class="xref py py-class docutils literal notranslate"><span class="pre">audio.filters.Filterbank</span></code></a>, optional</span></dt><dd><p>Use a filterbank of that type.</p>
+</dd>
+<dt><strong>num_bands</strong><span class="classifier">int or list, optional</span></dt><dd><p>Number of bands (per octave).</p>
+</dd>
+<dt><strong>crossover_frequencies</strong><span class="classifier">list or numpy array, optional</span></dt><dd><p>List of crossover frequencies at which the <cite>spectrogram</cite> is split
+into bands.</p>
+</dd>
+<dt><strong>fmin</strong><span class="classifier">float, optional</span></dt><dd><p>Minimum frequency of the filterbank [Hz].</p>
+</dd>
+<dt><strong>fmax</strong><span class="classifier">float, optional</span></dt><dd><p>Maximum frequency of the filterbank [Hz].</p>
+</dd>
+<dt><strong>norm_filters</strong><span class="classifier">bool, optional</span></dt><dd><p>Normalize the filters of the filterbank to area 1.</p>
+</dd>
+<dt><strong>unique_filters</strong><span class="classifier">bool, optional</span></dt><dd><p>Indicate if the filterbank should contain only unique filters,
+i.e. remove duplicate filters resulting from insufficient
+resolution at low frequencies.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>argparse argument group</dt><dd><p>Filterbank argument parser group.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>Parameters are included in the group only if they are not ‘None’.
+Depending on the type of the <cite>filterbank</cite>, either <cite>num_bands</cite> or
+<cite>crossover_frequencies</cite> should be used.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="madmom.audio.filters.MelFilterbank">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">madmom.audio.filters.</span></span><span class="sig-name descname"><span class="pre">MelFilterbank</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">bin_frequencies</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_bands</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">40</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fmin</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">20.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fmax</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">17000.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">norm_filters</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">unique_filters</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.audio.filters.MelFilterbank" title="Link to this definition"></a></dt>
+<dd><p>Mel filterbank class.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>bin_frequencies</strong><span class="classifier">numpy array</span></dt><dd><p>Frequencies of the bins [Hz].</p>
+</dd>
+<dt><strong>num_bands</strong><span class="classifier">int, optional</span></dt><dd><p>Number of filter bands.</p>
+</dd>
+<dt><strong>fmin</strong><span class="classifier">float, optional</span></dt><dd><p>Minimum frequency of the filterbank [Hz].</p>
+</dd>
+<dt><strong>fmax</strong><span class="classifier">float, optional</span></dt><dd><p>Maximum frequency of the filterbank [Hz].</p>
+</dd>
+<dt><strong>norm_filters</strong><span class="classifier">bool, optional</span></dt><dd><p>Normalize the filters to area 1.</p>
+</dd>
+<dt><strong>unique_filters</strong><span class="classifier">bool, optional</span></dt><dd><p>Keep only unique filters, i.e. remove duplicate filters resulting
+from insufficient resolution at low frequencies.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>Because of rounding and mapping of frequencies to bins and back to
+frequencies, the actual minimum, maximum and center frequencies do not
+necessarily match the parameters given.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="madmom.audio.filters.BarkFilterbank">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">madmom.audio.filters.</span></span><span class="sig-name descname"><span class="pre">BarkFilterbank</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">bin_frequencies</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_bands</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'normal'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fmin</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">20.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fmax</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">15500.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">norm_filters</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">unique_filters</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.audio.filters.BarkFilterbank" title="Link to this definition"></a></dt>
+<dd><p>Bark filterbank class.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>bin_frequencies</strong><span class="classifier">numpy array</span></dt><dd><p>Frequencies of the bins [Hz].</p>
+</dd>
+<dt><strong>num_bands</strong><span class="classifier">{‘normal’, ‘double’}, optional</span></dt><dd><p>Number of filter bands.</p>
+</dd>
+<dt><strong>fmin</strong><span class="classifier">float, optional</span></dt><dd><p>Minimum frequency of the filterbank [Hz].</p>
+</dd>
+<dt><strong>fmax</strong><span class="classifier">float, optional</span></dt><dd><p>Maximum frequency of the filterbank [Hz].</p>
+</dd>
+<dt><strong>norm_filters</strong><span class="classifier">bool, optional</span></dt><dd><p>Normalize the filters to area 1.</p>
+</dd>
+<dt><strong>unique_filters</strong><span class="classifier">bool, optional</span></dt><dd><p>Keep only unique filters, i.e. remove duplicate filters resulting
+from insufficient resolution at low frequencies.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="madmom.audio.filters.LogarithmicFilterbank">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">madmom.audio.filters.</span></span><span class="sig-name descname"><span class="pre">LogarithmicFilterbank</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">bin_frequencies</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_bands</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">12</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fmin</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">30.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fmax</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">17000.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fref</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">440.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">norm_filters</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">unique_filters</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bands_per_octave</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.audio.filters.LogarithmicFilterbank" title="Link to this definition"></a></dt>
+<dd><p>Logarithmic filterbank class.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>bin_frequencies</strong><span class="classifier">numpy array</span></dt><dd><p>Frequencies of the bins [Hz].</p>
+</dd>
+<dt><strong>num_bands</strong><span class="classifier">int, optional</span></dt><dd><p>Number of filter bands (per octave).</p>
+</dd>
+<dt><strong>fmin</strong><span class="classifier">float, optional</span></dt><dd><p>Minimum frequency of the filterbank [Hz].</p>
+</dd>
+<dt><strong>fmax</strong><span class="classifier">float, optional</span></dt><dd><p>Maximum frequency of the filterbank [Hz].</p>
+</dd>
+<dt><strong>fref</strong><span class="classifier">float, optional</span></dt><dd><p>Tuning frequency of the filterbank [Hz].</p>
+</dd>
+<dt><strong>norm_filters</strong><span class="classifier">bool, optional</span></dt><dd><p>Normalize the filters to area 1.</p>
+</dd>
+<dt><strong>unique_filters</strong><span class="classifier">bool, optional</span></dt><dd><p>Keep only unique filters, i.e. remove duplicate filters resulting
+from insufficient resolution at low frequencies.</p>
+</dd>
+<dt><strong>bands_per_octave</strong><span class="classifier">bool, optional</span></dt><dd><p>Indicates whether <cite>num_bands</cite> is given as number of bands per octave
+(‘True’, default) or as an absolute number of bands (‘False’).</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p><cite>num_bands</cite> sets either the number of bands per octave or the total number
+of bands, depending on the setting of <cite>bands_per_octave</cite>. <cite>num_bands</cite> is
+used to set also the number of bands per octave to keep the argument for
+all classes the same. If 12 bands per octave are used, a filterbank with
+semitone spacing is created.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="madmom.audio.filters.LogFilterbank">
+<span class="sig-prename descclassname"><span class="pre">madmom.audio.filters.</span></span><span class="sig-name descname"><span class="pre">LogFilterbank</span></span><a class="headerlink" href="#madmom.audio.filters.LogFilterbank" title="Link to this definition"></a></dt>
+<dd><p>alias of <a class="reference internal" href="#madmom.audio.filters.LogarithmicFilterbank" title="madmom.audio.filters.LogarithmicFilterbank"><code class="xref py py-class docutils literal notranslate"><span class="pre">LogarithmicFilterbank</span></code></a></p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="madmom.audio.filters.RectangularFilterbank">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">madmom.audio.filters.</span></span><span class="sig-name descname"><span class="pre">RectangularFilterbank</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">bin_frequencies</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">crossover_frequencies</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fmin</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">30.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fmax</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">17000.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">norm_filters</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">unique_filters</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.audio.filters.RectangularFilterbank" title="Link to this definition"></a></dt>
+<dd><p>Rectangular filterbank class.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>bin_frequencies</strong><span class="classifier">numpy array</span></dt><dd><p>Frequencies of the bins [Hz].</p>
+</dd>
+<dt><strong>crossover_frequencies</strong><span class="classifier">list or numpy array</span></dt><dd><p>Crossover frequencies of the bands [Hz].</p>
+</dd>
+<dt><strong>fmin</strong><span class="classifier">float, optional</span></dt><dd><p>Minimum frequency of the filterbank [Hz].</p>
+</dd>
+<dt><strong>fmax</strong><span class="classifier">float, optional</span></dt><dd><p>Maximum frequency of the filterbank [Hz].</p>
+</dd>
+<dt><strong>norm_filters</strong><span class="classifier">bool, optional</span></dt><dd><p>Normalize the filters to area 1.</p>
+</dd>
+<dt><strong>unique_filters</strong><span class="classifier">bool, optional</span></dt><dd><p>Keep only unique filters, i.e. remove duplicate filters resulting
+from insufficient resolution at low frequencies.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="madmom.audio.filters.SimpleChromaFilterbank">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">madmom.audio.filters.</span></span><span class="sig-name descname"><span class="pre">SimpleChromaFilterbank</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">bin_frequencies</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_bands</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">12</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fmin</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">30.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fmax</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">17000.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fref</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">440.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">norm_filters</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">unique_filters</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.audio.filters.SimpleChromaFilterbank" title="Link to this definition"></a></dt>
+<dd><p>A simple chroma filterbank based on a (semitone) filterbank.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>bin_frequencies</strong><span class="classifier">numpy array</span></dt><dd><p>Frequencies of the bins [Hz].</p>
+</dd>
+<dt><strong>num_bands</strong><span class="classifier">int, optional</span></dt><dd><p>Number of filter bands per octave.</p>
+</dd>
+<dt><strong>fmin</strong><span class="classifier">float, optional</span></dt><dd><p>Minimum frequency of the filterbank [Hz].</p>
+</dd>
+<dt><strong>fmax</strong><span class="classifier">float, optional</span></dt><dd><p>Maximum frequency of the filterbank [Hz].</p>
+</dd>
+<dt><strong>fref</strong><span class="classifier">float, optional</span></dt><dd><p>Tuning frequency of the filterbank [Hz].</p>
+</dd>
+<dt><strong>norm_filters</strong><span class="classifier">bool, optional</span></dt><dd><p>Normalize the filters to area 1.</p>
+</dd>
+<dt><strong>unique_filters</strong><span class="classifier">bool, optional</span></dt><dd><p>Keep only unique filters, i.e. remove duplicate filters resulting
+from insufficient resolution at low frequencies.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="madmom.audio.filters.HarmonicFilterbank">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">madmom.audio.filters.</span></span><span class="sig-name descname"><span class="pre">HarmonicFilterbank</span></span><a class="headerlink" href="#madmom.audio.filters.HarmonicFilterbank" title="Link to this definition"></a></dt>
+<dd><p>Harmonic filterbank class.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="madmom.audio.filters.PitchClassProfileFilterbank">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">madmom.audio.filters.</span></span><span class="sig-name descname"><span class="pre">PitchClassProfileFilterbank</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">bin_frequencies</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_classes</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">12</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fmin</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">100.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fmax</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">5000.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fref</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">440.0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.audio.filters.PitchClassProfileFilterbank" title="Link to this definition"></a></dt>
+<dd><p>Filterbank for extracting pitch class profiles (PCP).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>bin_frequencies</strong><span class="classifier">numpy array</span></dt><dd><p>Frequencies of the bins [Hz].</p>
+</dd>
+<dt><strong>num_classes</strong><span class="classifier">int, optional</span></dt><dd><p>Number of pitch classes.</p>
+</dd>
+<dt><strong>fmin</strong><span class="classifier">float, optional</span></dt><dd><p>Minimum frequency [Hz].</p>
+</dd>
+<dt><strong>fmax</strong><span class="classifier">float, optional</span></dt><dd><p>Maximum frequency [Hz].</p>
+</dd>
+<dt><strong>fref</strong><span class="classifier">float, optional</span></dt><dd><p>Reference frequency for the first PCP bin [Hz].</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">References</p>
+<div role="list" class="citation-list">
+<div class="citation" id="rdd911a16aeb6-1" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></span>
+<p>T. Fujishima,
+“Realtime chord recognition of musical sound: a system using Common
+Lisp Music”,
+Proceedings of the International Computer Music Conference (ICMC),
+1999.</p>
+</div>
+</div>
+<dl class="py property">
+<dt class="sig sig-object py" id="madmom.audio.filters.PitchClassProfileFilterbank.corner_frequencies">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">corner_frequencies</span></span><a class="headerlink" href="#madmom.audio.filters.PitchClassProfileFilterbank.corner_frequencies" title="Link to this definition"></a></dt>
+<dd><p>Corner frequencies of the filter bands.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="madmom.audio.filters.PitchClassProfileFilterbank.center_frequencies">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">center_frequencies</span></span><a class="headerlink" href="#madmom.audio.filters.PitchClassProfileFilterbank.center_frequencies" title="Link to this definition"></a></dt>
+<dd><p>Center frequencies of the filter bands.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="madmom.audio.filters.HarmonicPitchClassProfileFilterbank">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">madmom.audio.filters.</span></span><span class="sig-name descname"><span class="pre">HarmonicPitchClassProfileFilterbank</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">bin_frequencies</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_classes</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">36</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fmin</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">100.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fmax</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">5000.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fref</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">440.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">window</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">4</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.audio.filters.HarmonicPitchClassProfileFilterbank" title="Link to this definition"></a></dt>
+<dd><p>Filterbank for extracting harmonic pitch class profiles (HPCP).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>bin_frequencies</strong><span class="classifier">numpy array</span></dt><dd><p>Frequencies of the bins [Hz].</p>
+</dd>
+<dt><strong>num_classes</strong><span class="classifier">int, optional</span></dt><dd><p>Number of pitch classes.</p>
+</dd>
+<dt><strong>fmin</strong><span class="classifier">float, optional</span></dt><dd><p>Minimum frequency [Hz].</p>
+</dd>
+<dt><strong>fmax</strong><span class="classifier">float, optional</span></dt><dd><p>Maximum frequency [Hz].</p>
+</dd>
+<dt><strong>fref</strong><span class="classifier">float, optional</span></dt><dd><p>Reference frequency for the first HPCP bin [Hz].</p>
+</dd>
+<dt><strong>window</strong><span class="classifier">int, optional</span></dt><dd><p>Length of the weighting window [bins].</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">References</p>
+<div role="list" class="citation-list">
+<div class="citation" id="rd50e5f77422c-1" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></span>
+<p>Emilia Gómez,
+“Tonal Description of Music Audio Signals”,
+PhD thesis, Universitat Pompeu Fabra, Barcelona, Spain, 2006.</p>
+</div>
+</div>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="madmom.audio.filters.SemitoneBandpassFilterbank">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">madmom.audio.filters.</span></span><span class="sig-name descname"><span class="pre">SemitoneBandpassFilterbank</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">order</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">4</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">passband_ripple</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stopband_rejection</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">50</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">q_factor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">25</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fmin</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">27.5</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fmax</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">4200.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fref</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">440.0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.audio.filters.SemitoneBandpassFilterbank" title="Link to this definition"></a></dt>
+<dd><p>Time domain semitone filterbank of elliptic filters as proposed in <a class="reference internal" href="#r6bd208c387ff-1" id="id3">[1]</a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>order</strong><span class="classifier">int, optional</span></dt><dd><p>Order of elliptic filters.</p>
+</dd>
+<dt><strong>passband_ripple</strong><span class="classifier">float, optional</span></dt><dd><p>Maximum ripple allowed below unity gain in the passband [dB].</p>
+</dd>
+<dt><strong>stopband_rejection</strong><span class="classifier">float, optional</span></dt><dd><p>Minimum attenuation required in the stop band [dB].</p>
+</dd>
+<dt><strong>q_factor</strong><span class="classifier">int, optional</span></dt><dd><p>Q-factor of the filters.</p>
+</dd>
+<dt><strong>fmin</strong><span class="classifier">float, optional</span></dt><dd><p>Minimum frequency of the filterbank [Hz].</p>
+</dd>
+<dt><strong>fmax</strong><span class="classifier">float, optional</span></dt><dd><p>Maximum frequency of the filterbank [Hz].</p>
+</dd>
+<dt><strong>fref</strong><span class="classifier">float, optional</span></dt><dd><p>Reference frequency for the first bandpass filter [Hz].</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>This is a time domain filterbank, thus it cannot be used as the other
+time-frequency filterbanks of this module. Instead of <code class="docutils literal notranslate"><span class="pre">np.dot()</span></code> use
+<code class="docutils literal notranslate"><span class="pre">scipy.signal.filtfilt()</span></code> to filter a signal.</p>
+<p class="rubric">References</p>
+<div role="list" class="citation-list">
+<div class="citation" id="r6bd208c387ff-1" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id3">1</a><span class="fn-bracket">]</span></span>
+<p>Meinard Müller,
+“Information retrieval for music and motion”, Springer, 2007.</p>
+</div>
+</div>
+<dl class="py property">
+<dt class="sig sig-object py" id="madmom.audio.filters.SemitoneBandpassFilterbank.num_bands">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">num_bands</span></span><a class="headerlink" href="#madmom.audio.filters.SemitoneBandpassFilterbank.num_bands" title="Link to this definition"></a></dt>
+<dd><p>Number of bands.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="madmom.audio.filters.SemitoneBandpassFilterbank.fmin">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">fmin</span></span><a class="headerlink" href="#madmom.audio.filters.SemitoneBandpassFilterbank.fmin" title="Link to this definition"></a></dt>
+<dd><p>Minimum frequency of the filterbank.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="madmom.audio.filters.SemitoneBandpassFilterbank.fmax">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">fmax</span></span><a class="headerlink" href="#madmom.audio.filters.SemitoneBandpassFilterbank.fmax" title="Link to this definition"></a></dt>
+<dd><p>Maximum frequency of the filterbank.</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="signal.html" class="btn btn-neutral float-left" title="madmom.audio.signal" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="comb_filters.html" class="btn btn-neutral float-right" title="madmom.audio.comb_filters" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2015, madmom development team.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

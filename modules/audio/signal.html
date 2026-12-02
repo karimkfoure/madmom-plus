@@ -1,0 +1,1108 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>madmom.audio.signal &mdash; madmom-plus 0.17.0.dev1 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=be04d461"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="madmom.audio.filters" href="filters.html" />
+    <link rel="prev" title="madmom.audio" href="../audio.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            madmom-plus
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../compatibility.html">Compatibility and source credits</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../native.html">Native online beat core</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../online-processing.html">Downbeat tracking options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../usage.html">Usage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../tutorial.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../development.html">Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../citation.html">Citation</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API Reference</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../audio.html">madmom.audio</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../audio.html#notes">Notes</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../audio.html#submodules">Submodules</a><ul class="current">
+<li class="toctree-l3 current"><a class="current reference internal" href="#">madmom.audio.signal</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.audio.signal.smooth"><code class="docutils literal notranslate"><span class="pre">smooth()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.audio.signal.adjust_gain"><code class="docutils literal notranslate"><span class="pre">adjust_gain()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.audio.signal.attenuate"><code class="docutils literal notranslate"><span class="pre">attenuate()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.audio.signal.normalize"><code class="docutils literal notranslate"><span class="pre">normalize()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.audio.signal.remix"><code class="docutils literal notranslate"><span class="pre">remix()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.audio.signal.resample"><code class="docutils literal notranslate"><span class="pre">resample()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.audio.signal.rescale"><code class="docutils literal notranslate"><span class="pre">rescale()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.audio.signal.trim"><code class="docutils literal notranslate"><span class="pre">trim()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.audio.signal.energy"><code class="docutils literal notranslate"><span class="pre">energy()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.audio.signal.root_mean_square"><code class="docutils literal notranslate"><span class="pre">root_mean_square()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.audio.signal.sound_pressure_level"><code class="docutils literal notranslate"><span class="pre">sound_pressure_level()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.audio.signal.LoadAudioFileError"><code class="docutils literal notranslate"><span class="pre">LoadAudioFileError</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.audio.signal.load_wave_file"><code class="docutils literal notranslate"><span class="pre">load_wave_file()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.audio.signal.write_wave_file"><code class="docutils literal notranslate"><span class="pre">write_wave_file()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.audio.signal.load_audio_file"><code class="docutils literal notranslate"><span class="pre">load_audio_file()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.audio.signal.Signal"><code class="docutils literal notranslate"><span class="pre">Signal</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.audio.signal.SignalProcessor"><code class="docutils literal notranslate"><span class="pre">SignalProcessor</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.audio.signal.signal_frame"><code class="docutils literal notranslate"><span class="pre">signal_frame()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.audio.signal.FramedSignal"><code class="docutils literal notranslate"><span class="pre">FramedSignal</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.audio.signal.FramedSignalProcessor"><code class="docutils literal notranslate"><span class="pre">FramedSignalProcessor</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.audio.signal.Stream"><code class="docutils literal notranslate"><span class="pre">Stream</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="filters.html">madmom.audio.filters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="comb_filters.html">madmom.audio.comb_filters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="stft.html">madmom.audio.stft</a></li>
+<li class="toctree-l3"><a class="reference internal" href="spectrogram.html">madmom.audio.spectrogram</a></li>
+<li class="toctree-l3"><a class="reference internal" href="cepstrogram.html">madmom.audio.cepstrogram</a></li>
+<li class="toctree-l3"><a class="reference internal" href="chroma.html">madmom.audio.chroma</a></li>
+<li class="toctree-l3"><a class="reference internal" href="hpss.html">madmom.audio.hpss</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../features.html">madmom.features</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../io.html">madmom.io</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ml.html">madmom.ml</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../utils.html">madmom.utils</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../processors.html">madmom.processors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../evaluation.html">madmom.evaluation</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">madmom-plus</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../audio.html">madmom.audio</a></li>
+      <li class="breadcrumb-item active">madmom.audio.signal</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/modules/audio/signal.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-madmom.audio.signal">
+<span id="madmom-audio-signal"></span><h1>madmom.audio.signal<a class="headerlink" href="#module-madmom.audio.signal" title="Link to this heading"></a></h1>
+<p>This module contains basic signal processing functionality.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="madmom.audio.signal.smooth">
+<span class="sig-prename descclassname"><span class="pre">madmom.audio.signal.</span></span><span class="sig-name descname"><span class="pre">smooth</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">signal</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">kernel</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.audio.signal.smooth" title="Link to this definition"></a></dt>
+<dd><p>Smooth the signal along its first axis.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>signal</strong><span class="classifier">numpy array</span></dt><dd><p>Signal to be smoothed.</p>
+</dd>
+<dt><strong>kernel</strong><span class="classifier">numpy array or int</span></dt><dd><p>Smoothing kernel (size).</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>numpy array</dt><dd><p>Smoothed signal.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>If <cite>kernel</cite> is an integer, a Hamming window of that length will be used
+as a smoothing kernel.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="madmom.audio.signal.adjust_gain">
+<span class="sig-prename descclassname"><span class="pre">madmom.audio.signal.</span></span><span class="sig-name descname"><span class="pre">adjust_gain</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">signal</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gain</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.audio.signal.adjust_gain" title="Link to this definition"></a></dt>
+<dd><p>”
+Adjust the gain of the signal.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>signal</strong><span class="classifier">numpy array</span></dt><dd><p>Signal to be adjusted.</p>
+</dd>
+<dt><strong>gain</strong><span class="classifier">float</span></dt><dd><p>Gain adjustment level [dB].</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>numpy array</dt><dd><p>Signal with adjusted gain.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>The signal is returned with the same dtype, thus rounding errors may occur
+with integer dtypes.</p>
+<p><cite>gain</cite> values &gt; 0 amplify the signal and are only supported for signals
+with float dtype to prevent clipping and integer overflows.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="madmom.audio.signal.attenuate">
+<span class="sig-prename descclassname"><span class="pre">madmom.audio.signal.</span></span><span class="sig-name descname"><span class="pre">attenuate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">signal</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">attenuation</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.audio.signal.attenuate" title="Link to this definition"></a></dt>
+<dd><p>Attenuate the signal.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>signal</strong><span class="classifier">numpy array</span></dt><dd><p>Signal to be attenuated.</p>
+</dd>
+<dt><strong>attenuation</strong><span class="classifier">float</span></dt><dd><p>Attenuation level [dB].</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>numpy array</dt><dd><p>Attenuated signal (same dtype as <cite>signal</cite>).</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>The signal is returned with the same dtype, thus rounding errors may occur
+with integer dtypes.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="madmom.audio.signal.normalize">
+<span class="sig-prename descclassname"><span class="pre">madmom.audio.signal.</span></span><span class="sig-name descname"><span class="pre">normalize</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">signal</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.audio.signal.normalize" title="Link to this definition"></a></dt>
+<dd><p>Normalize the signal to have maximum amplitude.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>signal</strong><span class="classifier">numpy array</span></dt><dd><p>Signal to be normalized.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>numpy array</dt><dd><p>Normalized signal.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>Signals with float dtypes cover the range [-1, +1], signals with integer
+dtypes will cover the maximally possible range, e.g. [-32768, 32767] for
+np.int16.</p>
+<p>The signal is returned with the same dtype, thus rounding errors may occur
+with integer dtypes.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="madmom.audio.signal.remix">
+<span class="sig-prename descclassname"><span class="pre">madmom.audio.signal.</span></span><span class="sig-name descname"><span class="pre">remix</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">signal</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_channels</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">channel</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.audio.signal.remix" title="Link to this definition"></a></dt>
+<dd><p>Remix the signal to have the desired number of channels.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>signal</strong><span class="classifier">numpy array</span></dt><dd><p>Signal to be remixed.</p>
+</dd>
+<dt><strong>num_channels</strong><span class="classifier">int</span></dt><dd><p>Number of channels.</p>
+</dd>
+<dt><strong>channel</strong><span class="classifier">int, optional</span></dt><dd><p>When reducing a signal to <cite>num_channels</cite> of 1, use this channel,
+or ‘None’ to return the average across all channels.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>numpy array</dt><dd><p>Remixed signal (same dtype as <cite>signal</cite>).</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>This function does not support arbitrary channel number conversions.
+Only down-mixing to and up-mixing from mono signals is supported.</p>
+<p>The signal is returned with the same dtype, thus rounding errors may occur
+with integer dtypes.</p>
+<p>If the signal should be down-mixed to mono and has an integer dtype, it
+will be converted to float internally and then back to the original dtype
+to prevent clipping of the signal. To avoid this double conversion,
+convert the dtype first.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="madmom.audio.signal.resample">
+<span class="sig-prename descclassname"><span class="pre">madmom.audio.signal.</span></span><span class="sig-name descname"><span class="pre">resample</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">signal</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sample_rate</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.audio.signal.resample" title="Link to this definition"></a></dt>
+<dd><p>Resample the signal.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>signal</strong><span class="classifier">numpy array or Signal</span></dt><dd><p>Signal to be resampled.</p>
+</dd>
+<dt><strong>sample_rate</strong><span class="classifier">int</span></dt><dd><p>Sample rate of the signal.</p>
+</dd>
+<dt><strong>kwargs</strong><span class="classifier">dict, optional</span></dt><dd><p>Keyword arguments passed to <code class="xref py py-func docutils literal notranslate"><span class="pre">load_ffmpeg_file()</span></code>.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>numpy array or Signal</dt><dd><p>Resampled signal.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>This function uses <code class="docutils literal notranslate"><span class="pre">ffmpeg</span></code> to resample the signal.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="madmom.audio.signal.rescale">
+<span class="sig-prename descclassname"><span class="pre">madmom.audio.signal.</span></span><span class="sig-name descname"><span class="pre">rescale</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">signal</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dtype</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;class</span> <span class="pre">'numpy.float32'&gt;</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.audio.signal.rescale" title="Link to this definition"></a></dt>
+<dd><p>Rescale the signal to range [-1, 1] and return as float dtype.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>signal</strong><span class="classifier">numpy array</span></dt><dd><p>Signal to be remixed.</p>
+</dd>
+<dt><strong>dtype</strong><span class="classifier">numpy dtype</span></dt><dd><p>Data type of the signal.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>numpy array</dt><dd><p>Signal rescaled to range [-1, 1].</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="madmom.audio.signal.trim">
+<span class="sig-prename descclassname"><span class="pre">madmom.audio.signal.</span></span><span class="sig-name descname"><span class="pre">trim</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">signal</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">where</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'fb'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.audio.signal.trim" title="Link to this definition"></a></dt>
+<dd><p>Trim leading and trailing zeros of the signal.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>signal</strong><span class="classifier">numpy array</span></dt><dd><p>Signal to be trimmed.</p>
+</dd>
+<dt><strong>where</strong><span class="classifier">str, optional</span></dt><dd><p>A string with ‘f’ representing trim from front and ‘b’ to trim from
+back. Default is ‘fb’, trim zeros from both ends of the signal.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>numpy array</dt><dd><p>Trimmed signal.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="madmom.audio.signal.energy">
+<span class="sig-prename descclassname"><span class="pre">madmom.audio.signal.</span></span><span class="sig-name descname"><span class="pre">energy</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">signal</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.audio.signal.energy" title="Link to this definition"></a></dt>
+<dd><p>Compute the energy of a (framed) signal.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>signal</strong><span class="classifier">numpy array</span></dt><dd><p>Signal.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>energy</strong><span class="classifier">float</span></dt><dd><p>Energy of the signal.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>If <cite>signal</cite> is a <cite>FramedSignal</cite>, the energy is computed for each frame
+individually.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="madmom.audio.signal.root_mean_square">
+<span class="sig-prename descclassname"><span class="pre">madmom.audio.signal.</span></span><span class="sig-name descname"><span class="pre">root_mean_square</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">signal</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.audio.signal.root_mean_square" title="Link to this definition"></a></dt>
+<dd><p>Compute the root mean square of a (framed) signal. This can be used as a
+measurement of power.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>signal</strong><span class="classifier">numpy array</span></dt><dd><p>Signal.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>rms</strong><span class="classifier">float</span></dt><dd><p>Root mean square of the signal.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>If <cite>signal</cite> is a <cite>FramedSignal</cite>, the root mean square is computed for each
+frame individually.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="madmom.audio.signal.sound_pressure_level">
+<span class="sig-prename descclassname"><span class="pre">madmom.audio.signal.</span></span><span class="sig-name descname"><span class="pre">sound_pressure_level</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">signal</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">p_ref</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.audio.signal.sound_pressure_level" title="Link to this definition"></a></dt>
+<dd><p>Compute the sound pressure level of a (framed) signal.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>signal</strong><span class="classifier">numpy array</span></dt><dd><p>Signal.</p>
+</dd>
+<dt><strong>p_ref</strong><span class="classifier">float, optional</span></dt><dd><p>Reference sound pressure level; if ‘None’, take the max amplitude
+value for the data-type, if the data-type is float, assume amplitudes
+are between -1 and +1.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>spl</strong><span class="classifier">float</span></dt><dd><p>Sound pressure level of the signal [dB].</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>From <a class="reference external" href="http://en.wikipedia.org/wiki/Sound_pressure">http://en.wikipedia.org/wiki/Sound_pressure</a>: Sound pressure level
+(SPL) or sound level is a logarithmic measure of the effective sound
+pressure of a sound relative to a reference value. It is measured in
+decibels (dB) above a standard reference level.</p>
+<p>If <cite>signal</cite> is a <cite>FramedSignal</cite>, the sound pressure level is computed for
+each frame individually.</p>
+</dd></dl>
+
+<dl class="py exception">
+<dt class="sig sig-object py" id="madmom.audio.signal.LoadAudioFileError">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">madmom.audio.signal.</span></span><span class="sig-name descname"><span class="pre">LoadAudioFileError</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.audio.signal.LoadAudioFileError" title="Link to this definition"></a></dt>
+<dd><p>Deprecated as of version 0.16. Please use
+madmom.io.audio.LoadAudioFileError instead. Will be removed in version
+0.18.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="madmom.audio.signal.load_wave_file">
+<span class="sig-prename descclassname"><span class="pre">madmom.audio.signal.</span></span><span class="sig-name descname"><span class="pre">load_wave_file</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.audio.signal.load_wave_file" title="Link to this definition"></a></dt>
+<dd><p>Deprecated as of version 0.16. Please use madmom.io.audio.load_wave_file
+instead. Will be removed in version 0.18.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="madmom.audio.signal.write_wave_file">
+<span class="sig-prename descclassname"><span class="pre">madmom.audio.signal.</span></span><span class="sig-name descname"><span class="pre">write_wave_file</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.audio.signal.write_wave_file" title="Link to this definition"></a></dt>
+<dd><p>Deprecated as of version 0.16. Please use madmom.io.audio.write_wave_file
+instead. Will be removed in version 0.18.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="madmom.audio.signal.load_audio_file">
+<span class="sig-prename descclassname"><span class="pre">madmom.audio.signal.</span></span><span class="sig-name descname"><span class="pre">load_audio_file</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.audio.signal.load_audio_file" title="Link to this definition"></a></dt>
+<dd><p>Deprecated as of version 0.16. Please use madmom.io.audio.load_audio_file
+instead. Will be removed in version 0.18.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="madmom.audio.signal.Signal">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">madmom.audio.signal.</span></span><span class="sig-name descname"><span class="pre">Signal</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sample_rate</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_channels</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">channel</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">start</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stop</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">norm</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gain</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dtype</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.audio.signal.Signal" title="Link to this definition"></a></dt>
+<dd><p>The <a class="reference internal" href="#madmom.audio.signal.Signal" title="madmom.audio.signal.Signal"><code class="xref py py-class docutils literal notranslate"><span class="pre">Signal</span></code></a> class represents a signal as a (memory-mapped) numpy
+array and enhances it with a number of attributes.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>data</strong><span class="classifier">numpy array, str or file handle</span></dt><dd><p>Signal data or file name or file handle.</p>
+</dd>
+<dt><strong>sample_rate</strong><span class="classifier">int, optional</span></dt><dd><p>Desired sample rate of the signal [Hz], or ‘None’ to return the
+signal in its original rate.</p>
+</dd>
+<dt><strong>num_channels</strong><span class="classifier">int, optional</span></dt><dd><p>Reduce or expand the signal to <cite>num_channels</cite> channels, or ‘None’
+to return the signal with its original channels.</p>
+</dd>
+<dt><strong>channel</strong><span class="classifier">int, optional</span></dt><dd><p>When reducing a signal to <cite>num_channels</cite> of 1, use this channel,
+or ‘None’ to return the average across all channels.</p>
+</dd>
+<dt><strong>start</strong><span class="classifier">float, optional</span></dt><dd><p>Start position [seconds].</p>
+</dd>
+<dt><strong>stop</strong><span class="classifier">float, optional</span></dt><dd><p>Stop position [seconds].</p>
+</dd>
+<dt><strong>norm</strong><span class="classifier">bool, optional</span></dt><dd><p>Normalize the signal to maximum range of the data type.</p>
+</dd>
+<dt><strong>gain</strong><span class="classifier">float, optional</span></dt><dd><p>Adjust the gain of the signal [dB].</p>
+</dd>
+<dt><strong>dtype</strong><span class="classifier">numpy data type, optional</span></dt><dd><p>The data is returned with the given dtype. If ‘None’, it is returned
+with its original dtype, otherwise the signal gets rescaled. Integer
+dtypes use the complete value range, float dtypes the range [-1, +1].</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p><cite>sample_rate</cite> or <cite>num_channels</cite> can be used to set the desired sample rate
+and number of channels if the audio is read from file. If set to ‘None’
+the audio signal is used as is, i.e. the sample rate and number of channels
+are determined directly from the audio file.</p>
+<p>If the <cite>data</cite> is a numpy array, the <cite>sample_rate</cite> is set to the given value
+and <cite>num_channels</cite> is set to the number of columns of the array.</p>
+<p>The <cite>gain</cite> can be used to adjust the level of the signal.</p>
+<p>If both <cite>norm</cite> and <cite>gain</cite> are set, the signal is first normalized and then
+the gain is applied afterwards.</p>
+<p>If <cite>norm</cite> or <cite>gain</cite> is set, the selected part of the signal is loaded into
+memory completely, i.e. .wav files are not memory-mapped any more.</p>
+<p class="rubric">Examples</p>
+<p>Load a mono audio file:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">sig</span> <span class="o">=</span> <span class="n">Signal</span><span class="p">(</span><span class="s1">'tests/data/audio/sample.wav'</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">sig</span>
+<span class="go">Signal([-2494, -2510, ...,   655,   639], dtype=int16)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">sig</span><span class="o">.</span><span class="n">sample_rate</span>
+<span class="go">44100</span>
+</pre></div>
+</div>
+<p>Load a stereo audio file, down-mix it to mono:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">sig</span> <span class="o">=</span> <span class="n">Signal</span><span class="p">(</span><span class="s1">'tests/data/audio/stereo_sample.flac'</span><span class="p">,</span> <span class="n">num_channels</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">sig</span>
+<span class="go">Signal([ 36,  36, ..., 524, 495], dtype=int16)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">sig</span><span class="o">.</span><span class="n">num_channels</span>
+<span class="go">1</span>
+</pre></div>
+</div>
+<p>Load and re-sample an audio file:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">sig</span> <span class="o">=</span> <span class="n">Signal</span><span class="p">(</span><span class="s1">'tests/data/audio/sample.wav'</span><span class="p">,</span> <span class="n">sample_rate</span><span class="o">=</span><span class="mi">22050</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">sig</span>
+<span class="go">Signal([-2470, -2553, ...,   517,   677], dtype=int16)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">sig</span><span class="o">.</span><span class="n">sample_rate</span>
+<span class="go">22050</span>
+</pre></div>
+</div>
+<p>Load an audio file with <cite>float32</cite> data type (i.e. rescale it to [-1, 1]):</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">sig</span> <span class="o">=</span> <span class="n">Signal</span><span class="p">(</span><span class="s1">'tests/data/audio/sample.wav'</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">sig</span>
+<span class="go">Signal([-0.07611, -0.0766 , ...,  0.01999,  0.0195 ], dtype=float32)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">sig</span><span class="o">.</span><span class="n">dtype</span>
+<span class="go">dtype('float32')</span>
+</pre></div>
+</div>
+<dl class="py property">
+<dt class="sig sig-object py" id="madmom.audio.signal.Signal.num_samples">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">num_samples</span></span><a class="headerlink" href="#madmom.audio.signal.Signal.num_samples" title="Link to this definition"></a></dt>
+<dd><p>Number of samples.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="madmom.audio.signal.Signal.num_channels">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">num_channels</span></span><a class="headerlink" href="#madmom.audio.signal.Signal.num_channels" title="Link to this definition"></a></dt>
+<dd><p>Number of channels.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="madmom.audio.signal.Signal.length">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">length</span></span><a class="headerlink" href="#madmom.audio.signal.Signal.length" title="Link to this definition"></a></dt>
+<dd><p>Length of signal in seconds.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.audio.signal.Signal.write">
+<span class="sig-name descname"><span class="pre">write</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">filename</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.audio.signal.Signal.write" title="Link to this definition"></a></dt>
+<dd><p>Write the signal to disk as a .wav file.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>filename</strong><span class="classifier">str</span></dt><dd><p>Name of the file.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>filename</strong><span class="classifier">str</span></dt><dd><p>Name of the written file.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.audio.signal.Signal.energy">
+<span class="sig-name descname"><span class="pre">energy</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#madmom.audio.signal.Signal.energy" title="Link to this definition"></a></dt>
+<dd><p>Energy of signal.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.audio.signal.Signal.root_mean_square">
+<span class="sig-name descname"><span class="pre">root_mean_square</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#madmom.audio.signal.Signal.root_mean_square" title="Link to this definition"></a></dt>
+<dd><p>Root mean square of signal.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.audio.signal.Signal.rms">
+<span class="sig-name descname"><span class="pre">rms</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#madmom.audio.signal.Signal.rms" title="Link to this definition"></a></dt>
+<dd><p>Root mean square of signal.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.audio.signal.Signal.sound_pressure_level">
+<span class="sig-name descname"><span class="pre">sound_pressure_level</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#madmom.audio.signal.Signal.sound_pressure_level" title="Link to this definition"></a></dt>
+<dd><p>Sound pressure level of signal.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.audio.signal.Signal.spl">
+<span class="sig-name descname"><span class="pre">spl</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#madmom.audio.signal.Signal.spl" title="Link to this definition"></a></dt>
+<dd><p>Sound pressure level of signal.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="madmom.audio.signal.SignalProcessor">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">madmom.audio.signal.</span></span><span class="sig-name descname"><span class="pre">SignalProcessor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sample_rate</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_channels</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">start</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stop</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">norm</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gain</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dtype</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.audio.signal.SignalProcessor" title="Link to this definition"></a></dt>
+<dd><p>The <a class="reference internal" href="#madmom.audio.signal.SignalProcessor" title="madmom.audio.signal.SignalProcessor"><code class="xref py py-class docutils literal notranslate"><span class="pre">SignalProcessor</span></code></a> class is a basic signal processor.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>sample_rate</strong><span class="classifier">int, optional</span></dt><dd><p>Sample rate of the signal [Hz]; if set the signal will be re-sampled
+to that sample rate; if ‘None’ the sample rate of the audio file will
+be used.</p>
+</dd>
+<dt><strong>num_channels</strong><span class="classifier">int, optional</span></dt><dd><p>Number of channels of the signal; if set, the signal will be reduced
+to that number of channels; if ‘None’ as many channels as present in
+the audio file are returned.</p>
+</dd>
+<dt><strong>start</strong><span class="classifier">float, optional</span></dt><dd><p>Start position [seconds].</p>
+</dd>
+<dt><strong>stop</strong><span class="classifier">float, optional</span></dt><dd><p>Stop position [seconds].</p>
+</dd>
+<dt><strong>norm</strong><span class="classifier">bool, optional</span></dt><dd><p>Normalize the signal to the range [-1, +1].</p>
+</dd>
+<dt><strong>gain</strong><span class="classifier">float, optional</span></dt><dd><p>Adjust the gain of the signal [dB].</p>
+</dd>
+<dt><strong>dtype</strong><span class="classifier">numpy data type, optional</span></dt><dd><p>The data is returned with the given dtype. If ‘None’, it is returned
+with its original dtype, otherwise the signal gets rescaled. Integer
+dtypes use the complete value range, float dtypes the range [-1, +1].</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<p>Processor for loading the first two seconds of an audio file, re-sampling
+it to 22.05 kHz and down-mixing it to mono:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">proc</span> <span class="o">=</span> <span class="n">SignalProcessor</span><span class="p">(</span><span class="n">sample_rate</span><span class="o">=</span><span class="mi">22050</span><span class="p">,</span> <span class="n">num_channels</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">stop</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">sig</span> <span class="o">=</span> <span class="n">proc</span><span class="p">(</span><span class="s1">'tests/data/audio/sample.wav'</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">sig</span>
+<span class="go">Signal([-2470, -2553, ...,  -173,  -265], dtype=int16)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">sig</span><span class="o">.</span><span class="n">sample_rate</span>
+<span class="go">22050</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">sig</span><span class="o">.</span><span class="n">num_channels</span>
+<span class="go">1</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">sig</span><span class="o">.</span><span class="n">length</span>
+<span class="go">2.0</span>
+</pre></div>
+</div>
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.audio.signal.SignalProcessor.process">
+<span class="sig-name descname"><span class="pre">process</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.audio.signal.SignalProcessor.process" title="Link to this definition"></a></dt>
+<dd><p>Processes the given audio file.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>data</strong><span class="classifier">numpy array, str or file handle</span></dt><dd><p>Data to be processed.</p>
+</dd>
+<dt><strong>kwargs</strong><span class="classifier">dict, optional</span></dt><dd><p>Keyword arguments passed to <a class="reference internal" href="#madmom.audio.signal.Signal" title="madmom.audio.signal.Signal"><code class="xref py py-class docutils literal notranslate"><span class="pre">Signal</span></code></a>.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl>
+<dt><strong>signal</strong><span class="classifier"><a class="reference internal" href="#madmom.audio.signal.Signal" title="madmom.audio.signal.Signal"><code class="xref py py-class docutils literal notranslate"><span class="pre">Signal</span></code></a> instance</span></dt><dd><p><a class="reference internal" href="#madmom.audio.signal.Signal" title="madmom.audio.signal.Signal"><code class="xref py py-class docutils literal notranslate"><span class="pre">Signal</span></code></a> instance.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.audio.signal.SignalProcessor.add_arguments">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">add_arguments</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parser</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sample_rate</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mono</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">start</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stop</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">norm</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gain</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.audio.signal.SignalProcessor.add_arguments" title="Link to this definition"></a></dt>
+<dd><p>Add signal processing related arguments to an existing parser.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>parser</strong><span class="classifier">argparse parser instance</span></dt><dd><p>Existing argparse parser object.</p>
+</dd>
+<dt><strong>sample_rate</strong><span class="classifier">int, optional</span></dt><dd><p>Re-sample the signal to this sample rate [Hz].</p>
+</dd>
+<dt><strong>mono</strong><span class="classifier">bool, optional</span></dt><dd><p>Down-mix the signal to mono.</p>
+</dd>
+<dt><strong>start</strong><span class="classifier">float, optional</span></dt><dd><p>Start position [seconds].</p>
+</dd>
+<dt><strong>stop</strong><span class="classifier">float, optional</span></dt><dd><p>Stop position [seconds].</p>
+</dd>
+<dt><strong>norm</strong><span class="classifier">bool, optional</span></dt><dd><p>Normalize the signal to the range [-1, +1].</p>
+</dd>
+<dt><strong>gain</strong><span class="classifier">float, optional</span></dt><dd><p>Adjust the gain of the signal [dB].</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>argparse argument group</dt><dd><p>Signal processing argument parser group.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>Parameters are included in the group only if they are not ‘None’. To
+include <cite>start</cite> and <cite>stop</cite> arguments with a default value of ‘None’,
+i.e. do not set any start or stop time, they can be set to ‘True’.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="madmom.audio.signal.signal_frame">
+<span class="sig-prename descclassname"><span class="pre">madmom.audio.signal.</span></span><span class="sig-name descname"><span class="pre">signal_frame</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">signal</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">index</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">frame_size</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hop_size</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">origin</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pad</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.audio.signal.signal_frame" title="Link to this definition"></a></dt>
+<dd><p>This function returns frame at <cite>index</cite> of the <cite>signal</cite>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>signal</strong><span class="classifier">numpy array</span></dt><dd><p>Signal.</p>
+</dd>
+<dt><strong>index</strong><span class="classifier">int</span></dt><dd><p>Index of the frame to return.</p>
+</dd>
+<dt><strong>frame_size</strong><span class="classifier">int</span></dt><dd><p>Size of each frame in samples.</p>
+</dd>
+<dt><strong>hop_size</strong><span class="classifier">float</span></dt><dd><p>Hop size in samples between adjacent frames.</p>
+</dd>
+<dt><strong>origin</strong><span class="classifier">int</span></dt><dd><p>Location of the window center relative to the signal position.</p>
+</dd>
+<dt><strong>pad</strong><span class="classifier">int, float or str, optional</span></dt><dd><p>Pad parts of the frame not covered by the signal with this value.
+The literal ‘repeat’ can be used to indicate that the first/last value
+should be repeated.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>frame</strong><span class="classifier">numpy array</span></dt><dd><p>Requested frame of the signal.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>The reference sample of the first frame (index == 0) refers to the first
+sample of the <cite>signal</cite>, and each following frame is placed <cite>hop_size</cite>
+samples after the previous one.</p>
+<p>The window is always centered around this reference sample. Its location
+relative to the reference sample can be set with the <cite>origin</cite> parameter.
+Arbitrary integer values can be given:</p>
+<ul class="simple">
+<li><p>zero centers the window on its reference sample</p></li>
+<li><p>negative values shift the window to the right</p></li>
+<li><p>positive values shift the window to the left</p></li>
+</ul>
+<p>An <cite>origin</cite> of half the size of the <cite>frame_size</cite> results in windows located
+to the left of the reference sample, i.e. the first frame starts at the
+first sample of the signal.</p>
+<p>The part of the frame which is not covered by the signal is padded with
+zeros.</p>
+<p>This function is totally independent of the length of the signal. Thus,
+contrary to common indexing, the index ‘-1’ refers NOT to the last frame
+of the signal, but instead the frame left of the first frame is returned.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="madmom.audio.signal.FramedSignal">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">madmom.audio.signal.</span></span><span class="sig-name descname"><span class="pre">FramedSignal</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">signal</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">frame_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">2048</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hop_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">441.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fps</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">origin</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">end</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'normal'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_frames</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.audio.signal.FramedSignal" title="Link to this definition"></a></dt>
+<dd><p>The <a class="reference internal" href="#madmom.audio.signal.FramedSignal" title="madmom.audio.signal.FramedSignal"><code class="xref py py-class docutils literal notranslate"><span class="pre">FramedSignal</span></code></a> splits a <a class="reference internal" href="#madmom.audio.signal.Signal" title="madmom.audio.signal.Signal"><code class="xref py py-class docutils literal notranslate"><span class="pre">Signal</span></code></a> into frames and makes it
+iterable and indexable.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>signal</strong><span class="classifier"><a class="reference internal" href="#madmom.audio.signal.Signal" title="madmom.audio.signal.Signal"><code class="xref py py-class docutils literal notranslate"><span class="pre">Signal</span></code></a> instance</span></dt><dd><p>Signal to be split into frames.</p>
+</dd>
+<dt><strong>frame_size</strong><span class="classifier">int, optional</span></dt><dd><p>Size of one frame [samples].</p>
+</dd>
+<dt><strong>hop_size</strong><span class="classifier">float, optional</span></dt><dd><p>Progress <cite>hop_size</cite> samples between adjacent frames.</p>
+</dd>
+<dt><strong>fps</strong><span class="classifier">float, optional</span></dt><dd><p>Use given frames per second; if set, this computes and overwrites the
+given <cite>hop_size</cite> value.</p>
+</dd>
+<dt><strong>origin</strong><span class="classifier">int, optional</span></dt><dd><p>Location of the window relative to the reference sample of a frame.</p>
+</dd>
+<dt><strong>end</strong><span class="classifier">int or str, optional</span></dt><dd><p>End of signal handling (see notes below).</p>
+</dd>
+<dt><strong>num_frames</strong><span class="classifier">int, optional</span></dt><dd><p>Number of frames to return.</p>
+</dd>
+<dt><strong>kwargs</strong><span class="classifier">dict, optional</span></dt><dd><p>If no <a class="reference internal" href="#madmom.audio.signal.Signal" title="madmom.audio.signal.Signal"><code class="xref py py-class docutils literal notranslate"><span class="pre">Signal</span></code></a> instance was given, one is instantiated with
+these additional keyword arguments.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>The <a class="reference internal" href="#madmom.audio.signal.FramedSignal" title="madmom.audio.signal.FramedSignal"><code class="xref py py-class docutils literal notranslate"><span class="pre">FramedSignal</span></code></a> class is implemented as an iterator. It splits
+the given <cite>signal</cite> automatically into frames of <cite>frame_size</cite> length with
+<cite>hop_size</cite> samples (can be float, normal rounding applies) between the
+frames. The reference sample of the first frame refers to the first sample
+of the <cite>signal</cite>.</p>
+<p>The location of the window relative to the reference sample of a frame can
+be set with the <cite>origin</cite> parameter (with the same behaviour as used by
+<code class="docutils literal notranslate"><span class="pre">scipy.ndimage</span></code> filters). Arbitrary integer values can be given:</p>
+<ul class="simple">
+<li><p>zero centers the window on its reference sample,</p></li>
+<li><p>negative values shift the window to the right,</p></li>
+<li><p>positive values shift the window to the left.</p></li>
+</ul>
+<p>Additionally, it can have the following literal values:</p>
+<ul class="simple">
+<li><p>‘center’, ‘offline’: the window is centered on its reference sample,</p></li>
+<li><p>‘left’, ‘past’, ‘online’: the window is located to the left of its
+reference sample (including the reference sample),</p></li>
+<li><p>‘right’, ‘future’, ‘stream’: the window is located to the right of its
+reference sample.</p></li>
+</ul>
+<p>The <cite>end</cite> parameter is used to handle the end of signal behaviour and
+can have these values:</p>
+<ul class="simple">
+<li><p>‘normal’: stop as soon as the whole signal got covered by at least one
+frame (i.e. pad maximally one frame),</p></li>
+<li><p>‘extend’: frames are returned as long as part of the frame overlaps
+with the signal to cover the whole signal.</p></li>
+</ul>
+<p>Alternatively, <cite>num_frames</cite> can be used to retrieve a fixed number of
+frames.</p>
+<p>In order to be able to stack multiple frames obtained with different frame
+sizes, the number of frames to be returned must be independent from the set
+<cite>frame_size</cite>. It is not guaranteed that every sample of the signal is
+returned in a frame unless the <cite>origin</cite> is either ‘right’ or ‘future’.</p>
+<p>If used in online real-time mode the parameters <cite>origin</cite> and <cite>num_frames</cite>
+should be set to ‘stream’ and 1, respectively.</p>
+<p class="rubric">Examples</p>
+<p>To chop a <a class="reference internal" href="#madmom.audio.signal.Signal" title="madmom.audio.signal.Signal"><code class="xref py py-class docutils literal notranslate"><span class="pre">Signal</span></code></a> (or anything a <a class="reference internal" href="#madmom.audio.signal.Signal" title="madmom.audio.signal.Signal"><code class="xref py py-class docutils literal notranslate"><span class="pre">Signal</span></code></a> can be
+instantiated from) into overlapping frames of size 2048 with adjacent
+frames being 441 samples apart:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">sig</span> <span class="o">=</span> <span class="n">Signal</span><span class="p">(</span><span class="s1">'tests/data/audio/sample.wav'</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">sig</span>
+<span class="go">Signal([-2494, -2510, ...,   655,   639], dtype=int16)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">frames</span> <span class="o">=</span> <span class="n">FramedSignal</span><span class="p">(</span><span class="n">sig</span><span class="p">,</span> <span class="n">frame_size</span><span class="o">=</span><span class="mi">2048</span><span class="p">,</span> <span class="n">hop_size</span><span class="o">=</span><span class="mi">441</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">frames</span>
+<span class="go">&lt;madmom.audio.signal.FramedSignal object at 0x...&gt;</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">frames</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+<span class="go">Signal([    0,     0, ..., -4666, -4589], dtype=int16)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">frames</span><span class="p">[</span><span class="mi">10</span><span class="p">]</span>
+<span class="go">Signal([-6156, -5645, ...,  -253,   671], dtype=int16)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">frames</span><span class="o">.</span><span class="n">fps</span>
+<span class="go">100.0</span>
+</pre></div>
+</div>
+<p>Instead of passing a <a class="reference internal" href="#madmom.audio.signal.Signal" title="madmom.audio.signal.Signal"><code class="xref py py-class docutils literal notranslate"><span class="pre">Signal</span></code></a> instance as the first argument,
+anything a <a class="reference internal" href="#madmom.audio.signal.Signal" title="madmom.audio.signal.Signal"><code class="xref py py-class docutils literal notranslate"><span class="pre">Signal</span></code></a> can be instantiated from (e.g. a file name) can
+be used. We can also set the frames per second (<cite>fps</cite>) instead, they get
+converted to <cite>hop_size</cite> based on the <cite>sample_rate</cite> of the signal:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">frames</span> <span class="o">=</span> <span class="n">FramedSignal</span><span class="p">(</span><span class="s1">'tests/data/audio/sample.wav'</span><span class="p">,</span> <span class="n">fps</span><span class="o">=</span><span class="mi">100</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">frames</span>
+<span class="go">&lt;madmom.audio.signal.FramedSignal object at 0x...&gt;</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">frames</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+<span class="go">Signal([    0,     0, ..., -4666, -4589], dtype=int16)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">frames</span><span class="o">.</span><span class="n">frame_size</span><span class="p">,</span> <span class="n">frames</span><span class="o">.</span><span class="n">hop_size</span>
+<span class="go">(2048, 441.0)</span>
+</pre></div>
+</div>
+<p>When trying to access an out of range frame, an IndexError is raised. Thus
+the FramedSignal can be used the same way as a numpy array or any other
+iterable.</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">frames</span> <span class="o">=</span> <span class="n">FramedSignal</span><span class="p">(</span><span class="s1">'tests/data/audio/sample.wav'</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">frames</span><span class="o">.</span><span class="n">num_frames</span>
+<span class="go">281</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">frames</span><span class="p">[</span><span class="mi">281</span><span class="p">]</span>
+<span class="gt">Traceback (most recent call last):</span>
+<span class="gr">IndexError</span>: <span class="n">end of signal reached</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">frames</span><span class="o">.</span><span class="n">shape</span>
+<span class="go">(281, 2048)</span>
+</pre></div>
+</div>
+<p>Slices are FramedSignals itself:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">frames</span><span class="p">[:</span><span class="mi">4</span><span class="p">]</span>
+<span class="go">&lt;madmom.audio.signal.FramedSignal object at 0x...&gt;</span>
+</pre></div>
+</div>
+<p>To obtain a numpy array from a FramedSignal, simply use np.array() on the
+full FramedSignal or a slice of it. Please note, that this requires a full
+memory copy.</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">frames</span><span class="p">[</span><span class="mi">2</span><span class="p">:</span><span class="mi">4</span><span class="p">])</span>
+<span class="go">array([[    0,     0, ..., -5316, -5405],</span>
+<span class="go">       [ 2215,  2281, ...,   561,   653]], dtype=int16)</span>
+</pre></div>
+</div>
+<dl class="py property">
+<dt class="sig sig-object py" id="madmom.audio.signal.FramedSignal.frame_rate">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">frame_rate</span></span><a class="headerlink" href="#madmom.audio.signal.FramedSignal.frame_rate" title="Link to this definition"></a></dt>
+<dd><p>Frame rate (same as fps).</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="madmom.audio.signal.FramedSignal.fps">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">fps</span></span><a class="headerlink" href="#madmom.audio.signal.FramedSignal.fps" title="Link to this definition"></a></dt>
+<dd><p>Frames per second.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="madmom.audio.signal.FramedSignal.overlap_factor">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">overlap_factor</span></span><a class="headerlink" href="#madmom.audio.signal.FramedSignal.overlap_factor" title="Link to this definition"></a></dt>
+<dd><p>Overlapping factor of two adjacent frames.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="madmom.audio.signal.FramedSignal.shape">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">shape</span></span><a class="headerlink" href="#madmom.audio.signal.FramedSignal.shape" title="Link to this definition"></a></dt>
+<dd><p>Shape of the FramedSignal (num_frames, frame_size[, num_channels]).</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="madmom.audio.signal.FramedSignal.ndim">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">ndim</span></span><a class="headerlink" href="#madmom.audio.signal.FramedSignal.ndim" title="Link to this definition"></a></dt>
+<dd><p>Dimensionality of the FramedSignal.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.audio.signal.FramedSignal.energy">
+<span class="sig-name descname"><span class="pre">energy</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#madmom.audio.signal.FramedSignal.energy" title="Link to this definition"></a></dt>
+<dd><p>Energy of the individual frames.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.audio.signal.FramedSignal.root_mean_square">
+<span class="sig-name descname"><span class="pre">root_mean_square</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#madmom.audio.signal.FramedSignal.root_mean_square" title="Link to this definition"></a></dt>
+<dd><p>Root mean square of the individual frames.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.audio.signal.FramedSignal.rms">
+<span class="sig-name descname"><span class="pre">rms</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#madmom.audio.signal.FramedSignal.rms" title="Link to this definition"></a></dt>
+<dd><p>Root mean square of the individual frames.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.audio.signal.FramedSignal.sound_pressure_level">
+<span class="sig-name descname"><span class="pre">sound_pressure_level</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#madmom.audio.signal.FramedSignal.sound_pressure_level" title="Link to this definition"></a></dt>
+<dd><p>Sound pressure level of the individual frames.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.audio.signal.FramedSignal.spl">
+<span class="sig-name descname"><span class="pre">spl</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#madmom.audio.signal.FramedSignal.spl" title="Link to this definition"></a></dt>
+<dd><p>Sound pressure level of the individual frames.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="madmom.audio.signal.FramedSignalProcessor">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">madmom.audio.signal.</span></span><span class="sig-name descname"><span class="pre">FramedSignalProcessor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">frame_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">2048</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hop_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">441.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fps</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">origin</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">end</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'normal'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_frames</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.audio.signal.FramedSignalProcessor" title="Link to this definition"></a></dt>
+<dd><p>Slice a Signal into frames.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>frame_size</strong><span class="classifier">int, optional</span></dt><dd><p>Size of one frame [samples].</p>
+</dd>
+<dt><strong>hop_size</strong><span class="classifier">float, optional</span></dt><dd><p>Progress <cite>hop_size</cite> samples between adjacent frames.</p>
+</dd>
+<dt><strong>fps</strong><span class="classifier">float, optional</span></dt><dd><p>Use given frames per second; if set, this computes and overwrites the
+given <cite>hop_size</cite> value.</p>
+</dd>
+<dt><strong>origin</strong><span class="classifier">int, optional</span></dt><dd><p>Location of the window relative to the reference sample of a frame.</p>
+</dd>
+<dt><strong>end</strong><span class="classifier">int or str, optional</span></dt><dd><p>End of signal handling (see <a class="reference internal" href="#madmom.audio.signal.FramedSignal" title="madmom.audio.signal.FramedSignal"><code class="xref py py-class docutils literal notranslate"><span class="pre">FramedSignal</span></code></a>).</p>
+</dd>
+<dt><strong>num_frames</strong><span class="classifier">int, optional</span></dt><dd><p>Number of frames to return.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>When operating on live audio signals, <cite>origin</cite> must be set to ‘stream’ in
+order to retrieve always the last <cite>frame_size</cite> samples.</p>
+<p class="rubric">Examples</p>
+<p>Processor for chopping a <a class="reference internal" href="#madmom.audio.signal.Signal" title="madmom.audio.signal.Signal"><code class="xref py py-class docutils literal notranslate"><span class="pre">Signal</span></code></a> (or anything a <a class="reference internal" href="#madmom.audio.signal.Signal" title="madmom.audio.signal.Signal"><code class="xref py py-class docutils literal notranslate"><span class="pre">Signal</span></code></a> can
+be instantiated from) into overlapping frames of size 2048, and a frame
+rate of 100 frames per second:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">proc</span> <span class="o">=</span> <span class="n">FramedSignalProcessor</span><span class="p">(</span><span class="n">frame_size</span><span class="o">=</span><span class="mi">2048</span><span class="p">,</span> <span class="n">fps</span><span class="o">=</span><span class="mi">100</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">frames</span> <span class="o">=</span> <span class="n">proc</span><span class="p">(</span><span class="s1">'tests/data/audio/sample.wav'</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">frames</span>
+<span class="go">&lt;madmom.audio.signal.FramedSignal object at 0x...&gt;</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">frames</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+<span class="go">Signal([    0,     0, ..., -4666, -4589], dtype=int16)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">frames</span><span class="p">[</span><span class="mi">10</span><span class="p">]</span>
+<span class="go">Signal([-6156, -5645, ...,  -253,   671], dtype=int16)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">frames</span><span class="o">.</span><span class="n">hop_size</span>
+<span class="go">441.0</span>
+</pre></div>
+</div>
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.audio.signal.FramedSignalProcessor.process">
+<span class="sig-name descname"><span class="pre">process</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.audio.signal.FramedSignalProcessor.process" title="Link to this definition"></a></dt>
+<dd><p>Slice the signal into (overlapping) frames.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>data</strong><span class="classifier"><a class="reference internal" href="#madmom.audio.signal.Signal" title="madmom.audio.signal.Signal"><code class="xref py py-class docutils literal notranslate"><span class="pre">Signal</span></code></a> instance</span></dt><dd><p>Signal to be sliced into frames.</p>
+</dd>
+<dt><strong>kwargs</strong><span class="classifier">dict, optional</span></dt><dd><p>Keyword arguments passed to <a class="reference internal" href="#madmom.audio.signal.FramedSignal" title="madmom.audio.signal.FramedSignal"><code class="xref py py-class docutils literal notranslate"><span class="pre">FramedSignal</span></code></a>.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl>
+<dt><strong>frames</strong><span class="classifier"><a class="reference internal" href="#madmom.audio.signal.FramedSignal" title="madmom.audio.signal.FramedSignal"><code class="xref py py-class docutils literal notranslate"><span class="pre">FramedSignal</span></code></a> instance</span></dt><dd><p>FramedSignal instance</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.audio.signal.FramedSignalProcessor.add_arguments">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">add_arguments</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parser</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">frame_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">2048</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fps</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">online</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.audio.signal.FramedSignalProcessor.add_arguments" title="Link to this definition"></a></dt>
+<dd><p>Add signal framing related arguments to an existing parser.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>parser</strong><span class="classifier">argparse parser instance</span></dt><dd><p>Existing argparse parser object.</p>
+</dd>
+<dt><strong>frame_size</strong><span class="classifier">int, optional</span></dt><dd><p>Size of one frame in samples.</p>
+</dd>
+<dt><strong>fps</strong><span class="classifier">float, optional</span></dt><dd><p>Frames per second.</p>
+</dd>
+<dt><strong>online</strong><span class="classifier">bool, optional</span></dt><dd><p>Online mode (use only past signal information, i.e. align the
+window to the left of the reference sample).</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>argparse argument group</dt><dd><p>Signal framing argument parser group.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>Parameters are included in the group only if they are not ‘None’.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="madmom.audio.signal.Stream">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">madmom.audio.signal.</span></span><span class="sig-name descname"><span class="pre">Stream</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sample_rate</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_channels</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dtype</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;class</span> <span class="pre">'numpy.float32'&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">frame_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">2048</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hop_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">441.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fps</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stream_input_device</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">**kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.audio.signal.Stream" title="Link to this definition"></a></dt>
+<dd><p>A Stream handles live (i.e. online, real-time) audio input via PyAudio.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>sample_rate</strong><span class="classifier">int</span></dt><dd><p>Sample rate of the signal.</p>
+</dd>
+<dt><strong>num_channels</strong><span class="classifier">int, optional</span></dt><dd><p>Number of channels.</p>
+</dd>
+<dt><strong>dtype</strong><span class="classifier">numpy dtype, optional</span></dt><dd><p>Data type for the signal. Integer samples use the full dtype range,
+with clipping and rounding to the nearest even integer.</p>
+</dd>
+<dt><strong>frame_size</strong><span class="classifier">int, optional</span></dt><dd><p>Size of one frame [samples].</p>
+</dd>
+<dt><strong>hop_size</strong><span class="classifier">int, optional</span></dt><dd><p>Progress <cite>hop_size</cite> samples between adjacent frames.</p>
+</dd>
+<dt><strong>fps</strong><span class="classifier">float, optional</span></dt><dd><p>Use given frames per second; if set, this computes and overwrites the
+given <cite>hop_size</cite> value (the resulting <cite>hop_size</cite> must be an integer).</p>
+</dd>
+<dt><strong>stream_input_device</strong><span class="classifier">int, optional</span></dt><dd><p>PyAudio device index of the desired input device.</p>
+</dd>
+<dt><strong>queue_size</strong><span class="classifier">int</span></dt><dd><p>Size of the FIFO (first in first out) queue. If the queue is full and
+new audio samples arrive, the oldest item in the queue will be dropped.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>Stream is implemented as an iterable which blocks until enough new data is
+available.</p>
+<dl class="py property">
+<dt class="sig sig-object py" id="madmom.audio.signal.Stream.shape">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">shape</span></span><a class="headerlink" href="#madmom.audio.signal.Stream.shape" title="Link to this definition"></a></dt>
+<dd><p>Shape of the Stream (None, frame_size[, num_channels]).</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../audio.html" class="btn btn-neutral float-left" title="madmom.audio" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="filters.html" class="btn btn-neutral float-right" title="madmom.audio.filters" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2015, madmom development team.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

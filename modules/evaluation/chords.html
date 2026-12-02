@@ -1,0 +1,881 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>madmom.evaluation.chords &mdash; madmom-plus 0.17.0.dev1 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=be04d461"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="madmom.evaluation.key" href="key.html" />
+    <link rel="prev" title="madmom.evaluation.beats" href="beats.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            madmom-plus
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../compatibility.html">Compatibility and source credits</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../native.html">Native online beat core</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../online-processing.html">Downbeat tracking options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../usage.html">Usage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../tutorial.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../development.html">Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../citation.html">Citation</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API Reference</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../audio.html">madmom.audio</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../features.html">madmom.features</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../io.html">madmom.io</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ml.html">madmom.ml</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../utils.html">madmom.utils</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../processors.html">madmom.processors</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../evaluation.html">madmom.evaluation</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../evaluation.html#madmom.evaluation.find_closest_matches"><code class="docutils literal notranslate"><span class="pre">find_closest_matches()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../evaluation.html#madmom.evaluation.calc_errors"><code class="docutils literal notranslate"><span class="pre">calc_errors()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../evaluation.html#madmom.evaluation.calc_absolute_errors"><code class="docutils literal notranslate"><span class="pre">calc_absolute_errors()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../evaluation.html#madmom.evaluation.calc_relative_errors"><code class="docutils literal notranslate"><span class="pre">calc_relative_errors()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../evaluation.html#madmom.evaluation.EvaluationMixin"><code class="docutils literal notranslate"><span class="pre">EvaluationMixin</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../evaluation.html#madmom.evaluation.SimpleEvaluation"><code class="docutils literal notranslate"><span class="pre">SimpleEvaluation</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../evaluation.html#madmom.evaluation.Evaluation"><code class="docutils literal notranslate"><span class="pre">Evaluation</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../evaluation.html#madmom.evaluation.MultiClassEvaluation"><code class="docutils literal notranslate"><span class="pre">MultiClassEvaluation</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../evaluation.html#madmom.evaluation.SumEvaluation"><code class="docutils literal notranslate"><span class="pre">SumEvaluation</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../evaluation.html#madmom.evaluation.MeanEvaluation"><code class="docutils literal notranslate"><span class="pre">MeanEvaluation</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../evaluation.html#madmom.evaluation.tostring"><code class="docutils literal notranslate"><span class="pre">tostring()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../evaluation.html#madmom.evaluation.tocsv"><code class="docutils literal notranslate"><span class="pre">tocsv()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../evaluation.html#madmom.evaluation.totex"><code class="docutils literal notranslate"><span class="pre">totex()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../evaluation.html#madmom.evaluation.evaluation_io"><code class="docutils literal notranslate"><span class="pre">evaluation_io()</span></code></a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../evaluation.html#submodules">Submodules</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="beats.html">madmom.evaluation.beats</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">madmom.evaluation.chords</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#notes">Notes</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#references">References</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.evaluation.chords.encode"><code class="docutils literal notranslate"><span class="pre">encode()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.evaluation.chords.chords"><code class="docutils literal notranslate"><span class="pre">chords()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.evaluation.chords.chord"><code class="docutils literal notranslate"><span class="pre">chord()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.evaluation.chords.modify"><code class="docutils literal notranslate"><span class="pre">modify()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.evaluation.chords.pitch"><code class="docutils literal notranslate"><span class="pre">pitch()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.evaluation.chords.interval"><code class="docutils literal notranslate"><span class="pre">interval()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.evaluation.chords.interval_list"><code class="docutils literal notranslate"><span class="pre">interval_list()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.evaluation.chords.chord_intervals"><code class="docutils literal notranslate"><span class="pre">chord_intervals()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.evaluation.chords.merge_chords"><code class="docutils literal notranslate"><span class="pre">merge_chords()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.evaluation.chords.evaluation_pairs"><code class="docutils literal notranslate"><span class="pre">evaluation_pairs()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.evaluation.chords.score_root"><code class="docutils literal notranslate"><span class="pre">score_root()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.evaluation.chords.score_exact"><code class="docutils literal notranslate"><span class="pre">score_exact()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.evaluation.chords.reduce_to_triads"><code class="docutils literal notranslate"><span class="pre">reduce_to_triads()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.evaluation.chords.reduce_to_tetrads"><code class="docutils literal notranslate"><span class="pre">reduce_to_tetrads()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.evaluation.chords.select_majmin"><code class="docutils literal notranslate"><span class="pre">select_majmin()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.evaluation.chords.select_sevenths"><code class="docutils literal notranslate"><span class="pre">select_sevenths()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.evaluation.chords.adjust"><code class="docutils literal notranslate"><span class="pre">adjust()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.evaluation.chords.segmentation"><code class="docutils literal notranslate"><span class="pre">segmentation()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.evaluation.chords.ChordEvaluation"><code class="docutils literal notranslate"><span class="pre">ChordEvaluation</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.evaluation.chords.ChordSumEvaluation"><code class="docutils literal notranslate"><span class="pre">ChordSumEvaluation</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.evaluation.chords.ChordMeanEvaluation"><code class="docutils literal notranslate"><span class="pre">ChordMeanEvaluation</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.evaluation.chords.add_parser"><code class="docutils literal notranslate"><span class="pre">add_parser()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="key.html">madmom.evaluation.key</a></li>
+<li class="toctree-l3"><a class="reference internal" href="notes.html">madmom.evaluation.notes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="onsets.html">madmom.evaluation.onsets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tempo.html">madmom.evaluation.tempo</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">madmom-plus</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../evaluation.html">madmom.evaluation</a></li>
+      <li class="breadcrumb-item active">madmom.evaluation.chords</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/modules/evaluation/chords.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-madmom.evaluation.chords">
+<span id="madmom-evaluation-chords"></span><h1>madmom.evaluation.chords<a class="headerlink" href="#module-madmom.evaluation.chords" title="Link to this heading"></a></h1>
+<p>This module contains chord evaluation functionality.</p>
+<p>It provides the evaluation measures used for the MIREX ACE task, and
+tries to follow <a class="reference internal" href="#raff97c8dd6dc-1" id="id1">[1]</a> and <a class="reference internal" href="#raff97c8dd6dc-2" id="id2">[2]</a> as closely as possible.</p>
+<section id="notes">
+<h2>Notes<a class="headerlink" href="#notes" title="Link to this heading"></a></h2>
+<p>This implementation tries to follow the references and their implementation
+(e.g., <a class="reference external" href="https://github.com/jpauwels/MusOOEvaluator">https://github.com/jpauwels/MusOOEvaluator</a> for <a class="reference internal" href="#raff97c8dd6dc-2" id="id3">[2]</a>). However, there
+are some known (and possibly some unknown) differences. If you find one not
+listed in the following, please file an issue:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>Detected chord segments are adjusted to fit the length of the annotations.
+In particular, this means that, if necessary, filler segments of ‘no chord’
+are added at beginnings and ends. This can result in different segmentation
+scores compared to the original implementation.</p></li>
+</ul>
+</div></blockquote>
+</section>
+<section id="references">
+<h2>References<a class="headerlink" href="#references" title="Link to this heading"></a></h2>
+<div role="list" class="citation-list">
+<div class="citation" id="raff97c8dd6dc-1" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id1">1</a><span class="fn-bracket">]</span></span>
+<p>Christopher Harte, “Towards Automatic Extraction of Harmony Information
+from Music Signals.” Dissertation,
+Department for Electronic Engineering, Queen Mary University of London,
+2010.</p>
+</div>
+<div class="citation" id="raff97c8dd6dc-2" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id2">1</a>,<a role="doc-backlink" href="#id3">2</a>)</span>
+<p>Johan Pauwels and Geoffroy Peeters.
+“Evaluating Automatically Estimated Chord Sequences.”
+In Proceedings of ICASSP 2013, Vancouver, Canada, 2013.</p>
+</div>
+</div>
+</section>
+<dl class="py function">
+<dt class="sig sig-object py" id="madmom.evaluation.chords.encode">
+<span class="sig-prename descclassname"><span class="pre">madmom.evaluation.chords.</span></span><span class="sig-name descname"><span class="pre">encode</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">chord_labels</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.evaluation.chords.encode" title="Link to this definition"></a></dt>
+<dd><p>Encodes chord labels to numeric interval representations.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>chord_labels</strong><span class="classifier">numpy structured array</span></dt><dd><p>Chord segments in <cite>madmom.io.SEGMENT_DTYPE</cite> format</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>encoded_chords</strong><span class="classifier">numpy structured array</span></dt><dd><p>Chords in <cite>CHORD_ANN_DTYPE</cite> format</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="madmom.evaluation.chords.chords">
+<span class="sig-prename descclassname"><span class="pre">madmom.evaluation.chords.</span></span><span class="sig-name descname"><span class="pre">chords</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">labels</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.evaluation.chords.chords" title="Link to this definition"></a></dt>
+<dd><p>Transform a list of chord labels into an array of internal numeric
+representations.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>labels</strong><span class="classifier">list</span></dt><dd><p>List of chord labels (str).</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>chords</strong><span class="classifier">numpy.array</span></dt><dd><p>Structured array with columns ‘root’, ‘bass’, and ‘intervals’,
+containing a numeric representation of chords (<cite>CHORD_DTYPE</cite>).</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="madmom.evaluation.chords.chord">
+<span class="sig-prename descclassname"><span class="pre">madmom.evaluation.chords.</span></span><span class="sig-name descname"><span class="pre">chord</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">label</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.evaluation.chords.chord" title="Link to this definition"></a></dt>
+<dd><p>Transform a chord label into the internal numeric representation of
+(root, bass, intervals array) as defined by <cite>CHORD_DTYPE</cite>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>label</strong><span class="classifier">str</span></dt><dd><p>Chord label.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>chord</strong><span class="classifier">tuple</span></dt><dd><p>Numeric representation of the chord: (root, bass, intervals array).</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="madmom.evaluation.chords.modify">
+<span class="sig-prename descclassname"><span class="pre">madmom.evaluation.chords.</span></span><span class="sig-name descname"><span class="pre">modify</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">base_pitch</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">modifier</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.evaluation.chords.modify" title="Link to this definition"></a></dt>
+<dd><p>Modify a pitch class in integer representation by a given modifier string.</p>
+<p>A modifier string can be any sequence of ‘b’ (one semitone down)
+and ‘#’ (one semitone up).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>base_pitch</strong><span class="classifier">int</span></dt><dd><p>Pitch class as integer.</p>
+</dd>
+<dt><strong>modifier</strong><span class="classifier">str</span></dt><dd><p>String of modifiers (‘b’ or ‘#’).</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>modified_pitch</strong><span class="classifier">int</span></dt><dd><p>Modified root note.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="madmom.evaluation.chords.pitch">
+<span class="sig-prename descclassname"><span class="pre">madmom.evaluation.chords.</span></span><span class="sig-name descname"><span class="pre">pitch</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pitch_str</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.evaluation.chords.pitch" title="Link to this definition"></a></dt>
+<dd><p>Convert a string representation of a pitch class (consisting of root
+note and modifiers) to an integer representation.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>pitch_str</strong><span class="classifier">str</span></dt><dd><p>String representation of a pitch class.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>pitch</strong><span class="classifier">int</span></dt><dd><p>Integer representation of a pitch class.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="madmom.evaluation.chords.interval">
+<span class="sig-prename descclassname"><span class="pre">madmom.evaluation.chords.</span></span><span class="sig-name descname"><span class="pre">interval</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">interval_str</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.evaluation.chords.interval" title="Link to this definition"></a></dt>
+<dd><p>Convert a string representation of a musical interval into a pitch class
+(e.g. a minor seventh ‘b7’ into 10, because it is 10 semitones above its
+base note).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>interval_str</strong><span class="classifier">str</span></dt><dd><p>Musical interval.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>pitch_class</strong><span class="classifier">int</span></dt><dd><p>Number of semitones to base note of interval.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="madmom.evaluation.chords.interval_list">
+<span class="sig-prename descclassname"><span class="pre">madmom.evaluation.chords.</span></span><span class="sig-name descname"><span class="pre">interval_list</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">intervals_str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">given_pitch_classes</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.evaluation.chords.interval_list" title="Link to this definition"></a></dt>
+<dd><p>Convert a list of intervals given as string to a binary pitch class
+representation. For example, ‘b3, 5’ would become
+[0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0].</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>intervals_str</strong><span class="classifier">str</span></dt><dd><p>List of intervals as comma-separated string (e.g. ‘b3, 5’).</p>
+</dd>
+<dt><strong>given_pitch_classes</strong><span class="classifier">None or numpy array</span></dt><dd><p>If None, start with empty pitch class array, if numpy array of length
+12, this array will be modified.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>pitch_classes</strong><span class="classifier">numpy array</span></dt><dd><p>Binary pitch class representation of intervals.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="madmom.evaluation.chords.chord_intervals">
+<span class="sig-prename descclassname"><span class="pre">madmom.evaluation.chords.</span></span><span class="sig-name descname"><span class="pre">chord_intervals</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">quality_str</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.evaluation.chords.chord_intervals" title="Link to this definition"></a></dt>
+<dd><p>Convert a chord quality string to a pitch class representation. For
+example, ‘maj’ becomes [1, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0].</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>quality_str</strong><span class="classifier">str</span></dt><dd><p>String defining the chord quality.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>pitch_classes</strong><span class="classifier">numpy array</span></dt><dd><p>Binary pitch class representation of chord quality.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="madmom.evaluation.chords.merge_chords">
+<span class="sig-prename descclassname"><span class="pre">madmom.evaluation.chords.</span></span><span class="sig-name descname"><span class="pre">merge_chords</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">chords</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.evaluation.chords.merge_chords" title="Link to this definition"></a></dt>
+<dd><p>Merge consecutive chord annotations if they represent the same chord.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>chords</strong><span class="classifier">numpy structured arrray</span></dt><dd><p>Chord annotations to be merged, in <cite>CHORD_ANN_DTYPE</cite> format.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>merged_chords</strong><span class="classifier">numpy structured array</span></dt><dd><p>Merged chord annotations, in <cite>CHORD_ANN_DTYPE</cite> format.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="madmom.evaluation.chords.evaluation_pairs">
+<span class="sig-prename descclassname"><span class="pre">madmom.evaluation.chords.</span></span><span class="sig-name descname"><span class="pre">evaluation_pairs</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">det_chords</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ann_chords</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.evaluation.chords.evaluation_pairs" title="Link to this definition"></a></dt>
+<dd><p>Match detected with annotated chords and create paired label segments
+for evaluation.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>det_chords</strong><span class="classifier">numpy structured array</span></dt><dd><p>Chord detections with ‘start’ and ‘end’ fields.</p>
+</dd>
+<dt><strong>ann_chords</strong><span class="classifier">numpy structured array</span></dt><dd><p>Chord annotations with ‘start’ and ‘end’ fields.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>annotations</strong><span class="classifier">numpy structured array</span></dt><dd><p>Annotated chords of evaluation segments.</p>
+</dd>
+<dt><strong>detections</strong><span class="classifier">numpy structured array</span></dt><dd><p>Detected chords of evaluation segments.</p>
+</dd>
+<dt><strong>durations</strong><span class="classifier">numpy array</span></dt><dd><p>Durations of evaluation segments.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="madmom.evaluation.chords.score_root">
+<span class="sig-prename descclassname"><span class="pre">madmom.evaluation.chords.</span></span><span class="sig-name descname"><span class="pre">score_root</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">det_chords</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ann_chords</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.evaluation.chords.score_root" title="Link to this definition"></a></dt>
+<dd><p>Score similarity of chords based on only the root, i.e. returns a score of
+1 if roots match, 0 otherwise.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>det_chords</strong><span class="classifier">numpy structured array</span></dt><dd><p>Detected chords.</p>
+</dd>
+<dt><strong>ann_chords</strong><span class="classifier">numpy structured array</span></dt><dd><p>Annotated chords.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>scores</strong><span class="classifier">numpy array</span></dt><dd><p>Similarity score for each chord.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="madmom.evaluation.chords.score_exact">
+<span class="sig-prename descclassname"><span class="pre">madmom.evaluation.chords.</span></span><span class="sig-name descname"><span class="pre">score_exact</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">det_chords</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ann_chords</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.evaluation.chords.score_exact" title="Link to this definition"></a></dt>
+<dd><p>Score similarity of chords. Returns 1 if all chord information (root,
+bass, and intervals) match exactly.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>det_chords</strong><span class="classifier">numpy structured array</span></dt><dd><p>Detected chords.</p>
+</dd>
+<dt><strong>ann_chords</strong><span class="classifier">numpy structured array</span></dt><dd><p>Annotated chords.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>scores</strong><span class="classifier">numpy array</span></dt><dd><p>Similarity score for each chord.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="madmom.evaluation.chords.reduce_to_triads">
+<span class="sig-prename descclassname"><span class="pre">madmom.evaluation.chords.</span></span><span class="sig-name descname"><span class="pre">reduce_to_triads</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">chords</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">keep_bass</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.evaluation.chords.reduce_to_triads" title="Link to this definition"></a></dt>
+<dd><p>Reduce chords to triads.</p>
+<p>The function follows the reduction rules implemented in <a class="reference internal" href="#r6a89f92bf0c6-1" id="id4">[1]</a>. If a chord
+chord does not contain a third, major second or fourth, it is reduced to
+a power chord. If it does not contain neither a third nor a fifth, it is
+reduced to a single note “chord”.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>chords</strong><span class="classifier">numpy structured array</span></dt><dd><p>Chords to be reduced.</p>
+</dd>
+<dt><strong>keep_bass</strong><span class="classifier">bool</span></dt><dd><p>Indicates whether to keep the bass note or set it to 0.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>reduced_chords</strong><span class="classifier">numpy structured array</span></dt><dd><p>Chords reduced to triads.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">References</p>
+<div role="list" class="citation-list">
+<div class="citation" id="r6a89f92bf0c6-1" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id4">1</a><span class="fn-bracket">]</span></span>
+<p>Johan Pauwels and Geoffroy Peeters.
+“Evaluating Automatically Estimated Chord Sequences.”
+In Proceedings of ICASSP 2013, Vancouver, Canada, 2013.</p>
+</div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="madmom.evaluation.chords.reduce_to_tetrads">
+<span class="sig-prename descclassname"><span class="pre">madmom.evaluation.chords.</span></span><span class="sig-name descname"><span class="pre">reduce_to_tetrads</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">chords</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">keep_bass</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.evaluation.chords.reduce_to_tetrads" title="Link to this definition"></a></dt>
+<dd><p>Reduce chords to tetrads.</p>
+<p>The function follows the reduction rules implemented in <a class="reference internal" href="#rc27110bf70e2-1" id="id6">[1]</a>. If a chord
+does not contain a third, major second or fourth, it is reduced to a power
+chord. If it does not contain neither a third nor a fifth, it is reduced
+to a single note “chord”.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>chords</strong><span class="classifier">numpy structured array</span></dt><dd><p>Chords to be reduced.</p>
+</dd>
+<dt><strong>keep_bass</strong><span class="classifier">bool</span></dt><dd><p>Indicates whether to keep the bass note or set it to 0.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>reduced_chords</strong><span class="classifier">numpy structured array</span></dt><dd><p>Chords reduced to tetrads.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">References</p>
+<div role="list" class="citation-list">
+<div class="citation" id="rc27110bf70e2-1" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id6">1</a><span class="fn-bracket">]</span></span>
+<p>Johan Pauwels and Geoffroy Peeters.
+“Evaluating Automatically Estimated Chord Sequences.”
+In Proceedings of ICASSP 2013, Vancouver, Canada, 2013.</p>
+</div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="madmom.evaluation.chords.select_majmin">
+<span class="sig-prename descclassname"><span class="pre">madmom.evaluation.chords.</span></span><span class="sig-name descname"><span class="pre">select_majmin</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">chords</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.evaluation.chords.select_majmin" title="Link to this definition"></a></dt>
+<dd><p>Compute a mask that selects all major, minor, and
+“no chords” with a 1, and all other chords with a 0.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>chords</strong><span class="classifier">numpy structured array</span></dt><dd><p>Chords to compute the mask for.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>mask</strong><span class="classifier">numpy array (boolean)</span></dt><dd><p>Selection mask for major, minor, and “no chords”.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="madmom.evaluation.chords.select_sevenths">
+<span class="sig-prename descclassname"><span class="pre">madmom.evaluation.chords.</span></span><span class="sig-name descname"><span class="pre">select_sevenths</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">chords</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.evaluation.chords.select_sevenths" title="Link to this definition"></a></dt>
+<dd><p>Compute a mask that selects all major, minor, seventh, and
+“no chords” with a 1, and all other chords with a 0.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>chords</strong><span class="classifier">numpy structured array</span></dt><dd><p>Chords to compute the mask for.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>mask</strong><span class="classifier">numpy array (boolean)</span></dt><dd><p>Selection mask for major, minor, seventh, and “no chords”.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="madmom.evaluation.chords.adjust">
+<span class="sig-prename descclassname"><span class="pre">madmom.evaluation.chords.</span></span><span class="sig-name descname"><span class="pre">adjust</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">det_chords</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ann_chords</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.evaluation.chords.adjust" title="Link to this definition"></a></dt>
+<dd><p>Adjust the length of detected chord segments to the annotation
+length.</p>
+<p>Discard detected chords that start after the annotation ended,
+and shorten the last detection to fit the last annotation;
+discared detected chords that end before the annotation begins,
+and shorten the first detection to match the first annotation.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>det_chords</strong><span class="classifier">numpy structured array</span></dt><dd><p>Detected chord segments.</p>
+</dd>
+<dt><strong>ann_chords</strong><span class="classifier">numpy structured array</span></dt><dd><p>Annotated chord segments.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>det_chords</strong><span class="classifier">numpy structured array</span></dt><dd><p>Adjusted detected chord segments.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="madmom.evaluation.chords.segmentation">
+<span class="sig-prename descclassname"><span class="pre">madmom.evaluation.chords.</span></span><span class="sig-name descname"><span class="pre">segmentation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ann_starts</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ann_ends</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">det_starts</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">det_ends</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.evaluation.chords.segmentation" title="Link to this definition"></a></dt>
+<dd><p>Compute the normalized Hamming divergence between chord
+segmentations as defined in <a class="reference internal" href="#rf9e0ee66aaa1-1" id="id8">[1]</a> (Eqs. 8.37 and 8.38).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>ann_starts</strong><span class="classifier">list or numpy array</span></dt><dd><p>Start times of annotated chord segments.</p>
+</dd>
+<dt><strong>ann_ends</strong><span class="classifier">list or numpy array</span></dt><dd><p>End times of annotated chord segments.</p>
+</dd>
+<dt><strong>det_starts</strong><span class="classifier">list or numpy array</span></dt><dd><p>Start times of detected chord segments.</p>
+</dd>
+<dt><strong>det_ends</strong><span class="classifier">list or numpy array</span></dt><dd><p>End times of detected chord segments.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>distance</strong><span class="classifier">float</span></dt><dd><p>Normalised Hamming divergence between annotated and
+detected chord segments.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">References</p>
+<div role="list" class="citation-list">
+<div class="citation" id="rf9e0ee66aaa1-1" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id8">1</a><span class="fn-bracket">]</span></span>
+<p>Christopher Harte, “Towards Automatic Extraction of Harmony
+Information from Music Signals.” Dissertation,
+Department for Electronic Engineering, Queen Mary University of
+London, 2010.</p>
+</div>
+</div>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="madmom.evaluation.chords.ChordEvaluation">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">madmom.evaluation.chords.</span></span><span class="sig-name descname"><span class="pre">ChordEvaluation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">detections</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">annotations</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.evaluation.chords.ChordEvaluation" title="Link to this definition"></a></dt>
+<dd><p>Provide various chord evaluation scores.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>detections</strong><span class="classifier">str</span></dt><dd><p>File containing chords detections.</p>
+</dd>
+<dt><strong>annotations</strong><span class="classifier">str</span></dt><dd><p>File containing chord annotations.</p>
+</dd>
+<dt><strong>name</strong><span class="classifier">str, optional</span></dt><dd><p>Name of the evaluation object (e.g., the name of the song).</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl class="py property">
+<dt class="sig sig-object py" id="madmom.evaluation.chords.ChordEvaluation.length">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">length</span></span><a class="headerlink" href="#madmom.evaluation.chords.ChordEvaluation.length" title="Link to this definition"></a></dt>
+<dd><p>Length of annotations.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="madmom.evaluation.chords.ChordEvaluation.root">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">root</span></span><a class="headerlink" href="#madmom.evaluation.chords.ChordEvaluation.root" title="Link to this definition"></a></dt>
+<dd><p>Fraction of correctly detected chord roots.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="madmom.evaluation.chords.ChordEvaluation.majmin">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">majmin</span></span><a class="headerlink" href="#madmom.evaluation.chords.ChordEvaluation.majmin" title="Link to this definition"></a></dt>
+<dd><p>Fraction of correctly detected chords that can be reduced to major
+or minor triads (plus no-chord). Ignores the bass pitch class.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="madmom.evaluation.chords.ChordEvaluation.majminbass">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">majminbass</span></span><a class="headerlink" href="#madmom.evaluation.chords.ChordEvaluation.majminbass" title="Link to this definition"></a></dt>
+<dd><p>Fraction of correctly detected chords that can be reduced to major
+or minor triads (plus no-chord). Considers the bass pitch class.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="madmom.evaluation.chords.ChordEvaluation.sevenths">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">sevenths</span></span><a class="headerlink" href="#madmom.evaluation.chords.ChordEvaluation.sevenths" title="Link to this definition"></a></dt>
+<dd><p>Fraction of correctly detected chords that can be reduced to a seventh
+tetrad (plus no-chord). Ignores the bass pitch class.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="madmom.evaluation.chords.ChordEvaluation.seventhsbass">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">seventhsbass</span></span><a class="headerlink" href="#madmom.evaluation.chords.ChordEvaluation.seventhsbass" title="Link to this definition"></a></dt>
+<dd><p>Fraction of correctly detected chords that can be reduced to a seventh
+tetrad (plus no-chord). Considers the bass pitch class.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="madmom.evaluation.chords.ChordEvaluation.undersegmentation">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">undersegmentation</span></span><a class="headerlink" href="#madmom.evaluation.chords.ChordEvaluation.undersegmentation" title="Link to this definition"></a></dt>
+<dd><p>Normalized Hamming divergence (directional) between annotations and
+detections. Captures missed chord segments.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="madmom.evaluation.chords.ChordEvaluation.oversegmentation">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">oversegmentation</span></span><a class="headerlink" href="#madmom.evaluation.chords.ChordEvaluation.oversegmentation" title="Link to this definition"></a></dt>
+<dd><p>Normalized Hamming divergence (directional) between detections and
+annotations. Captures how fragmented the detected chord segments are.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="madmom.evaluation.chords.ChordEvaluation.segmentation">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">segmentation</span></span><a class="headerlink" href="#madmom.evaluation.chords.ChordEvaluation.segmentation" title="Link to this definition"></a></dt>
+<dd><p>Minimum of <cite>oversegmentation</cite> and <cite>undersegmentation</cite>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.evaluation.chords.ChordEvaluation.tostring">
+<span class="sig-name descname"><span class="pre">tostring</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.evaluation.chords.ChordEvaluation.tostring" title="Link to this definition"></a></dt>
+<dd><p>Format the evaluation metrics as a human readable string.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>eval_string</strong><span class="classifier">str</span></dt><dd><p>Evaluation metrics formatted as a human readable string.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="madmom.evaluation.chords.ChordSumEvaluation">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">madmom.evaluation.chords.</span></span><span class="sig-name descname"><span class="pre">ChordSumEvaluation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">eval_objects</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.evaluation.chords.ChordSumEvaluation" title="Link to this definition"></a></dt>
+<dd><p>Class for averaging Chord evaluation scores, considering the lengths
+of the pieces. For a detailed description of the available metrics,
+refer to ChordEvaluation.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>eval_objects</strong><span class="classifier">list</span></dt><dd><p>Evaluation objects.</p>
+</dd>
+<dt><strong>name</strong><span class="classifier">str, optional</span></dt><dd><p>Name to be displayed.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.evaluation.chords.ChordSumEvaluation.length">
+<span class="sig-name descname"><span class="pre">length</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#madmom.evaluation.chords.ChordSumEvaluation.length" title="Link to this definition"></a></dt>
+<dd><p>Length of all evaluation objects.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="madmom.evaluation.chords.ChordSumEvaluation.segmentation">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">segmentation</span></span><a class="headerlink" href="#madmom.evaluation.chords.ChordSumEvaluation.segmentation" title="Link to this definition"></a></dt>
+<dd><p>Minimum of <cite>oversegmentation</cite> and <cite>undersegmentation</cite>.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="madmom.evaluation.chords.ChordMeanEvaluation">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">madmom.evaluation.chords.</span></span><span class="sig-name descname"><span class="pre">ChordMeanEvaluation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">eval_objects</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.evaluation.chords.ChordMeanEvaluation" title="Link to this definition"></a></dt>
+<dd><p>Class for averaging chord evaluation scores, averaging piecewise (i.e.
+ignoring the lengths of the pieces). For a detailed description of the
+available metrics, refer to ChordEvaluation.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>eval_objects</strong><span class="classifier">list</span></dt><dd><p>Evaluation objects.</p>
+</dd>
+<dt><strong>name</strong><span class="classifier">str, optional</span></dt><dd><p>Name to be displayed.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.evaluation.chords.ChordMeanEvaluation.length">
+<span class="sig-name descname"><span class="pre">length</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#madmom.evaluation.chords.ChordMeanEvaluation.length" title="Link to this definition"></a></dt>
+<dd><p>Number of evaluation objects.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="madmom.evaluation.chords.ChordMeanEvaluation.root">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">root</span></span><a class="headerlink" href="#madmom.evaluation.chords.ChordMeanEvaluation.root" title="Link to this definition"></a></dt>
+<dd><p>Fraction of correctly detected chord roots.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="madmom.evaluation.chords.ChordMeanEvaluation.majmin">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">majmin</span></span><a class="headerlink" href="#madmom.evaluation.chords.ChordMeanEvaluation.majmin" title="Link to this definition"></a></dt>
+<dd><p>Fraction of correctly detected chords that can be reduced to major
+or minor triads (plus no-chord). Ignores the bass pitch class.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="madmom.evaluation.chords.ChordMeanEvaluation.majminbass">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">majminbass</span></span><a class="headerlink" href="#madmom.evaluation.chords.ChordMeanEvaluation.majminbass" title="Link to this definition"></a></dt>
+<dd><p>Fraction of correctly detected chords that can be reduced to major
+or minor triads (plus no-chord). Considers the bass pitch class.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="madmom.evaluation.chords.ChordMeanEvaluation.sevenths">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">sevenths</span></span><a class="headerlink" href="#madmom.evaluation.chords.ChordMeanEvaluation.sevenths" title="Link to this definition"></a></dt>
+<dd><p>Fraction of correctly detected chords that can be reduced to a seventh
+tetrad (plus no-chord). Ignores the bass pitch class.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="madmom.evaluation.chords.ChordMeanEvaluation.seventhsbass">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">seventhsbass</span></span><a class="headerlink" href="#madmom.evaluation.chords.ChordMeanEvaluation.seventhsbass" title="Link to this definition"></a></dt>
+<dd><p>Fraction of correctly detected chords that can be reduced to a seventh
+tetrad (plus no-chord). Considers the bass pitch class.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="madmom.evaluation.chords.ChordMeanEvaluation.undersegmentation">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">undersegmentation</span></span><a class="headerlink" href="#madmom.evaluation.chords.ChordMeanEvaluation.undersegmentation" title="Link to this definition"></a></dt>
+<dd><p>Normalized Hamming divergence (directional) between annotations and
+detections. Captures missed chord segments.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="madmom.evaluation.chords.ChordMeanEvaluation.oversegmentation">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">oversegmentation</span></span><a class="headerlink" href="#madmom.evaluation.chords.ChordMeanEvaluation.oversegmentation" title="Link to this definition"></a></dt>
+<dd><p>Normalized Hamming divergence (directional) between detections and
+annotations. Captures how fragmented the detected chord segments are.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="madmom.evaluation.chords.ChordMeanEvaluation.segmentation">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">segmentation</span></span><a class="headerlink" href="#madmom.evaluation.chords.ChordMeanEvaluation.segmentation" title="Link to this definition"></a></dt>
+<dd><p>Minimum of <cite>oversegmentation</cite> and <cite>undersegmentation</cite>.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="madmom.evaluation.chords.add_parser">
+<span class="sig-prename descclassname"><span class="pre">madmom.evaluation.chords.</span></span><span class="sig-name descname"><span class="pre">add_parser</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parser</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.evaluation.chords.add_parser" title="Link to this definition"></a></dt>
+<dd><p>Add a chord evaluation sub-parser to an existing parser.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>parser</strong><span class="classifier">argparse parser instance</span></dt><dd><p>Existing argparse parser object.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>sub_parser</strong><span class="classifier">argparse sub-parser instance</span></dt><dd><p>Chord evaluation sub-parser.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="beats.html" class="btn btn-neutral float-left" title="madmom.evaluation.beats" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="key.html" class="btn btn-neutral float-right" title="madmom.evaluation.key" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2015, madmom development team.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

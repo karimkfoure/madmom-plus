@@ -1,0 +1,942 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>madmom.evaluation &mdash; madmom-plus 0.17.0.dev1 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=be04d461"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="madmom.evaluation.beats" href="evaluation/beats.html" />
+    <link rel="prev" title="madmom.processors" href="processors.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            madmom-plus
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../compatibility.html">Compatibility and source credits</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../native.html">Native online beat core</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../online-processing.html">Downbeat tracking options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../usage.html">Usage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorial.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../development.html">Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../citation.html">Citation</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API Reference</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="audio.html">madmom.audio</a></li>
+<li class="toctree-l1"><a class="reference internal" href="features.html">madmom.features</a></li>
+<li class="toctree-l1"><a class="reference internal" href="io.html">madmom.io</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ml.html">madmom.ml</a></li>
+<li class="toctree-l1"><a class="reference internal" href="utils.html">madmom.utils</a></li>
+<li class="toctree-l1"><a class="reference internal" href="processors.html">madmom.processors</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">madmom.evaluation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#madmom.evaluation.find_closest_matches"><code class="docutils literal notranslate"><span class="pre">find_closest_matches()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#madmom.evaluation.calc_errors"><code class="docutils literal notranslate"><span class="pre">calc_errors()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#madmom.evaluation.calc_absolute_errors"><code class="docutils literal notranslate"><span class="pre">calc_absolute_errors()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#madmom.evaluation.calc_relative_errors"><code class="docutils literal notranslate"><span class="pre">calc_relative_errors()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#madmom.evaluation.EvaluationMixin"><code class="docutils literal notranslate"><span class="pre">EvaluationMixin</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#madmom.evaluation.EvaluationMixin.metrics"><code class="docutils literal notranslate"><span class="pre">EvaluationMixin.metrics</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#madmom.evaluation.EvaluationMixin.tostring"><code class="docutils literal notranslate"><span class="pre">EvaluationMixin.tostring()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#madmom.evaluation.SimpleEvaluation"><code class="docutils literal notranslate"><span class="pre">SimpleEvaluation</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#madmom.evaluation.SimpleEvaluation.num_tp"><code class="docutils literal notranslate"><span class="pre">SimpleEvaluation.num_tp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#madmom.evaluation.SimpleEvaluation.num_fp"><code class="docutils literal notranslate"><span class="pre">SimpleEvaluation.num_fp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#madmom.evaluation.SimpleEvaluation.num_tn"><code class="docutils literal notranslate"><span class="pre">SimpleEvaluation.num_tn</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#madmom.evaluation.SimpleEvaluation.num_fn"><code class="docutils literal notranslate"><span class="pre">SimpleEvaluation.num_fn</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#madmom.evaluation.SimpleEvaluation.num_annotations"><code class="docutils literal notranslate"><span class="pre">SimpleEvaluation.num_annotations</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#madmom.evaluation.SimpleEvaluation.precision"><code class="docutils literal notranslate"><span class="pre">SimpleEvaluation.precision</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#madmom.evaluation.SimpleEvaluation.recall"><code class="docutils literal notranslate"><span class="pre">SimpleEvaluation.recall</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#madmom.evaluation.SimpleEvaluation.fmeasure"><code class="docutils literal notranslate"><span class="pre">SimpleEvaluation.fmeasure</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#madmom.evaluation.SimpleEvaluation.accuracy"><code class="docutils literal notranslate"><span class="pre">SimpleEvaluation.accuracy</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#madmom.evaluation.SimpleEvaluation.tostring"><code class="docutils literal notranslate"><span class="pre">SimpleEvaluation.tostring()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#madmom.evaluation.Evaluation"><code class="docutils literal notranslate"><span class="pre">Evaluation</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#madmom.evaluation.Evaluation.num_tp"><code class="docutils literal notranslate"><span class="pre">Evaluation.num_tp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#madmom.evaluation.Evaluation.num_fp"><code class="docutils literal notranslate"><span class="pre">Evaluation.num_fp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#madmom.evaluation.Evaluation.num_tn"><code class="docutils literal notranslate"><span class="pre">Evaluation.num_tn</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#madmom.evaluation.Evaluation.num_fn"><code class="docutils literal notranslate"><span class="pre">Evaluation.num_fn</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#madmom.evaluation.MultiClassEvaluation"><code class="docutils literal notranslate"><span class="pre">MultiClassEvaluation</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#madmom.evaluation.MultiClassEvaluation.tostring"><code class="docutils literal notranslate"><span class="pre">MultiClassEvaluation.tostring()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#madmom.evaluation.SumEvaluation"><code class="docutils literal notranslate"><span class="pre">SumEvaluation</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#madmom.evaluation.SumEvaluation.num_tp"><code class="docutils literal notranslate"><span class="pre">SumEvaluation.num_tp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#madmom.evaluation.SumEvaluation.num_fp"><code class="docutils literal notranslate"><span class="pre">SumEvaluation.num_fp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#madmom.evaluation.SumEvaluation.num_tn"><code class="docutils literal notranslate"><span class="pre">SumEvaluation.num_tn</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#madmom.evaluation.SumEvaluation.num_fn"><code class="docutils literal notranslate"><span class="pre">SumEvaluation.num_fn</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#madmom.evaluation.SumEvaluation.num_annotations"><code class="docutils literal notranslate"><span class="pre">SumEvaluation.num_annotations</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#madmom.evaluation.MeanEvaluation"><code class="docutils literal notranslate"><span class="pre">MeanEvaluation</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#madmom.evaluation.MeanEvaluation.num_tp"><code class="docutils literal notranslate"><span class="pre">MeanEvaluation.num_tp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#madmom.evaluation.MeanEvaluation.num_fp"><code class="docutils literal notranslate"><span class="pre">MeanEvaluation.num_fp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#madmom.evaluation.MeanEvaluation.num_tn"><code class="docutils literal notranslate"><span class="pre">MeanEvaluation.num_tn</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#madmom.evaluation.MeanEvaluation.num_fn"><code class="docutils literal notranslate"><span class="pre">MeanEvaluation.num_fn</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#madmom.evaluation.MeanEvaluation.num_annotations"><code class="docutils literal notranslate"><span class="pre">MeanEvaluation.num_annotations</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#madmom.evaluation.MeanEvaluation.precision"><code class="docutils literal notranslate"><span class="pre">MeanEvaluation.precision</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#madmom.evaluation.MeanEvaluation.recall"><code class="docutils literal notranslate"><span class="pre">MeanEvaluation.recall</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#madmom.evaluation.MeanEvaluation.fmeasure"><code class="docutils literal notranslate"><span class="pre">MeanEvaluation.fmeasure</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#madmom.evaluation.MeanEvaluation.accuracy"><code class="docutils literal notranslate"><span class="pre">MeanEvaluation.accuracy</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#madmom.evaluation.MeanEvaluation.tostring"><code class="docutils literal notranslate"><span class="pre">MeanEvaluation.tostring()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#madmom.evaluation.tostring"><code class="docutils literal notranslate"><span class="pre">tostring()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#madmom.evaluation.tocsv"><code class="docutils literal notranslate"><span class="pre">tocsv()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#madmom.evaluation.totex"><code class="docutils literal notranslate"><span class="pre">totex()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#madmom.evaluation.evaluation_io"><code class="docutils literal notranslate"><span class="pre">evaluation_io()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#submodules">Submodules</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="evaluation/beats.html">madmom.evaluation.beats</a></li>
+<li class="toctree-l3"><a class="reference internal" href="evaluation/chords.html">madmom.evaluation.chords</a></li>
+<li class="toctree-l3"><a class="reference internal" href="evaluation/key.html">madmom.evaluation.key</a></li>
+<li class="toctree-l3"><a class="reference internal" href="evaluation/notes.html">madmom.evaluation.notes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="evaluation/onsets.html">madmom.evaluation.onsets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="evaluation/tempo.html">madmom.evaluation.tempo</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">madmom-plus</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">madmom.evaluation</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/modules/evaluation.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-madmom.evaluation">
+<span id="madmom-evaluation"></span><h1>madmom.evaluation<a class="headerlink" href="#module-madmom.evaluation" title="Link to this heading"></a></h1>
+<p>Evaluation package.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="madmom.evaluation.find_closest_matches">
+<span class="sig-prename descclassname"><span class="pre">madmom.evaluation.</span></span><span class="sig-name descname"><span class="pre">find_closest_matches</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">detections</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">annotations</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.evaluation.find_closest_matches" title="Link to this definition"></a></dt>
+<dd><p>Find the closest annotation for each detection.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>detections</strong><span class="classifier">list or numpy array</span></dt><dd><p>Detected events.</p>
+</dd>
+<dt><strong>annotations</strong><span class="classifier">list or numpy array</span></dt><dd><p>Annotated events.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>indices</strong><span class="classifier">numpy array</span></dt><dd><p>Indices of the closest matches.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>The sequences must be ordered.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="madmom.evaluation.calc_errors">
+<span class="sig-prename descclassname"><span class="pre">madmom.evaluation.</span></span><span class="sig-name descname"><span class="pre">calc_errors</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">detections</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">annotations</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">matches</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.evaluation.calc_errors" title="Link to this definition"></a></dt>
+<dd><p>Errors of the detections to the closest annotations.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>detections</strong><span class="classifier">list or numpy array</span></dt><dd><p>Detected events.</p>
+</dd>
+<dt><strong>annotations</strong><span class="classifier">list or numpy array</span></dt><dd><p>Annotated events.</p>
+</dd>
+<dt><strong>matches</strong><span class="classifier">list or numpy array</span></dt><dd><p>Indices of the closest events.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>errors</strong><span class="classifier">numpy array</span></dt><dd><p>Errors.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>The sequences must be ordered. To speed up the calculation, a list of
+pre-computed indices of the closest matches can be used.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="madmom.evaluation.calc_absolute_errors">
+<span class="sig-prename descclassname"><span class="pre">madmom.evaluation.</span></span><span class="sig-name descname"><span class="pre">calc_absolute_errors</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">detections</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">annotations</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">matches</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.evaluation.calc_absolute_errors" title="Link to this definition"></a></dt>
+<dd><p>Absolute errors of the detections to the closest annotations.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>detections</strong><span class="classifier">list or numpy array</span></dt><dd><p>Detected events.</p>
+</dd>
+<dt><strong>annotations</strong><span class="classifier">list or numpy array</span></dt><dd><p>Annotated events.</p>
+</dd>
+<dt><strong>matches</strong><span class="classifier">list or numpy array</span></dt><dd><p>Indices of the closest events.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>errors</strong><span class="classifier">numpy array</span></dt><dd><p>Absolute errors.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>The sequences must be ordered. To speed up the calculation, a list of
+pre-computed indices of the closest matches can be used.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="madmom.evaluation.calc_relative_errors">
+<span class="sig-prename descclassname"><span class="pre">madmom.evaluation.</span></span><span class="sig-name descname"><span class="pre">calc_relative_errors</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">detections</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">annotations</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">matches</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.evaluation.calc_relative_errors" title="Link to this definition"></a></dt>
+<dd><p>Relative errors of the detections to the closest annotations.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>detections</strong><span class="classifier">list or numpy array</span></dt><dd><p>Detected events.</p>
+</dd>
+<dt><strong>annotations</strong><span class="classifier">list or numpy array</span></dt><dd><p>Annotated events.</p>
+</dd>
+<dt><strong>matches</strong><span class="classifier">list or numpy array</span></dt><dd><p>Indices of the closest events.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>errors</strong><span class="classifier">numpy array</span></dt><dd><p>Relative errors.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>The sequences must be ordered. To speed up the calculation, a list of
+pre-computed indices of the closest matches can be used.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="madmom.evaluation.EvaluationMixin">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">madmom.evaluation.</span></span><span class="sig-name descname"><span class="pre">EvaluationMixin</span></span><a class="headerlink" href="#madmom.evaluation.EvaluationMixin" title="Link to this definition"></a></dt>
+<dd><p>Evaluation mixin class.</p>
+<p>This class has a <cite>name</cite> attribute which is used for display purposes and
+defaults to ‘None’.</p>
+<p><cite>METRIC_NAMES</cite> is a list of tuples, containing the attribute’s name and the
+corresponding label, e.g.:</p>
+<p>The attributes defined in <cite>METRIC_NAMES</cite> will be provided as an ordered
+dictionary as the <cite>metrics</cite> property unless the subclass overwrites the
+property.</p>
+<p><cite>FLOAT_FORMAT</cite> is used to format floats.</p>
+<dl class="py property">
+<dt class="sig sig-object py" id="madmom.evaluation.EvaluationMixin.metrics">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">metrics</span></span><a class="headerlink" href="#madmom.evaluation.EvaluationMixin.metrics" title="Link to this definition"></a></dt>
+<dd><p>Metrics as a dictionary.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.evaluation.EvaluationMixin.tostring">
+<span class="sig-name descname"><span class="pre">tostring</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.evaluation.EvaluationMixin.tostring" title="Link to this definition"></a></dt>
+<dd><p>Format the evaluation metrics as a human readable string.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt>str</dt><dd><p>Evaluation metrics formatted as a human readable string.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>This is a fallback method formatting the <cite>metrics</cite> dictionary in a
+human readable way. Classes inheriting from this mixin class should
+provide a method better suitable.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="madmom.evaluation.SimpleEvaluation">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">madmom.evaluation.</span></span><span class="sig-name descname"><span class="pre">SimpleEvaluation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">num_tp</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_fp</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_tn</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_fn</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.evaluation.SimpleEvaluation" title="Link to this definition"></a></dt>
+<dd><p>Simple Precision, Recall, F-measure and Accuracy evaluation based on the
+numbers of true/false positive/negative detections.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>num_tp</strong><span class="classifier">int</span></dt><dd><p>Number of true positive detections.</p>
+</dd>
+<dt><strong>num_fp</strong><span class="classifier">int</span></dt><dd><p>Number of false positive detections.</p>
+</dd>
+<dt><strong>num_tn</strong><span class="classifier">int</span></dt><dd><p>Number of true negative detections.</p>
+</dd>
+<dt><strong>num_fn</strong><span class="classifier">int</span></dt><dd><p>Number of false negative detections.</p>
+</dd>
+<dt><strong>name</strong><span class="classifier">str</span></dt><dd><p>Name to be displayed.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>This class is only suitable for a 1-class evaluation problem.</p>
+<dl class="py property">
+<dt class="sig sig-object py" id="madmom.evaluation.SimpleEvaluation.num_tp">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">num_tp</span></span><a class="headerlink" href="#madmom.evaluation.SimpleEvaluation.num_tp" title="Link to this definition"></a></dt>
+<dd><p>Number of true positive detections.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="madmom.evaluation.SimpleEvaluation.num_fp">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">num_fp</span></span><a class="headerlink" href="#madmom.evaluation.SimpleEvaluation.num_fp" title="Link to this definition"></a></dt>
+<dd><p>Number of false positive detections.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="madmom.evaluation.SimpleEvaluation.num_tn">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">num_tn</span></span><a class="headerlink" href="#madmom.evaluation.SimpleEvaluation.num_tn" title="Link to this definition"></a></dt>
+<dd><p>Number of true negative detections.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="madmom.evaluation.SimpleEvaluation.num_fn">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">num_fn</span></span><a class="headerlink" href="#madmom.evaluation.SimpleEvaluation.num_fn" title="Link to this definition"></a></dt>
+<dd><p>Number of false negative detections.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="madmom.evaluation.SimpleEvaluation.num_annotations">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">num_annotations</span></span><a class="headerlink" href="#madmom.evaluation.SimpleEvaluation.num_annotations" title="Link to this definition"></a></dt>
+<dd><p>Number of annotations.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="madmom.evaluation.SimpleEvaluation.precision">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">precision</span></span><a class="headerlink" href="#madmom.evaluation.SimpleEvaluation.precision" title="Link to this definition"></a></dt>
+<dd><p>Precision.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="madmom.evaluation.SimpleEvaluation.recall">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">recall</span></span><a class="headerlink" href="#madmom.evaluation.SimpleEvaluation.recall" title="Link to this definition"></a></dt>
+<dd><p>Recall.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="madmom.evaluation.SimpleEvaluation.fmeasure">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">fmeasure</span></span><a class="headerlink" href="#madmom.evaluation.SimpleEvaluation.fmeasure" title="Link to this definition"></a></dt>
+<dd><p>F-measure.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="madmom.evaluation.SimpleEvaluation.accuracy">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">accuracy</span></span><a class="headerlink" href="#madmom.evaluation.SimpleEvaluation.accuracy" title="Link to this definition"></a></dt>
+<dd><p>Accuracy.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.evaluation.SimpleEvaluation.tostring">
+<span class="sig-name descname"><span class="pre">tostring</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.evaluation.SimpleEvaluation.tostring" title="Link to this definition"></a></dt>
+<dd><p>Format the evaluation metrics as a human readable string.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt>str</dt><dd><p>Evaluation metrics formatted as a human readable string.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="madmom.evaluation.Evaluation">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">madmom.evaluation.</span></span><span class="sig-name descname"><span class="pre">Evaluation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">tp</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fp</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tn</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fn</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.evaluation.Evaluation" title="Link to this definition"></a></dt>
+<dd><p>Evaluation class for measuring Precision, Recall and F-measure based on
+numpy arrays or lists with true/false positive/negative detections.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>tp</strong><span class="classifier">list or numpy array</span></dt><dd><p>True positive detections.</p>
+</dd>
+<dt><strong>fp</strong><span class="classifier">list or numpy array</span></dt><dd><p>False positive detections.</p>
+</dd>
+<dt><strong>tn</strong><span class="classifier">list or numpy array</span></dt><dd><p>True negative detections.</p>
+</dd>
+<dt><strong>fn</strong><span class="classifier">list or numpy array</span></dt><dd><p>False negative detections.</p>
+</dd>
+<dt><strong>name</strong><span class="classifier">str</span></dt><dd><p>Name to be displayed.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl class="py property">
+<dt class="sig sig-object py" id="madmom.evaluation.Evaluation.num_tp">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">num_tp</span></span><a class="headerlink" href="#madmom.evaluation.Evaluation.num_tp" title="Link to this definition"></a></dt>
+<dd><p>Number of true positive detections.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="madmom.evaluation.Evaluation.num_fp">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">num_fp</span></span><a class="headerlink" href="#madmom.evaluation.Evaluation.num_fp" title="Link to this definition"></a></dt>
+<dd><p>Number of false positive detections.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="madmom.evaluation.Evaluation.num_tn">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">num_tn</span></span><a class="headerlink" href="#madmom.evaluation.Evaluation.num_tn" title="Link to this definition"></a></dt>
+<dd><p>Number of true negative detections.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="madmom.evaluation.Evaluation.num_fn">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">num_fn</span></span><a class="headerlink" href="#madmom.evaluation.Evaluation.num_fn" title="Link to this definition"></a></dt>
+<dd><p>Number of false negative detections.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="madmom.evaluation.MultiClassEvaluation">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">madmom.evaluation.</span></span><span class="sig-name descname"><span class="pre">MultiClassEvaluation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">tp</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fp</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tn</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fn</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.evaluation.MultiClassEvaluation" title="Link to this definition"></a></dt>
+<dd><p>Evaluation class for measuring Precision, Recall and F-measure based on
+2D numpy arrays with true/false positive/negative detections.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>tp</strong><span class="classifier">list of tuples or numpy array, shape (num_tp, 2)</span></dt><dd><p>True positive detections.</p>
+</dd>
+<dt><strong>fp</strong><span class="classifier">list of tuples or numpy array, shape (num_fp, 2)</span></dt><dd><p>False positive detections.</p>
+</dd>
+<dt><strong>tn</strong><span class="classifier">list of tuples or numpy array, shape (num_tn, 2)</span></dt><dd><p>True negative detections.</p>
+</dd>
+<dt><strong>fn</strong><span class="classifier">list of tuples or numpy array, shape (num_fn, 2)</span></dt><dd><p>False negative detections.</p>
+</dd>
+<dt><strong>name</strong><span class="classifier">str</span></dt><dd><p>Name to be displayed.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>The second item of the tuples or the second column of the arrays denote
+the class the detection belongs to.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.evaluation.MultiClassEvaluation.tostring">
+<span class="sig-name descname"><span class="pre">tostring</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">verbose</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.evaluation.MultiClassEvaluation.tostring" title="Link to this definition"></a></dt>
+<dd><p>Format the evaluation metrics as a human readable string.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>verbose</strong><span class="classifier">bool</span></dt><dd><p>Add evaluation for individual classes.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>str</dt><dd><p>Evaluation metrics formatted as a human readable string.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="madmom.evaluation.SumEvaluation">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">madmom.evaluation.</span></span><span class="sig-name descname"><span class="pre">SumEvaluation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">eval_objects</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.evaluation.SumEvaluation" title="Link to this definition"></a></dt>
+<dd><p>Simple class for summing evaluations.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>eval_objects</strong><span class="classifier">list</span></dt><dd><p>Evaluation objects.</p>
+</dd>
+<dt><strong>name</strong><span class="classifier">str</span></dt><dd><p>Name to be displayed.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl class="py property">
+<dt class="sig sig-object py" id="madmom.evaluation.SumEvaluation.num_tp">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">num_tp</span></span><a class="headerlink" href="#madmom.evaluation.SumEvaluation.num_tp" title="Link to this definition"></a></dt>
+<dd><p>Number of true positive detections.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="madmom.evaluation.SumEvaluation.num_fp">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">num_fp</span></span><a class="headerlink" href="#madmom.evaluation.SumEvaluation.num_fp" title="Link to this definition"></a></dt>
+<dd><p>Number of false positive detections.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="madmom.evaluation.SumEvaluation.num_tn">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">num_tn</span></span><a class="headerlink" href="#madmom.evaluation.SumEvaluation.num_tn" title="Link to this definition"></a></dt>
+<dd><p>Number of true negative detections.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="madmom.evaluation.SumEvaluation.num_fn">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">num_fn</span></span><a class="headerlink" href="#madmom.evaluation.SumEvaluation.num_fn" title="Link to this definition"></a></dt>
+<dd><p>Number of false negative detections.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="madmom.evaluation.SumEvaluation.num_annotations">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">num_annotations</span></span><a class="headerlink" href="#madmom.evaluation.SumEvaluation.num_annotations" title="Link to this definition"></a></dt>
+<dd><p>Number of annotations.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="madmom.evaluation.MeanEvaluation">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">madmom.evaluation.</span></span><span class="sig-name descname"><span class="pre">MeanEvaluation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">eval_objects</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.evaluation.MeanEvaluation" title="Link to this definition"></a></dt>
+<dd><p>Simple class for averaging evaluation.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>eval_objects</strong><span class="classifier">list</span></dt><dd><p>Evaluation objects.</p>
+</dd>
+<dt><strong>name</strong><span class="classifier">str</span></dt><dd><p>Name to be displayed.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl class="py property">
+<dt class="sig sig-object py" id="madmom.evaluation.MeanEvaluation.num_tp">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">num_tp</span></span><a class="headerlink" href="#madmom.evaluation.MeanEvaluation.num_tp" title="Link to this definition"></a></dt>
+<dd><p>Number of true positive detections.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="madmom.evaluation.MeanEvaluation.num_fp">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">num_fp</span></span><a class="headerlink" href="#madmom.evaluation.MeanEvaluation.num_fp" title="Link to this definition"></a></dt>
+<dd><p>Number of false positive detections.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="madmom.evaluation.MeanEvaluation.num_tn">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">num_tn</span></span><a class="headerlink" href="#madmom.evaluation.MeanEvaluation.num_tn" title="Link to this definition"></a></dt>
+<dd><p>Number of true negative detections.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="madmom.evaluation.MeanEvaluation.num_fn">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">num_fn</span></span><a class="headerlink" href="#madmom.evaluation.MeanEvaluation.num_fn" title="Link to this definition"></a></dt>
+<dd><p>Number of false negative detections.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="madmom.evaluation.MeanEvaluation.num_annotations">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">num_annotations</span></span><a class="headerlink" href="#madmom.evaluation.MeanEvaluation.num_annotations" title="Link to this definition"></a></dt>
+<dd><p>Number of annotations.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="madmom.evaluation.MeanEvaluation.precision">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">precision</span></span><a class="headerlink" href="#madmom.evaluation.MeanEvaluation.precision" title="Link to this definition"></a></dt>
+<dd><p>Precision.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="madmom.evaluation.MeanEvaluation.recall">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">recall</span></span><a class="headerlink" href="#madmom.evaluation.MeanEvaluation.recall" title="Link to this definition"></a></dt>
+<dd><p>Recall.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="madmom.evaluation.MeanEvaluation.fmeasure">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">fmeasure</span></span><a class="headerlink" href="#madmom.evaluation.MeanEvaluation.fmeasure" title="Link to this definition"></a></dt>
+<dd><p>F-measure.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="madmom.evaluation.MeanEvaluation.accuracy">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">accuracy</span></span><a class="headerlink" href="#madmom.evaluation.MeanEvaluation.accuracy" title="Link to this definition"></a></dt>
+<dd><p>Accuracy.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.evaluation.MeanEvaluation.tostring">
+<span class="sig-name descname"><span class="pre">tostring</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.evaluation.MeanEvaluation.tostring" title="Link to this definition"></a></dt>
+<dd><p>Format the evaluation metrics as a human readable string.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt>str</dt><dd><p>Evaluation metrics formatted as a human readable string.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="madmom.evaluation.tostring">
+<span class="sig-prename descclassname"><span class="pre">madmom.evaluation.</span></span><span class="sig-name descname"><span class="pre">tostring</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">eval_objects</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.evaluation.tostring" title="Link to this definition"></a></dt>
+<dd><p>Format the given evaluation objects as human readable strings.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>eval_objects</strong><span class="classifier">list</span></dt><dd><p>Evaluation objects.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>str</dt><dd><p>Evaluation metrics formatted as a human readable string.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="madmom.evaluation.tocsv">
+<span class="sig-prename descclassname"><span class="pre">madmom.evaluation.</span></span><span class="sig-name descname"><span class="pre">tocsv</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">eval_objects</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">metric_names</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">float_format</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'{:.3f}'</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.evaluation.tocsv" title="Link to this definition"></a></dt>
+<dd><p>Format the given evaluation objects as a CSV table.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>eval_objects</strong><span class="classifier">list</span></dt><dd><p>Evaluation objects.</p>
+</dd>
+<dt><strong>metric_names</strong><span class="classifier">list of tuples, optional</span></dt><dd><p>List of tuples defining the name of the property corresponding to the
+metric, and the metric label e.g. (‘fp’, ‘False Positives’).</p>
+</dd>
+<dt><strong>float_format</strong><span class="classifier">str, optional</span></dt><dd><p>How to format the metrics.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>str</dt><dd><p>CSV table representation of the evaluation objects.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>If no <cite>metric_names</cite> are given, they will be extracted from the first
+evaluation object.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="madmom.evaluation.totex">
+<span class="sig-prename descclassname"><span class="pre">madmom.evaluation.</span></span><span class="sig-name descname"><span class="pre">totex</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">eval_objects</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">metric_names</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">float_format</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'{:.3f}'</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.evaluation.totex" title="Link to this definition"></a></dt>
+<dd><p>Format the given evaluation objects as a LaTeX table.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>eval_objects</strong><span class="classifier">list</span></dt><dd><p>Evaluation objects.</p>
+</dd>
+<dt><strong>metric_names</strong><span class="classifier">list of tuples, optional</span></dt><dd><p>List of tuples defining the name of the property corresponding to the
+metric, and the metric label e.g. (‘fp’, ‘False Positives’).</p>
+</dd>
+<dt><strong>float_format</strong><span class="classifier">str, optional</span></dt><dd><p>How to format the metrics.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>str</dt><dd><p>LaTeX table representation of the evaluation objects.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>If no <cite>metric_names</cite> are given, they will be extracted from the first
+evaluation object.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="madmom.evaluation.evaluation_io">
+<span class="sig-prename descclassname"><span class="pre">madmom.evaluation.</span></span><span class="sig-name descname"><span class="pre">evaluation_io</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parser</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ann_suffix</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">det_suffix</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ann_dir</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">det_dir</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.evaluation.evaluation_io" title="Link to this definition"></a></dt>
+<dd><p>Add evaluation input/output and formatting related arguments to an existing
+parser object.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>parser</strong><span class="classifier">argparse parser instance</span></dt><dd><p>Existing argparse parser object.</p>
+</dd>
+<dt><strong>ann_suffix</strong><span class="classifier">str</span></dt><dd><p>Suffix of the annotation files.</p>
+</dd>
+<dt><strong>det_suffix</strong><span class="classifier">str</span></dt><dd><p>Suffix of the detection files.</p>
+</dd>
+<dt><strong>ann_dir</strong><span class="classifier">str, optional</span></dt><dd><p>Use only annotations from this folder (and sub-folders).</p>
+</dd>
+<dt><strong>det_dir</strong><span class="classifier">str, optional</span></dt><dd><p>Use only detections from this folder (and sub-folders).</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>io_group</strong><span class="classifier">argparse argument group</span></dt><dd><p>Evaluation input / output argument group.</p>
+</dd>
+<dt><strong>formatter_group</strong><span class="classifier">argparse argument group</span></dt><dd><p>Evaluation formatter argument group.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<section id="submodules">
+<h2>Submodules<a class="headerlink" href="#submodules" title="Link to this heading"></a></h2>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="evaluation/beats.html">madmom.evaluation.beats</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="evaluation/beats.html#notes">Notes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="evaluation/beats.html#references">References</a></li>
+<li class="toctree-l2"><a class="reference internal" href="evaluation/beats.html#madmom.evaluation.beats.BeatIntervalError"><code class="docutils literal notranslate"><span class="pre">BeatIntervalError</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="evaluation/beats.html#madmom.evaluation.beats.array"><code class="docutils literal notranslate"><span class="pre">array()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="evaluation/beats.html#madmom.evaluation.beats.score_10"><code class="docutils literal notranslate"><span class="pre">score_10()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="evaluation/beats.html#madmom.evaluation.beats.score_1100"><code class="docutils literal notranslate"><span class="pre">score_1100()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="evaluation/beats.html#madmom.evaluation.beats.variations"><code class="docutils literal notranslate"><span class="pre">variations()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="evaluation/beats.html#madmom.evaluation.beats.calc_intervals"><code class="docutils literal notranslate"><span class="pre">calc_intervals()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="evaluation/beats.html#madmom.evaluation.beats.find_closest_intervals"><code class="docutils literal notranslate"><span class="pre">find_closest_intervals()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="evaluation/beats.html#madmom.evaluation.beats.find_longest_continuous_segment"><code class="docutils literal notranslate"><span class="pre">find_longest_continuous_segment()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="evaluation/beats.html#madmom.evaluation.beats.calc_relative_errors"><code class="docutils literal notranslate"><span class="pre">calc_relative_errors()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="evaluation/beats.html#madmom.evaluation.beats.pscore"><code class="docutils literal notranslate"><span class="pre">pscore()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="evaluation/beats.html#madmom.evaluation.beats.cemgil"><code class="docutils literal notranslate"><span class="pre">cemgil()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="evaluation/beats.html#madmom.evaluation.beats.goto"><code class="docutils literal notranslate"><span class="pre">goto()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="evaluation/beats.html#madmom.evaluation.beats.cml"><code class="docutils literal notranslate"><span class="pre">cml()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="evaluation/beats.html#madmom.evaluation.beats.continuity"><code class="docutils literal notranslate"><span class="pre">continuity()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="evaluation/beats.html#madmom.evaluation.beats.information_gain"><code class="docutils literal notranslate"><span class="pre">information_gain()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="evaluation/beats.html#madmom.evaluation.beats.tostring"><code class="docutils literal notranslate"><span class="pre">tostring()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="evaluation/beats.html#madmom.evaluation.beats.BeatEvaluation"><code class="docutils literal notranslate"><span class="pre">BeatEvaluation</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="evaluation/beats.html#madmom.evaluation.beats.BeatEvaluation.global_information_gain"><code class="docutils literal notranslate"><span class="pre">BeatEvaluation.global_information_gain</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="evaluation/beats.html#madmom.evaluation.beats.BeatEvaluation.tostring"><code class="docutils literal notranslate"><span class="pre">BeatEvaluation.tostring()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="evaluation/beats.html#madmom.evaluation.beats.BeatMeanEvaluation"><code class="docutils literal notranslate"><span class="pre">BeatMeanEvaluation</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="evaluation/beats.html#madmom.evaluation.beats.BeatMeanEvaluation.fmeasure"><code class="docutils literal notranslate"><span class="pre">BeatMeanEvaluation.fmeasure</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="evaluation/beats.html#madmom.evaluation.beats.BeatMeanEvaluation.pscore"><code class="docutils literal notranslate"><span class="pre">BeatMeanEvaluation.pscore</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="evaluation/beats.html#madmom.evaluation.beats.BeatMeanEvaluation.cemgil"><code class="docutils literal notranslate"><span class="pre">BeatMeanEvaluation.cemgil</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="evaluation/beats.html#madmom.evaluation.beats.BeatMeanEvaluation.goto"><code class="docutils literal notranslate"><span class="pre">BeatMeanEvaluation.goto</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="evaluation/beats.html#madmom.evaluation.beats.BeatMeanEvaluation.cmlc"><code class="docutils literal notranslate"><span class="pre">BeatMeanEvaluation.cmlc</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="evaluation/beats.html#madmom.evaluation.beats.BeatMeanEvaluation.cmlt"><code class="docutils literal notranslate"><span class="pre">BeatMeanEvaluation.cmlt</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="evaluation/beats.html#madmom.evaluation.beats.BeatMeanEvaluation.amlc"><code class="docutils literal notranslate"><span class="pre">BeatMeanEvaluation.amlc</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="evaluation/beats.html#madmom.evaluation.beats.BeatMeanEvaluation.amlt"><code class="docutils literal notranslate"><span class="pre">BeatMeanEvaluation.amlt</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="evaluation/beats.html#madmom.evaluation.beats.BeatMeanEvaluation.information_gain"><code class="docutils literal notranslate"><span class="pre">BeatMeanEvaluation.information_gain</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="evaluation/beats.html#madmom.evaluation.beats.BeatMeanEvaluation.error_histogram"><code class="docutils literal notranslate"><span class="pre">BeatMeanEvaluation.error_histogram</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="evaluation/beats.html#madmom.evaluation.beats.BeatMeanEvaluation.global_information_gain"><code class="docutils literal notranslate"><span class="pre">BeatMeanEvaluation.global_information_gain</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="evaluation/beats.html#madmom.evaluation.beats.BeatMeanEvaluation.tostring"><code class="docutils literal notranslate"><span class="pre">BeatMeanEvaluation.tostring()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="evaluation/beats.html#madmom.evaluation.beats.add_parser"><code class="docutils literal notranslate"><span class="pre">add_parser()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="evaluation/chords.html">madmom.evaluation.chords</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="evaluation/chords.html#notes">Notes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="evaluation/chords.html#references">References</a></li>
+<li class="toctree-l2"><a class="reference internal" href="evaluation/chords.html#madmom.evaluation.chords.encode"><code class="docutils literal notranslate"><span class="pre">encode()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="evaluation/chords.html#madmom.evaluation.chords.chords"><code class="docutils literal notranslate"><span class="pre">chords()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="evaluation/chords.html#madmom.evaluation.chords.chord"><code class="docutils literal notranslate"><span class="pre">chord()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="evaluation/chords.html#madmom.evaluation.chords.modify"><code class="docutils literal notranslate"><span class="pre">modify()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="evaluation/chords.html#madmom.evaluation.chords.pitch"><code class="docutils literal notranslate"><span class="pre">pitch()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="evaluation/chords.html#madmom.evaluation.chords.interval"><code class="docutils literal notranslate"><span class="pre">interval()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="evaluation/chords.html#madmom.evaluation.chords.interval_list"><code class="docutils literal notranslate"><span class="pre">interval_list()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="evaluation/chords.html#madmom.evaluation.chords.chord_intervals"><code class="docutils literal notranslate"><span class="pre">chord_intervals()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="evaluation/chords.html#madmom.evaluation.chords.merge_chords"><code class="docutils literal notranslate"><span class="pre">merge_chords()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="evaluation/chords.html#madmom.evaluation.chords.evaluation_pairs"><code class="docutils literal notranslate"><span class="pre">evaluation_pairs()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="evaluation/chords.html#madmom.evaluation.chords.score_root"><code class="docutils literal notranslate"><span class="pre">score_root()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="evaluation/chords.html#madmom.evaluation.chords.score_exact"><code class="docutils literal notranslate"><span class="pre">score_exact()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="evaluation/chords.html#madmom.evaluation.chords.reduce_to_triads"><code class="docutils literal notranslate"><span class="pre">reduce_to_triads()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="evaluation/chords.html#madmom.evaluation.chords.reduce_to_tetrads"><code class="docutils literal notranslate"><span class="pre">reduce_to_tetrads()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="evaluation/chords.html#madmom.evaluation.chords.select_majmin"><code class="docutils literal notranslate"><span class="pre">select_majmin()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="evaluation/chords.html#madmom.evaluation.chords.select_sevenths"><code class="docutils literal notranslate"><span class="pre">select_sevenths()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="evaluation/chords.html#madmom.evaluation.chords.adjust"><code class="docutils literal notranslate"><span class="pre">adjust()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="evaluation/chords.html#madmom.evaluation.chords.segmentation"><code class="docutils literal notranslate"><span class="pre">segmentation()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="evaluation/chords.html#madmom.evaluation.chords.ChordEvaluation"><code class="docutils literal notranslate"><span class="pre">ChordEvaluation</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="evaluation/chords.html#madmom.evaluation.chords.ChordEvaluation.length"><code class="docutils literal notranslate"><span class="pre">ChordEvaluation.length</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="evaluation/chords.html#madmom.evaluation.chords.ChordEvaluation.root"><code class="docutils literal notranslate"><span class="pre">ChordEvaluation.root</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="evaluation/chords.html#madmom.evaluation.chords.ChordEvaluation.majmin"><code class="docutils literal notranslate"><span class="pre">ChordEvaluation.majmin</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="evaluation/chords.html#madmom.evaluation.chords.ChordEvaluation.majminbass"><code class="docutils literal notranslate"><span class="pre">ChordEvaluation.majminbass</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="evaluation/chords.html#madmom.evaluation.chords.ChordEvaluation.sevenths"><code class="docutils literal notranslate"><span class="pre">ChordEvaluation.sevenths</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="evaluation/chords.html#madmom.evaluation.chords.ChordEvaluation.seventhsbass"><code class="docutils literal notranslate"><span class="pre">ChordEvaluation.seventhsbass</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="evaluation/chords.html#madmom.evaluation.chords.ChordEvaluation.undersegmentation"><code class="docutils literal notranslate"><span class="pre">ChordEvaluation.undersegmentation</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="evaluation/chords.html#madmom.evaluation.chords.ChordEvaluation.oversegmentation"><code class="docutils literal notranslate"><span class="pre">ChordEvaluation.oversegmentation</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="evaluation/chords.html#madmom.evaluation.chords.ChordEvaluation.segmentation"><code class="docutils literal notranslate"><span class="pre">ChordEvaluation.segmentation</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="evaluation/chords.html#madmom.evaluation.chords.ChordEvaluation.tostring"><code class="docutils literal notranslate"><span class="pre">ChordEvaluation.tostring()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="evaluation/chords.html#madmom.evaluation.chords.ChordSumEvaluation"><code class="docutils literal notranslate"><span class="pre">ChordSumEvaluation</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="evaluation/chords.html#madmom.evaluation.chords.ChordSumEvaluation.length"><code class="docutils literal notranslate"><span class="pre">ChordSumEvaluation.length()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="evaluation/chords.html#madmom.evaluation.chords.ChordSumEvaluation.segmentation"><code class="docutils literal notranslate"><span class="pre">ChordSumEvaluation.segmentation</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="evaluation/chords.html#madmom.evaluation.chords.ChordMeanEvaluation"><code class="docutils literal notranslate"><span class="pre">ChordMeanEvaluation</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="evaluation/chords.html#madmom.evaluation.chords.ChordMeanEvaluation.length"><code class="docutils literal notranslate"><span class="pre">ChordMeanEvaluation.length()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="evaluation/chords.html#madmom.evaluation.chords.ChordMeanEvaluation.root"><code class="docutils literal notranslate"><span class="pre">ChordMeanEvaluation.root</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="evaluation/chords.html#madmom.evaluation.chords.ChordMeanEvaluation.majmin"><code class="docutils literal notranslate"><span class="pre">ChordMeanEvaluation.majmin</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="evaluation/chords.html#madmom.evaluation.chords.ChordMeanEvaluation.majminbass"><code class="docutils literal notranslate"><span class="pre">ChordMeanEvaluation.majminbass</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="evaluation/chords.html#madmom.evaluation.chords.ChordMeanEvaluation.sevenths"><code class="docutils literal notranslate"><span class="pre">ChordMeanEvaluation.sevenths</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="evaluation/chords.html#madmom.evaluation.chords.ChordMeanEvaluation.seventhsbass"><code class="docutils literal notranslate"><span class="pre">ChordMeanEvaluation.seventhsbass</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="evaluation/chords.html#madmom.evaluation.chords.ChordMeanEvaluation.undersegmentation"><code class="docutils literal notranslate"><span class="pre">ChordMeanEvaluation.undersegmentation</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="evaluation/chords.html#madmom.evaluation.chords.ChordMeanEvaluation.oversegmentation"><code class="docutils literal notranslate"><span class="pre">ChordMeanEvaluation.oversegmentation</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="evaluation/chords.html#madmom.evaluation.chords.ChordMeanEvaluation.segmentation"><code class="docutils literal notranslate"><span class="pre">ChordMeanEvaluation.segmentation</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="evaluation/chords.html#madmom.evaluation.chords.add_parser"><code class="docutils literal notranslate"><span class="pre">add_parser()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="evaluation/key.html">madmom.evaluation.key</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="evaluation/key.html#madmom.evaluation.key.key_label_to_class"><code class="docutils literal notranslate"><span class="pre">key_label_to_class()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="evaluation/key.html#madmom.evaluation.key.error_type"><code class="docutils literal notranslate"><span class="pre">error_type()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="evaluation/key.html#madmom.evaluation.key.KeyEvaluation"><code class="docutils literal notranslate"><span class="pre">KeyEvaluation</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="evaluation/key.html#madmom.evaluation.key.KeyEvaluation.tostring"><code class="docutils literal notranslate"><span class="pre">KeyEvaluation.tostring()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="evaluation/key.html#madmom.evaluation.key.KeyMeanEvaluation"><code class="docutils literal notranslate"><span class="pre">KeyMeanEvaluation</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="evaluation/key.html#madmom.evaluation.key.KeyMeanEvaluation.tostring"><code class="docutils literal notranslate"><span class="pre">KeyMeanEvaluation.tostring()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="evaluation/key.html#madmom.evaluation.key.add_parser"><code class="docutils literal notranslate"><span class="pre">add_parser()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="evaluation/notes.html">madmom.evaluation.notes</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="evaluation/notes.html#madmom.evaluation.notes.remove_duplicate_notes"><code class="docutils literal notranslate"><span class="pre">remove_duplicate_notes()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="evaluation/notes.html#madmom.evaluation.notes.note_onset_evaluation"><code class="docutils literal notranslate"><span class="pre">note_onset_evaluation()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="evaluation/notes.html#madmom.evaluation.notes.NoteEvaluation"><code class="docutils literal notranslate"><span class="pre">NoteEvaluation</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="evaluation/notes.html#madmom.evaluation.notes.NoteEvaluation.mean_error"><code class="docutils literal notranslate"><span class="pre">NoteEvaluation.mean_error</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="evaluation/notes.html#madmom.evaluation.notes.NoteEvaluation.std_error"><code class="docutils literal notranslate"><span class="pre">NoteEvaluation.std_error</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="evaluation/notes.html#madmom.evaluation.notes.NoteEvaluation.tostring"><code class="docutils literal notranslate"><span class="pre">NoteEvaluation.tostring()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="evaluation/notes.html#madmom.evaluation.notes.NoteSumEvaluation"><code class="docutils literal notranslate"><span class="pre">NoteSumEvaluation</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="evaluation/notes.html#madmom.evaluation.notes.NoteSumEvaluation.errors"><code class="docutils literal notranslate"><span class="pre">NoteSumEvaluation.errors</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="evaluation/notes.html#madmom.evaluation.notes.NoteMeanEvaluation"><code class="docutils literal notranslate"><span class="pre">NoteMeanEvaluation</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="evaluation/notes.html#madmom.evaluation.notes.NoteMeanEvaluation.mean_error"><code class="docutils literal notranslate"><span class="pre">NoteMeanEvaluation.mean_error</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="evaluation/notes.html#madmom.evaluation.notes.NoteMeanEvaluation.std_error"><code class="docutils literal notranslate"><span class="pre">NoteMeanEvaluation.std_error</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="evaluation/notes.html#madmom.evaluation.notes.NoteMeanEvaluation.tostring"><code class="docutils literal notranslate"><span class="pre">NoteMeanEvaluation.tostring()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="evaluation/notes.html#madmom.evaluation.notes.add_parser"><code class="docutils literal notranslate"><span class="pre">add_parser()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="evaluation/onsets.html">madmom.evaluation.onsets</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="evaluation/onsets.html#references">References</a></li>
+<li class="toctree-l2"><a class="reference internal" href="evaluation/onsets.html#madmom.evaluation.onsets.onset_evaluation"><code class="docutils literal notranslate"><span class="pre">onset_evaluation()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="evaluation/onsets.html#madmom.evaluation.onsets.OnsetEvaluation"><code class="docutils literal notranslate"><span class="pre">OnsetEvaluation</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="evaluation/onsets.html#madmom.evaluation.onsets.OnsetEvaluation.mean_error"><code class="docutils literal notranslate"><span class="pre">OnsetEvaluation.mean_error</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="evaluation/onsets.html#madmom.evaluation.onsets.OnsetEvaluation.std_error"><code class="docutils literal notranslate"><span class="pre">OnsetEvaluation.std_error</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="evaluation/onsets.html#madmom.evaluation.onsets.OnsetEvaluation.tostring"><code class="docutils literal notranslate"><span class="pre">OnsetEvaluation.tostring()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="evaluation/onsets.html#madmom.evaluation.onsets.OnsetSumEvaluation"><code class="docutils literal notranslate"><span class="pre">OnsetSumEvaluation</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="evaluation/onsets.html#madmom.evaluation.onsets.OnsetSumEvaluation.errors"><code class="docutils literal notranslate"><span class="pre">OnsetSumEvaluation.errors</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="evaluation/onsets.html#madmom.evaluation.onsets.OnsetMeanEvaluation"><code class="docutils literal notranslate"><span class="pre">OnsetMeanEvaluation</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="evaluation/onsets.html#madmom.evaluation.onsets.OnsetMeanEvaluation.mean_error"><code class="docutils literal notranslate"><span class="pre">OnsetMeanEvaluation.mean_error</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="evaluation/onsets.html#madmom.evaluation.onsets.OnsetMeanEvaluation.std_error"><code class="docutils literal notranslate"><span class="pre">OnsetMeanEvaluation.std_error</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="evaluation/onsets.html#madmom.evaluation.onsets.OnsetMeanEvaluation.tostring"><code class="docutils literal notranslate"><span class="pre">OnsetMeanEvaluation.tostring()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="evaluation/onsets.html#madmom.evaluation.onsets.add_parser"><code class="docutils literal notranslate"><span class="pre">add_parser()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="evaluation/tempo.html">madmom.evaluation.tempo</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="evaluation/tempo.html#madmom.evaluation.tempo.sort_tempo"><code class="docutils literal notranslate"><span class="pre">sort_tempo()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="evaluation/tempo.html#madmom.evaluation.tempo.tempo_evaluation"><code class="docutils literal notranslate"><span class="pre">tempo_evaluation()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="evaluation/tempo.html#madmom.evaluation.tempo.TempoEvaluation"><code class="docutils literal notranslate"><span class="pre">TempoEvaluation</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="evaluation/tempo.html#madmom.evaluation.tempo.TempoEvaluation.tostring"><code class="docutils literal notranslate"><span class="pre">TempoEvaluation.tostring()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="evaluation/tempo.html#madmom.evaluation.tempo.TempoMeanEvaluation"><code class="docutils literal notranslate"><span class="pre">TempoMeanEvaluation</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="evaluation/tempo.html#madmom.evaluation.tempo.TempoMeanEvaluation.pscore"><code class="docutils literal notranslate"><span class="pre">TempoMeanEvaluation.pscore</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="evaluation/tempo.html#madmom.evaluation.tempo.TempoMeanEvaluation.any"><code class="docutils literal notranslate"><span class="pre">TempoMeanEvaluation.any</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="evaluation/tempo.html#madmom.evaluation.tempo.TempoMeanEvaluation.all"><code class="docutils literal notranslate"><span class="pre">TempoMeanEvaluation.all</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="evaluation/tempo.html#madmom.evaluation.tempo.TempoMeanEvaluation.acc1"><code class="docutils literal notranslate"><span class="pre">TempoMeanEvaluation.acc1</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="evaluation/tempo.html#madmom.evaluation.tempo.TempoMeanEvaluation.acc2"><code class="docutils literal notranslate"><span class="pre">TempoMeanEvaluation.acc2</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="evaluation/tempo.html#madmom.evaluation.tempo.TempoMeanEvaluation.tostring"><code class="docutils literal notranslate"><span class="pre">TempoMeanEvaluation.tostring()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="evaluation/tempo.html#madmom.evaluation.tempo.add_parser"><code class="docutils literal notranslate"><span class="pre">add_parser()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="processors.html" class="btn btn-neutral float-left" title="madmom.processors" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="evaluation/beats.html" class="btn btn-neutral float-right" title="madmom.evaluation.beats" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2015, madmom development team.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

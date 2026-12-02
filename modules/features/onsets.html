@@ -1,0 +1,990 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>madmom.features.onsets &mdash; madmom-plus 0.17.0.dev1 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=be04d461"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="madmom.features.tempo" href="tempo.html" />
+    <link rel="prev" title="madmom.features.notes_hmm" href="notes_hmm.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            madmom-plus
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../compatibility.html">Compatibility and source credits</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../native.html">Native online beat core</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../online-processing.html">Downbeat tracking options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../usage.html">Usage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../tutorial.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../development.html">Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../citation.html">Citation</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API Reference</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../audio.html">madmom.audio</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../features.html">madmom.features</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../features.html#notes">Notes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../features.html#madmom.features.Activations"><code class="docutils literal notranslate"><span class="pre">Activations</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../features.html#madmom.features.ActivationsProcessor"><code class="docutils literal notranslate"><span class="pre">ActivationsProcessor</span></code></a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../features.html#submodules">Submodules</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="beats.html">madmom.features.beats</a></li>
+<li class="toctree-l3"><a class="reference internal" href="beats_crf.html">madmom.features.beats_crf</a></li>
+<li class="toctree-l3"><a class="reference internal" href="beats_hmm.html">madmom.features.beats_hmm</a></li>
+<li class="toctree-l3"><a class="reference internal" href="chords.html">madmom.features.chords</a></li>
+<li class="toctree-l3"><a class="reference internal" href="downbeats.html">madmom.features.downbeats</a></li>
+<li class="toctree-l3"><a class="reference internal" href="key.html">madmom.features.key</a></li>
+<li class="toctree-l3"><a class="reference internal" href="notes.html">madmom.features.notes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="notes_hmm.html">madmom.features.notes_hmm</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">madmom.features.onsets</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.features.onsets.wrap_to_pi"><code class="docutils literal notranslate"><span class="pre">wrap_to_pi()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.features.onsets.correlation_diff"><code class="docutils literal notranslate"><span class="pre">correlation_diff()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.features.onsets.high_frequency_content"><code class="docutils literal notranslate"><span class="pre">high_frequency_content()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.features.onsets.spectral_diff"><code class="docutils literal notranslate"><span class="pre">spectral_diff()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.features.onsets.spectral_flux"><code class="docutils literal notranslate"><span class="pre">spectral_flux()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.features.onsets.superflux"><code class="docutils literal notranslate"><span class="pre">superflux()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.features.onsets.complex_flux"><code class="docutils literal notranslate"><span class="pre">complex_flux()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.features.onsets.modified_kullback_leibler"><code class="docutils literal notranslate"><span class="pre">modified_kullback_leibler()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.features.onsets.phase_deviation"><code class="docutils literal notranslate"><span class="pre">phase_deviation()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.features.onsets.weighted_phase_deviation"><code class="docutils literal notranslate"><span class="pre">weighted_phase_deviation()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.features.onsets.normalized_weighted_phase_deviation"><code class="docutils literal notranslate"><span class="pre">normalized_weighted_phase_deviation()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.features.onsets.complex_domain"><code class="docutils literal notranslate"><span class="pre">complex_domain()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.features.onsets.rectified_complex_domain"><code class="docutils literal notranslate"><span class="pre">rectified_complex_domain()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.features.onsets.SpectralOnsetProcessor"><code class="docutils literal notranslate"><span class="pre">SpectralOnsetProcessor</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.features.onsets.RNNOnsetProcessor"><code class="docutils literal notranslate"><span class="pre">RNNOnsetProcessor</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.features.onsets.CNNOnsetProcessor"><code class="docutils literal notranslate"><span class="pre">CNNOnsetProcessor</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.features.onsets.peak_picking"><code class="docutils literal notranslate"><span class="pre">peak_picking()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.features.onsets.OnsetPeakPickingProcessor"><code class="docutils literal notranslate"><span class="pre">OnsetPeakPickingProcessor</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="tempo.html">madmom.features.tempo</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../io.html">madmom.io</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ml.html">madmom.ml</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../utils.html">madmom.utils</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../processors.html">madmom.processors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../evaluation.html">madmom.evaluation</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">madmom-plus</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../features.html">madmom.features</a></li>
+      <li class="breadcrumb-item active">madmom.features.onsets</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/modules/features/onsets.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-madmom.features.onsets">
+<span id="madmom-features-onsets"></span><h1>madmom.features.onsets<a class="headerlink" href="#module-madmom.features.onsets" title="Link to this heading"></a></h1>
+<p>This module contains onset detection related functionality.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="madmom.features.onsets.wrap_to_pi">
+<span class="sig-prename descclassname"><span class="pre">madmom.features.onsets.</span></span><span class="sig-name descname"><span class="pre">wrap_to_pi</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">phase</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.features.onsets.wrap_to_pi" title="Link to this definition"></a></dt>
+<dd><p>Wrap the phase information to the range -π…π.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>phase</strong><span class="classifier">numpy array</span></dt><dd><p>Phase of the STFT.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>wrapped_phase</strong><span class="classifier">numpy array</span></dt><dd><p>Wrapped phase.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="madmom.features.onsets.correlation_diff">
+<span class="sig-prename descclassname"><span class="pre">madmom.features.onsets.</span></span><span class="sig-name descname"><span class="pre">correlation_diff</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">spec</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">diff_frames</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pos</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">diff_bins</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.features.onsets.correlation_diff" title="Link to this definition"></a></dt>
+<dd><p>Calculates the difference of the magnitude spectrogram relative to the
+N-th previous frame shifted in frequency to achieve the highest
+correlation between these two frames.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>spec</strong><span class="classifier">numpy array</span></dt><dd><p>Magnitude spectrogram.</p>
+</dd>
+<dt><strong>diff_frames</strong><span class="classifier">int, optional</span></dt><dd><p>Calculate the difference to the <cite>diff_frames</cite>-th previous frame.</p>
+</dd>
+<dt><strong>pos</strong><span class="classifier">bool, optional</span></dt><dd><p>Keep only positive values.</p>
+</dd>
+<dt><strong>diff_bins</strong><span class="classifier">int, optional</span></dt><dd><p>Maximum number of bins shifted for correlation calculation.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>correlation_diff</strong><span class="classifier">numpy array</span></dt><dd><p>(Positive) magnitude spectrogram differences.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>This function is only because of completeness, it is not intended to be
+actually used, since it is extremely slow. Please consider the superflux()
+function, since if performs equally well but much faster.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="madmom.features.onsets.high_frequency_content">
+<span class="sig-prename descclassname"><span class="pre">madmom.features.onsets.</span></span><span class="sig-name descname"><span class="pre">high_frequency_content</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">spectrogram</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.features.onsets.high_frequency_content" title="Link to this definition"></a></dt>
+<dd><p>High Frequency Content.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>spectrogram</strong><span class="classifier"><code class="xref py py-class docutils literal notranslate"><span class="pre">Spectrogram</span></code> instance</span></dt><dd><p>Spectrogram instance.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>high_frequency_content</strong><span class="classifier">numpy array</span></dt><dd><p>High frequency content onset detection function.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">References</p>
+<div role="list" class="citation-list">
+<div class="citation" id="r54f1ba1383f8-1" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></span>
+<p>Paul Masri,
+“Computer Modeling of Sound for Transformation and Synthesis of
+Musical Signals”,
+PhD thesis, University of Bristol, 1996.</p>
+</div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="madmom.features.onsets.spectral_diff">
+<span class="sig-prename descclassname"><span class="pre">madmom.features.onsets.</span></span><span class="sig-name descname"><span class="pre">spectral_diff</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">spectrogram</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">diff_frames</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.features.onsets.spectral_diff" title="Link to this definition"></a></dt>
+<dd><p>Spectral Diff.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>spectrogram</strong><span class="classifier"><code class="xref py py-class docutils literal notranslate"><span class="pre">Spectrogram</span></code> instance</span></dt><dd><p>Spectrogram instance.</p>
+</dd>
+<dt><strong>diff_frames</strong><span class="classifier">int, optional</span></dt><dd><p>Number of frames to calculate the diff to.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>spectral_diff</strong><span class="classifier">numpy array</span></dt><dd><p>Spectral diff onset detection function.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">References</p>
+<div role="list" class="citation-list">
+<div class="citation" id="r80c89d809e57-1" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></span>
+<p>Chris Duxbury, Mark Sandler and Matthew Davis,
+“A hybrid approach to musical note onset detection”,
+Proceedings of the 5th International Conference on Digital Audio
+Effects (DAFx), 2002.</p>
+</div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="madmom.features.onsets.spectral_flux">
+<span class="sig-prename descclassname"><span class="pre">madmom.features.onsets.</span></span><span class="sig-name descname"><span class="pre">spectral_flux</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">spectrogram</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">diff_frames</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.features.onsets.spectral_flux" title="Link to this definition"></a></dt>
+<dd><p>Spectral Flux.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>spectrogram</strong><span class="classifier"><code class="xref py py-class docutils literal notranslate"><span class="pre">Spectrogram</span></code> instance</span></dt><dd><p>Spectrogram instance.</p>
+</dd>
+<dt><strong>diff_frames</strong><span class="classifier">int, optional</span></dt><dd><p>Number of frames to calculate the diff to.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>spectral_flux</strong><span class="classifier">numpy array</span></dt><dd><p>Spectral flux onset detection function.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">References</p>
+<div role="list" class="citation-list">
+<div class="citation" id="rd5cdcb40f9bf-1" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></span>
+<p>Paul Masri,
+“Computer Modeling of Sound for Transformation and Synthesis of
+Musical Signals”,
+PhD thesis, University of Bristol, 1996.</p>
+</div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="madmom.features.onsets.superflux">
+<span class="sig-prename descclassname"><span class="pre">madmom.features.onsets.</span></span><span class="sig-name descname"><span class="pre">superflux</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">spectrogram</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">diff_frames</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">diff_max_bins</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">3</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.features.onsets.superflux" title="Link to this definition"></a></dt>
+<dd><p>SuperFlux method with a maximum filter vibrato suppression stage.</p>
+<p>Calculates the difference of bin k of the magnitude spectrogram relative to
+the N-th previous frame with the maximum filtered spectrogram.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>spectrogram</strong><span class="classifier"><code class="xref py py-class docutils literal notranslate"><span class="pre">Spectrogram</span></code> instance</span></dt><dd><p>Spectrogram instance.</p>
+</dd>
+<dt><strong>diff_frames</strong><span class="classifier">int, optional</span></dt><dd><p>Number of frames to calculate the diff to.</p>
+</dd>
+<dt><strong>diff_max_bins</strong><span class="classifier">int, optional</span></dt><dd><p>Number of bins used for maximum filter.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>superflux</strong><span class="classifier">numpy array</span></dt><dd><p>SuperFlux onset detection function.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>This method works only properly, if the spectrogram is filtered with a
+filterbank of the right frequency spacing. Filter banks with 24 bands per
+octave (i.e. quarter-tone resolution) usually yield good results. With
+<cite>max_bins</cite> = 3, the maximum of the bins k-1, k, k+1 of the frame
+<cite>diff_frames</cite> to the left is used for the calculation of the difference.</p>
+<p class="rubric">References</p>
+<div role="list" class="citation-list">
+<div class="citation" id="ra2e47b629d8d-1" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></span>
+<p>Sebastian Böck and Gerhard Widmer,
+“Maximum Filter Vibrato Suppression for Onset Detection”,
+Proceedings of the 16th International Conference on Digital Audio
+Effects (DAFx), 2013.</p>
+</div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="madmom.features.onsets.complex_flux">
+<span class="sig-prename descclassname"><span class="pre">madmom.features.onsets.</span></span><span class="sig-name descname"><span class="pre">complex_flux</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">spectrogram</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">diff_frames</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">diff_max_bins</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">3</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">temporal_filter</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">3</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">temporal_origin</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.features.onsets.complex_flux" title="Link to this definition"></a></dt>
+<dd><p>ComplexFlux.</p>
+<p>ComplexFlux is based on the SuperFlux, but adds an additional local group
+delay based tremolo suppression.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>spectrogram</strong><span class="classifier"><code class="xref py py-class docutils literal notranslate"><span class="pre">Spectrogram</span></code> instance</span></dt><dd><p><code class="xref py py-class docutils literal notranslate"><span class="pre">Spectrogram</span></code> instance.</p>
+</dd>
+<dt><strong>diff_frames</strong><span class="classifier">int, optional</span></dt><dd><p>Number of frames to calculate the diff to.</p>
+</dd>
+<dt><strong>diff_max_bins</strong><span class="classifier">int, optional</span></dt><dd><p>Number of bins used for maximum filter.</p>
+</dd>
+<dt><strong>temporal_filter</strong><span class="classifier">int, optional</span></dt><dd><p>Temporal maximum filtering of the local group delay [frames].</p>
+</dd>
+<dt><strong>temporal_origin</strong><span class="classifier">int, optional</span></dt><dd><p>Origin of the temporal maximum filter.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>complex_flux</strong><span class="classifier">numpy array</span></dt><dd><p>ComplexFlux onset detection function.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">References</p>
+<div role="list" class="citation-list">
+<div class="citation" id="raabaeef49a6e-1" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></span>
+<p>Sebastian Böck and Gerhard Widmer,
+“Local group delay based vibrato and tremolo suppression for onset
+detection”,
+Proceedings of the 14th International Society for Music Information
+Retrieval Conference (ISMIR), 2013.</p>
+</div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="madmom.features.onsets.modified_kullback_leibler">
+<span class="sig-prename descclassname"><span class="pre">madmom.features.onsets.</span></span><span class="sig-name descname"><span class="pre">modified_kullback_leibler</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">spectrogram</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">diff_frames</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">epsilon</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">np.float64(2.220446049250313e-16)</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.features.onsets.modified_kullback_leibler" title="Link to this definition"></a></dt>
+<dd><p>Modified Kullback-Leibler.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>spectrogram</strong><span class="classifier"><code class="xref py py-class docutils literal notranslate"><span class="pre">Spectrogram</span></code> instance</span></dt><dd><p><code class="xref py py-class docutils literal notranslate"><span class="pre">Spectrogram</span></code> instance.</p>
+</dd>
+<dt><strong>diff_frames</strong><span class="classifier">int, optional</span></dt><dd><p>Number of frames to calculate the diff to.</p>
+</dd>
+<dt><strong>epsilon</strong><span class="classifier">float, optional</span></dt><dd><p>Add <cite>epsilon</cite> to the <cite>spectrogram</cite> avoid division by 0.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>modified_kullback_leibler</strong><span class="classifier">numpy array</span></dt><dd><p>MKL onset detection function.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>The implementation presented in <a class="reference internal" href="#rfb50361d6569-1" id="id6">[1]</a> is used instead of the original work
+presented in <a class="reference internal" href="#rfb50361d6569-2" id="id7">[2]</a>.</p>
+<p class="rubric">References</p>
+<div role="list" class="citation-list">
+<div class="citation" id="rfb50361d6569-1" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id6">1</a><span class="fn-bracket">]</span></span>
+<p>Paul Brossier,
+“Automatic Annotation of Musical Audio for Interactive
+Applications”,
+PhD thesis, Queen Mary University of London, 2006.</p>
+</div>
+<div class="citation" id="rfb50361d6569-2" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id7">2</a><span class="fn-bracket">]</span></span>
+<p>Stephen Hainsworth and Malcolm Macleod,
+“Onset Detection in Musical Audio Signals”,
+Proceedings of the International Computer Music Conference (ICMC),
+2003.</p>
+</div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="madmom.features.onsets.phase_deviation">
+<span class="sig-prename descclassname"><span class="pre">madmom.features.onsets.</span></span><span class="sig-name descname"><span class="pre">phase_deviation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">spectrogram</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.features.onsets.phase_deviation" title="Link to this definition"></a></dt>
+<dd><p>Phase Deviation.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>spectrogram</strong><span class="classifier"><code class="xref py py-class docutils literal notranslate"><span class="pre">Spectrogram</span></code> instance</span></dt><dd><p><code class="xref py py-class docutils literal notranslate"><span class="pre">Spectrogram</span></code> instance.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>phase_deviation</strong><span class="classifier">numpy array</span></dt><dd><p>Phase deviation onset detection function.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">References</p>
+<div role="list" class="citation-list">
+<div class="citation" id="r1559bec8e125-1" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></span>
+<p>Juan Pablo Bello, Chris Duxbury, Matthew Davies and Mark Sandler,
+“On the use of phase and energy for musical onset detection in the
+complex domain”,
+IEEE Signal Processing Letters, Volume 11, Number 6, 2004.</p>
+</div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="madmom.features.onsets.weighted_phase_deviation">
+<span class="sig-prename descclassname"><span class="pre">madmom.features.onsets.</span></span><span class="sig-name descname"><span class="pre">weighted_phase_deviation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">spectrogram</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.features.onsets.weighted_phase_deviation" title="Link to this definition"></a></dt>
+<dd><p>Weighted Phase Deviation.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>spectrogram</strong><span class="classifier"><code class="xref py py-class docutils literal notranslate"><span class="pre">Spectrogram</span></code> instance</span></dt><dd><p><code class="xref py py-class docutils literal notranslate"><span class="pre">Spectrogram</span></code> instance.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>weighted_phase_deviation</strong><span class="classifier">numpy array</span></dt><dd><p>Weighted phase deviation onset detection function.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">References</p>
+<div role="list" class="citation-list">
+<div class="citation" id="r999d01a6784c-1" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></span>
+<p>Simon Dixon,
+“Onset Detection Revisited”,
+Proceedings of the 9th International Conference on Digital Audio
+Effects (DAFx), 2006.</p>
+</div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="madmom.features.onsets.normalized_weighted_phase_deviation">
+<span class="sig-prename descclassname"><span class="pre">madmom.features.onsets.</span></span><span class="sig-name descname"><span class="pre">normalized_weighted_phase_deviation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">spectrogram</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">epsilon</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">np.float64(2.220446049250313e-16)</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.features.onsets.normalized_weighted_phase_deviation" title="Link to this definition"></a></dt>
+<dd><p>Normalized Weighted Phase Deviation.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>spectrogram</strong><span class="classifier"><code class="xref py py-class docutils literal notranslate"><span class="pre">Spectrogram</span></code> instance</span></dt><dd><p><code class="xref py py-class docutils literal notranslate"><span class="pre">Spectrogram</span></code> instance.</p>
+</dd>
+<dt><strong>epsilon</strong><span class="classifier">float, optional</span></dt><dd><p>Add <cite>epsilon</cite> to the <cite>spectrogram</cite> avoid division by 0.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>normalized_weighted_phase_deviation</strong><span class="classifier">numpy array</span></dt><dd><p>Normalized weighted phase deviation onset detection function.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">References</p>
+<div role="list" class="citation-list">
+<div class="citation" id="r28ec013acf25-1" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></span>
+<p>Simon Dixon,
+“Onset Detection Revisited”,
+Proceedings of the 9th International Conference on Digital Audio
+Effects (DAFx), 2006.</p>
+</div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="madmom.features.onsets.complex_domain">
+<span class="sig-prename descclassname"><span class="pre">madmom.features.onsets.</span></span><span class="sig-name descname"><span class="pre">complex_domain</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">spectrogram</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.features.onsets.complex_domain" title="Link to this definition"></a></dt>
+<dd><p>Complex Domain.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>spectrogram</strong><span class="classifier"><code class="xref py py-class docutils literal notranslate"><span class="pre">Spectrogram</span></code> instance</span></dt><dd><p><code class="xref py py-class docutils literal notranslate"><span class="pre">Spectrogram</span></code> instance.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>complex_domain</strong><span class="classifier">numpy array</span></dt><dd><p>Complex domain onset detection function.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">References</p>
+<div role="list" class="citation-list">
+<div class="citation" id="r23046f83fc84-1" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></span>
+<p>Juan Pablo Bello, Chris Duxbury, Matthew Davies and Mark Sandler,
+“On the use of phase and energy for musical onset detection in the
+complex domain”,
+IEEE Signal Processing Letters, Volume 11, Number 6, 2004.</p>
+</div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="madmom.features.onsets.rectified_complex_domain">
+<span class="sig-prename descclassname"><span class="pre">madmom.features.onsets.</span></span><span class="sig-name descname"><span class="pre">rectified_complex_domain</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">spectrogram</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">diff_frames</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.features.onsets.rectified_complex_domain" title="Link to this definition"></a></dt>
+<dd><p>Rectified Complex Domain.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>spectrogram</strong><span class="classifier"><code class="xref py py-class docutils literal notranslate"><span class="pre">Spectrogram</span></code> instance</span></dt><dd><p><code class="xref py py-class docutils literal notranslate"><span class="pre">Spectrogram</span></code> instance.</p>
+</dd>
+<dt><strong>diff_frames</strong><span class="classifier">int, optional</span></dt><dd><p>Number of frames to calculate the diff to.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>rectified_complex_domain</strong><span class="classifier">numpy array</span></dt><dd><p>Rectified complex domain onset detection function.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">References</p>
+<div role="list" class="citation-list">
+<div class="citation" id="r5c6b49eb8de6-1" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></span>
+<p>Simon Dixon,
+“Onset Detection Revisited”,
+Proceedings of the 9th International Conference on Digital Audio
+Effects (DAFx), 2006.</p>
+</div>
+</div>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="madmom.features.onsets.SpectralOnsetProcessor">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">madmom.features.onsets.</span></span><span class="sig-name descname"><span class="pre">SpectralOnsetProcessor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">onset_method</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'spectral_flux'</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.features.onsets.SpectralOnsetProcessor" title="Link to this definition"></a></dt>
+<dd><p>The SpectralOnsetProcessor class implements most of the common onset
+detection functions based on the magnitude or phase information of a
+spectrogram.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>onset_method</strong><span class="classifier">str, optional</span></dt><dd><p>Onset detection function. See <cite>METHODS</cite> for possible values.</p>
+</dd>
+<dt><strong>kwargs</strong><span class="classifier">dict, optional</span></dt><dd><p>Keyword arguments passed to the pre-processing chain to obtain a
+spectral representation of the signal.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>If the spectrogram should be filtered, the <cite>filterbank</cite> parameter must
+contain a valid Filterbank, if it should be scaled logarithmically, <cite>log</cite>
+must be set accordingly.</p>
+<p class="rubric">References</p>
+<div role="list" class="citation-list">
+<div class="citation" id="rc6bfab987c4e-1" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id17">1</a><span class="fn-bracket">]</span></span>
+<p>Paul Masri,
+“Computer Modeling of Sound for Transformation and Synthesis of
+Musical Signals”,
+PhD thesis, University of Bristol, 1996.</p>
+</div>
+<div class="citation" id="rc6bfab987c4e-2" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id18">2</a><span class="fn-bracket">]</span></span>
+<p>Sebastian Böck and Gerhard Widmer,
+“Maximum Filter Vibrato Suppression for Onset Detection”,
+Proceedings of the 16th International Conference on Digital Audio
+Effects (DAFx), 2013.</p>
+</div>
+</div>
+<p class="rubric">Examples</p>
+<p>Create a SpectralOnsetProcessor and pass a file through the processor to
+obtain an onset detection function. Per default the spectral flux <a class="reference internal" href="#rc6bfab987c4e-1" id="id17">[1]</a> is
+computed on a simple Spectrogram.</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">sodf</span> <span class="o">=</span> <span class="n">SpectralOnsetProcessor</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">sodf</span>
+<span class="go">&lt;madmom.features.onsets.SpectralOnsetProcessor object at 0x...&gt;</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">sodf</span><span class="o">.</span><span class="n">processors</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+<span class="go">&lt;function spectral_flux at 0x...&gt;</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">with</span> <span class="n">np</span><span class="o">.</span><span class="n">printoptions</span><span class="p">(</span><span class="n">precision</span><span class="o">=</span><span class="mi">4</span><span class="p">):</span>
+<span class="gp">... </span>    <span class="n">sodf</span><span class="p">(</span><span class="s1">'tests/data/audio/sample.wav'</span><span class="p">)</span>
+<span class="gp">...</span>
+<span class="go">array([ 0. , 100.9012, ..., 26.3058, 20.9444], dtype=float32)</span>
+</pre></div>
+</div>
+<p>The parameters passed to the signal pre-processing chain can be set when
+creating the SpectralOnsetProcessor. E.g. to obtain the SuperFlux <a class="reference internal" href="#rc6bfab987c4e-2" id="id18">[2]</a>
+onset detection function set these parameters:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">madmom.audio.filters</span><span class="w"> </span><span class="kn">import</span> <span class="n">LogarithmicFilterbank</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">sodf</span> <span class="o">=</span> <span class="n">SpectralOnsetProcessor</span><span class="p">(</span><span class="n">onset_method</span><span class="o">=</span><span class="s1">'superflux'</span><span class="p">,</span> <span class="n">fps</span><span class="o">=</span><span class="mi">200</span><span class="p">,</span>
+<span class="gp">... </span>                              <span class="n">filterbank</span><span class="o">=</span><span class="n">LogarithmicFilterbank</span><span class="p">,</span>
+<span class="gp">... </span>                              <span class="n">num_bands</span><span class="o">=</span><span class="mi">24</span><span class="p">,</span> <span class="n">log</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">log10</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">sodf</span><span class="p">(</span><span class="s1">'tests/data/audio/sample.wav'</span><span class="p">)</span>
+<span class="gp">...</span>
+<span class="go">array([ 0. , 0. , 2.0868 , 1.02404, ..., 0.29888, 0.12122], dtype=float32)</span>
+</pre></div>
+</div>
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.features.onsets.SpectralOnsetProcessor.add_arguments">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">add_arguments</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parser</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">onset_method</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.features.onsets.SpectralOnsetProcessor.add_arguments" title="Link to this definition"></a></dt>
+<dd><p>Add spectral onset detection arguments to an existing parser.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>parser</strong><span class="classifier">argparse parser instance</span></dt><dd><p>Existing argparse parser object.</p>
+</dd>
+<dt><strong>onset_method</strong><span class="classifier">str, optional</span></dt><dd><p>Default onset detection method.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>parser_group</strong><span class="classifier">argparse argument group</span></dt><dd><p>Spectral onset detection argument parser group.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="madmom.features.onsets.RNNOnsetProcessor">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">madmom.features.onsets.</span></span><span class="sig-name descname"><span class="pre">RNNOnsetProcessor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.features.onsets.RNNOnsetProcessor" title="Link to this definition"></a></dt>
+<dd><p>Processor to get a onset activation function from multiple RNNs.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>online</strong><span class="classifier">bool, optional</span></dt><dd><p>Choose networks suitable for online onset detection, i.e. use
+unidirectional RNNs.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>This class uses either uni- or bi-directional RNNs. Contrary to [1], it
+uses simple tanh units as in [2]. Also the input representations changed
+to use logarithmically filtered and scaled spectrograms.</p>
+<p class="rubric">References</p>
+<div role="list" class="citation-list">
+<div class="citation" id="refdb83b069cb-1" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></span>
+<p>“Universal Onset Detection with bidirectional Long Short-Term Memory
+Neural Networks”
+Florian Eyben, Sebastian Böck, Björn Schuller and Alex Graves.
+Proceedings of the 11th International Society for Music Information
+Retrieval Conference (ISMIR), 2010.</p>
+</div>
+<div class="citation" id="refdb83b069cb-2" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></span>
+<p>“Online Real-time Onset Detection with Recurrent Neural Networks”
+Sebastian Böck, Andreas Arzt, Florian Krebs and Markus Schedl.
+Proceedings of the 15th International Conference on Digital Audio
+Effects (DAFx), 2012.</p>
+</div>
+</div>
+<p class="rubric">Examples</p>
+<p>Create a RNNOnsetProcessor and pass a file through the processor to obtain
+an onset detection function (sampled with 100 frames per second).</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">proc</span> <span class="o">=</span> <span class="n">RNNOnsetProcessor</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">proc</span>
+<span class="go">&lt;madmom.features.onsets.RNNOnsetProcessor object at 0x...&gt;</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">proc</span><span class="p">(</span><span class="s1">'tests/data/audio/sample.wav'</span><span class="p">)</span>
+<span class="go">array([0.08313, 0.0024 , ... 0.00527], dtype=float32)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="madmom.features.onsets.CNNOnsetProcessor">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">madmom.features.onsets.</span></span><span class="sig-name descname"><span class="pre">CNNOnsetProcessor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.features.onsets.CNNOnsetProcessor" title="Link to this definition"></a></dt>
+<dd><p>Processor to get a onset activation function from a CNN.</p>
+<p class="rubric">Notes</p>
+<p>The implementation follows as closely as possible the original one, but
+part of the signal pre-processing differs in minor aspects, so results can
+differ slightly, too.</p>
+<p class="rubric">References</p>
+<div role="list" class="citation-list">
+<div class="citation" id="rac1d099bdd19-1" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></span>
+<p>“Musical Onset Detection with Convolutional Neural Networks”
+Jan Schlüter and Sebastian Böck.
+Proceedings of the 6th International Workshop on Machine Learning
+and Music, 2013.</p>
+</div>
+</div>
+<p class="rubric">Examples</p>
+<p>Create a CNNOnsetProcessor and pass a file through the processor to obtain
+an onset detection function (sampled with 100 frames per second).</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">proc</span> <span class="o">=</span> <span class="n">CNNOnsetProcessor</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">proc</span>
+<span class="go">&lt;madmom.features.onsets.CNNOnsetProcessor object at 0x...&gt;</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">proc</span><span class="p">(</span><span class="s1">'tests/data/audio/sample.wav'</span><span class="p">)</span>
+<span class="go">array([0.05369, 0.04205, ... 0.00014], dtype=float32)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="madmom.features.onsets.peak_picking">
+<span class="sig-prename descclassname"><span class="pre">madmom.features.onsets.</span></span><span class="sig-name descname"><span class="pre">peak_picking</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">activations</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">threshold</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">smooth</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pre_avg</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">post_avg</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pre_max</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">post_max</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.features.onsets.peak_picking" title="Link to this definition"></a></dt>
+<dd><p>Perform thresholding and peak-picking on the given activation function.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>activations</strong><span class="classifier">numpy array</span></dt><dd><p>Activation function.</p>
+</dd>
+<dt><strong>threshold</strong><span class="classifier">float</span></dt><dd><p>Threshold for peak-picking</p>
+</dd>
+<dt><strong>smooth</strong><span class="classifier">int or numpy array, optional</span></dt><dd><p>Smooth the activation function with the kernel (size).</p>
+</dd>
+<dt><strong>pre_avg</strong><span class="classifier">int, optional</span></dt><dd><p>Use <cite>pre_avg</cite> frames past information for moving average.</p>
+</dd>
+<dt><strong>post_avg</strong><span class="classifier">int, optional</span></dt><dd><p>Use <cite>post_avg</cite> frames future information for moving average.</p>
+</dd>
+<dt><strong>pre_max</strong><span class="classifier">int, optional</span></dt><dd><p>Use <cite>pre_max</cite> frames past information for moving maximum.</p>
+</dd>
+<dt><strong>post_max</strong><span class="classifier">int, optional</span></dt><dd><p>Use <cite>post_max</cite> frames future information for moving maximum.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>peak_idx</strong><span class="classifier">numpy array</span></dt><dd><p>Indices of the detected peaks.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><code class="xref py py-func docutils literal notranslate"><span class="pre">smooth()</span></code></dt><dd></dd>
+</dl>
+</div>
+<p class="rubric">Notes</p>
+<p>If no moving average is needed (e.g. the activations are independent of
+the signal’s level as for neural network activations), set <cite>pre_avg</cite> and
+<cite>post_avg</cite> to 0.
+For peak picking of local maxima, set <cite>pre_max</cite> and  <cite>post_max</cite> to 1.
+For online peak picking, set all <cite>post_</cite> parameters to 0.</p>
+<p class="rubric">References</p>
+<div role="list" class="citation-list">
+<div class="citation" id="r13d3763fb1f7-1" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></span>
+<p>Sebastian Böck, Florian Krebs and Markus Schedl,
+“Evaluating the Online Capabilities of Onset Detection Methods”,
+Proceedings of the 13th International Society for Music Information
+Retrieval Conference (ISMIR), 2012.</p>
+</div>
+</div>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="madmom.features.onsets.OnsetPeakPickingProcessor">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">madmom.features.onsets.</span></span><span class="sig-name descname"><span class="pre">OnsetPeakPickingProcessor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">threshold</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.5</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">smooth</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pre_avg</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">post_avg</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pre_max</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">post_max</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">combine</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.03</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">delay</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">online</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fps</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">100</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.features.onsets.OnsetPeakPickingProcessor" title="Link to this definition"></a></dt>
+<dd><p>This class implements the onset peak-picking functionality.
+It transparently converts the chosen values from seconds to frames.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>threshold</strong><span class="classifier">float</span></dt><dd><p>Threshold for peak-picking.</p>
+</dd>
+<dt><strong>smooth</strong><span class="classifier">float, optional</span></dt><dd><p>Smooth the activation function over <cite>smooth</cite> seconds.</p>
+</dd>
+<dt><strong>pre_avg</strong><span class="classifier">float, optional</span></dt><dd><p>Use <cite>pre_avg</cite> seconds past information for moving average.</p>
+</dd>
+<dt><strong>post_avg</strong><span class="classifier">float, optional</span></dt><dd><p>Use <cite>post_avg</cite> seconds future information for moving average.</p>
+</dd>
+<dt><strong>pre_max</strong><span class="classifier">float, optional</span></dt><dd><p>Use <cite>pre_max</cite> seconds past information for moving maximum.</p>
+</dd>
+<dt><strong>post_max</strong><span class="classifier">float, optional</span></dt><dd><p>Use <cite>post_max</cite> seconds future information for moving maximum.</p>
+</dd>
+<dt><strong>combine</strong><span class="classifier">float, optional</span></dt><dd><p>Only report one onset within <cite>combine</cite> seconds.</p>
+</dd>
+<dt><strong>delay</strong><span class="classifier">float, optional</span></dt><dd><p>Report the detected onsets <cite>delay</cite> seconds delayed.</p>
+</dd>
+<dt><strong>online</strong><span class="classifier">bool, optional</span></dt><dd><p>Use online peak-picking, i.e. no future information.</p>
+</dd>
+<dt><strong>fps</strong><span class="classifier">float, optional</span></dt><dd><p>Frames per second used for conversion of timings.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>onsets</strong><span class="classifier">numpy array</span></dt><dd><p>Detected onsets [seconds].</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>If no moving average is needed (e.g. the activations are independent of
+the signal’s level as for neural network activations), <cite>pre_avg</cite> and
+<cite>post_avg</cite> should be set to 0.
+For peak picking of local maxima, set <cite>pre_max</cite> &gt;= 1. / <cite>fps</cite> and
+<cite>post_max</cite> &gt;= 1. / <cite>fps</cite>.
+For online peak picking, all <cite>post_</cite> parameters are set to 0.</p>
+<p class="rubric">References</p>
+<div role="list" class="citation-list">
+<div class="citation" id="r39c174bb3cd0-1" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></span>
+<p>Sebastian Böck, Florian Krebs and Markus Schedl,
+“Evaluating the Online Capabilities of Onset Detection Methods”,
+Proceedings of the 13th International Society for Music Information
+Retrieval Conference (ISMIR), 2012.</p>
+</div>
+</div>
+<p class="rubric">Examples</p>
+<p>Create a PeakPickingProcessor. The returned array represents the positions
+of the onsets in seconds, thus the expected sampling rate has to be given.</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">proc</span> <span class="o">=</span> <span class="n">OnsetPeakPickingProcessor</span><span class="p">(</span><span class="n">fps</span><span class="o">=</span><span class="mi">100</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">proc</span>
+<span class="go">&lt;madmom.features.onsets.OnsetPeakPickingProcessor object at 0x...&gt;</span>
+</pre></div>
+</div>
+<p>Call this OnsetPeakPickingProcessor with the onset activation function from
+an RNNOnsetProcessor to obtain the onset positions.</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">act</span> <span class="o">=</span> <span class="n">RNNOnsetProcessor</span><span class="p">()(</span><span class="s1">'tests/data/audio/sample.wav'</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">proc</span><span class="p">(</span><span class="n">act</span><span class="p">)</span>
+<span class="go">array([0.09, 0.29, 0.45, ..., 2.34, 2.49, 2.67])</span>
+</pre></div>
+</div>
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.features.onsets.OnsetPeakPickingProcessor.reset">
+<span class="sig-name descname"><span class="pre">reset</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#madmom.features.onsets.OnsetPeakPickingProcessor.reset" title="Link to this definition"></a></dt>
+<dd><p>Reset OnsetPeakPickingProcessor.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.features.onsets.OnsetPeakPickingProcessor.process_offline">
+<span class="sig-name descname"><span class="pre">process_offline</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">activations</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.features.onsets.OnsetPeakPickingProcessor.process_offline" title="Link to this definition"></a></dt>
+<dd><p>Detect the onsets in the given activation function.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>activations</strong><span class="classifier">numpy array</span></dt><dd><p>Onset activation function.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>onsets</strong><span class="classifier">numpy array</span></dt><dd><p>Detected onsets [seconds].</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.features.onsets.OnsetPeakPickingProcessor.process_online">
+<span class="sig-name descname"><span class="pre">process_online</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">activations</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reset</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.features.onsets.OnsetPeakPickingProcessor.process_online" title="Link to this definition"></a></dt>
+<dd><p>Detect the onsets in the given activation function.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>activations</strong><span class="classifier">numpy array</span></dt><dd><p>Onset activation function.</p>
+</dd>
+<dt><strong>reset</strong><span class="classifier">bool, optional</span></dt><dd><p>Reset the processor to its initial state before processing.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>onsets</strong><span class="classifier">numpy array</span></dt><dd><p>Detected onsets [seconds].</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.features.onsets.OnsetPeakPickingProcessor.process_sequence">
+<span class="sig-name descname"><span class="pre">process_sequence</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">activations</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.features.onsets.OnsetPeakPickingProcessor.process_sequence" title="Link to this definition"></a></dt>
+<dd><p>Detect the onsets in the given activation function.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>activations</strong><span class="classifier">numpy array</span></dt><dd><p>Onset activation function.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>onsets</strong><span class="classifier">numpy array</span></dt><dd><p>Detected onsets [seconds].</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.features.onsets.OnsetPeakPickingProcessor.add_arguments">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">add_arguments</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parser</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">threshold</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.5</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">smooth</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pre_avg</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">post_avg</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pre_max</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">post_max</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">combine</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.03</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">delay</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.features.onsets.OnsetPeakPickingProcessor.add_arguments" title="Link to this definition"></a></dt>
+<dd><p>Add onset peak-picking related arguments to an existing parser.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>parser</strong><span class="classifier">argparse parser instance</span></dt><dd><p>Existing argparse parser object.</p>
+</dd>
+<dt><strong>threshold</strong><span class="classifier">float</span></dt><dd><p>Threshold for peak-picking.</p>
+</dd>
+<dt><strong>smooth</strong><span class="classifier">float, optional</span></dt><dd><p>Smooth the activation function over <cite>smooth</cite> seconds.</p>
+</dd>
+<dt><strong>pre_avg</strong><span class="classifier">float, optional</span></dt><dd><p>Use <cite>pre_avg</cite> seconds past information for moving average.</p>
+</dd>
+<dt><strong>post_avg</strong><span class="classifier">float, optional</span></dt><dd><p>Use <cite>post_avg</cite> seconds future information for moving average.</p>
+</dd>
+<dt><strong>pre_max</strong><span class="classifier">float, optional</span></dt><dd><p>Use <cite>pre_max</cite> seconds past information for moving maximum.</p>
+</dd>
+<dt><strong>post_max</strong><span class="classifier">float, optional</span></dt><dd><p>Use <cite>post_max</cite> seconds future information for moving maximum.</p>
+</dd>
+<dt><strong>combine</strong><span class="classifier">float, optional</span></dt><dd><p>Only report one onset within <cite>combine</cite> seconds.</p>
+</dd>
+<dt><strong>delay</strong><span class="classifier">float, optional</span></dt><dd><p>Report the detected onsets <cite>delay</cite> seconds delayed.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>parser_group</strong><span class="classifier">argparse argument group</span></dt><dd><p>Onset peak-picking argument parser group.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>Parameters are included in the group only if they are not ‘None’.</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="notes_hmm.html" class="btn btn-neutral float-left" title="madmom.features.notes_hmm" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="tempo.html" class="btn btn-neutral float-right" title="madmom.features.tempo" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2015, madmom development team.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

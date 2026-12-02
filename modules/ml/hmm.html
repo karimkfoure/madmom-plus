@@ -1,0 +1,656 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>madmom.ml.hmm &mdash; madmom-plus 0.17.0.dev1 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=be04d461"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="madmom.ml.nn" href="nn.html" />
+    <link rel="prev" title="madmom.ml.gmm" href="gmm.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            madmom-plus
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../compatibility.html">Compatibility and source credits</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../native.html">Native online beat core</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../online-processing.html">Downbeat tracking options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../usage.html">Usage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../tutorial.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../development.html">Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../citation.html">Citation</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API Reference</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../audio.html">madmom.audio</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../features.html">madmom.features</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../io.html">madmom.io</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../ml.html">madmom.ml</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="../ml.html#submodules">Submodules</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="crf.html">madmom.ml.crf</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gmm.html">madmom.ml.gmm</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">madmom.ml.hmm</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#notes">Notes</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.ml.hmm.DiscreteObservationModel"><code class="docutils literal notranslate"><span class="pre">DiscreteObservationModel</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.ml.hmm.HMM"><code class="docutils literal notranslate"><span class="pre">HMM</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.ml.hmm.HiddenMarkovModel"><code class="docutils literal notranslate"><span class="pre">HiddenMarkovModel</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.ml.hmm.ObservationModel"><code class="docutils literal notranslate"><span class="pre">ObservationModel</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.ml.hmm.TransitionModel"><code class="docutils literal notranslate"><span class="pre">TransitionModel</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="nn.html">madmom.ml.nn</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../utils.html">madmom.utils</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../processors.html">madmom.processors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../evaluation.html">madmom.evaluation</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">madmom-plus</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../ml.html">madmom.ml</a></li>
+      <li class="breadcrumb-item active">madmom.ml.hmm</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/modules/ml/hmm.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-madmom.ml.hmm">
+<span id="madmom-ml-hmm"></span><h1>madmom.ml.hmm<a class="headerlink" href="#module-madmom.ml.hmm" title="Link to this heading"></a></h1>
+<p>This module contains Hidden Markov Model (HMM) functionality.</p>
+<section id="notes">
+<h2>Notes<a class="headerlink" href="#notes" title="Link to this heading"></a></h2>
+<p>If you want to change this module and use it interactively, use pyximport:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pyximport</span>
+<span class="n">pyximport</span><span class="o">.</span><span class="n">install</span><span class="p">(</span><span class="n">reload_support</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+                  <span class="n">setup_args</span><span class="o">=</span><span class="p">{</span><span class="s1">'include_dirs'</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">get_include</span><span class="p">()})</span>
+</pre></div>
+</div>
+</section>
+<dl class="py class">
+<dt class="sig sig-object py" id="madmom.ml.hmm.DiscreteObservationModel">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">madmom.ml.hmm.</span></span><span class="sig-name descname"><span class="pre">DiscreteObservationModel</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">observation_probabilities</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.ml.hmm.DiscreteObservationModel" title="Link to this definition"></a></dt>
+<dd><p>Simple discrete observation model that takes an observation matrix of the
+form (num_states x num_observations) containing P(observation | state).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>observation_probabilities</strong><span class="classifier">numpy array</span></dt><dd><p>Observation probabilities as a 2D array of shape (num_observations,
+num_states). Has to sum to 1 over the second axis, since it
+represents P(observation | state).</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<p>Assuming two states and three observation types, instantiate a discrete
+observation model:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">om</span> <span class="o">=</span> <span class="n">DiscreteObservationModel</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.4</span><span class="p">],</span>
+<span class="gp">... </span>                                        <span class="p">[</span><span class="mf">0.7</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">]]))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">om</span>
+<span class="go">&lt;madmom.ml.hmm.DiscreteObservationModel object at 0x...&gt;</span>
+</pre></div>
+</div>
+<p>If the probabilities do not sum to 1, it throws a ValueError:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">om</span> <span class="o">=</span> <span class="n">DiscreteObservationModel</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">],</span>
+<span class="gp">... </span>                                        <span class="p">[</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">]]))</span>
+<span class="gp">...</span>
+<span class="gt">Traceback (most recent call last):</span>
+<span class="c">...</span>
+<span class="gr">ValueError</span>: <span class="n">Not a probability distribution.</span>
+</pre></div>
+</div>
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.ml.hmm.DiscreteObservationModel.densities">
+<span class="sig-name descname"><span class="pre">densities</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">observations</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.ml.hmm.DiscreteObservationModel.densities" title="Link to this definition"></a></dt>
+<dd><p>Densities of the observations.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>observations</strong><span class="classifier">numpy array</span></dt><dd><p>Observations.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>numpy array</dt><dd><p>Densities of the observations.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.ml.hmm.DiscreteObservationModel.log_densities">
+<span class="sig-name descname"><span class="pre">log_densities</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">observations</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.ml.hmm.DiscreteObservationModel.log_densities" title="Link to this definition"></a></dt>
+<dd><p>Log densities of the observations.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>observations</strong><span class="classifier">numpy array</span></dt><dd><p>Observations.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>numpy array</dt><dd><p>Log densities of the observations.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="madmom.ml.hmm.HMM">
+<span class="sig-prename descclassname"><span class="pre">madmom.ml.hmm.</span></span><span class="sig-name descname"><span class="pre">HMM</span></span><a class="headerlink" href="#madmom.ml.hmm.HMM" title="Link to this definition"></a></dt>
+<dd><p>alias of <a class="reference internal" href="#madmom.ml.hmm.HiddenMarkovModel" title="madmom.ml.hmm.HiddenMarkovModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">HiddenMarkovModel</span></code></a></p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="madmom.ml.hmm.HiddenMarkovModel">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">madmom.ml.hmm.</span></span><span class="sig-name descname"><span class="pre">HiddenMarkovModel</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">transition_model</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">observation_model</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">initial_distribution</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.ml.hmm.HiddenMarkovModel" title="Link to this definition"></a></dt>
+<dd><p>Hidden Markov Model</p>
+<p>To search for the best path through the state space with the Viterbi
+algorithm, the following parameters must be defined.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>transition_model</strong><span class="classifier"><a class="reference internal" href="#madmom.ml.hmm.TransitionModel" title="madmom.ml.hmm.TransitionModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">TransitionModel</span></code></a> instance</span></dt><dd><p>Transition model.</p>
+</dd>
+<dt><strong>observation_model</strong><span class="classifier"><a class="reference internal" href="#madmom.ml.hmm.ObservationModel" title="madmom.ml.hmm.ObservationModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">ObservationModel</span></code></a> instance</span></dt><dd><p>Observation model.</p>
+</dd>
+<dt><strong>initial_distribution</strong><span class="classifier">numpy array, optional</span></dt><dd><p>Initial state distribution; if ‘None’ a uniform distribution is
+assumed.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<p>Create a simple HMM with two states and three observation types. The
+initial distribution is uniform.</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">tm</span> <span class="o">=</span> <span class="n">TransitionModel</span><span class="o">.</span><span class="n">from_dense</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span>
+<span class="gp">... </span>                                <span class="p">[</span><span class="mf">0.7</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">,</span> <span class="mf">0.6</span><span class="p">,</span> <span class="mf">0.4</span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">om</span> <span class="o">=</span> <span class="n">DiscreteObservationModel</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mf">0.2</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">],</span>
+<span class="gp">... </span>                                        <span class="p">[</span><span class="mf">0.7</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">]]))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">hmm</span> <span class="o">=</span> <span class="n">HiddenMarkovModel</span><span class="p">(</span><span class="n">tm</span><span class="p">,</span> <span class="n">om</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Now we can decode the most probable state sequence and get the
+log-probability of the sequence</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">seq</span><span class="p">,</span> <span class="n">log_p</span> <span class="o">=</span> <span class="n">hmm</span><span class="o">.</span><span class="n">viterbi</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">log_p</span>
+<span class="go">-12.87...</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">seq</span>
+<span class="go">array([1, 1, 0, 0, 1, 1, 1, 0, 0], dtype=uint32)</span>
+</pre></div>
+</div>
+<p>Compute the forward variables:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">hmm</span><span class="o">.</span><span class="n">forward</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">])</span>
+<span class="go">array([[ 0.34667,  0.65333],</span>
+<span class="go">       [ 0.33171,  0.66829],</span>
+<span class="go">       [ 0.83814,  0.16186],</span>
+<span class="go">       [ 0.86645,  0.13355],</span>
+<span class="go">       [ 0.38502,  0.61498],</span>
+<span class="go">       [ 0.33539,  0.66461],</span>
+<span class="go">       [ 0.33063,  0.66937],</span>
+<span class="go">       [ 0.81179,  0.18821],</span>
+<span class="go">       [ 0.84231,  0.15769]])</span>
+</pre></div>
+</div>
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.ml.hmm.HiddenMarkovModel.forward">
+<span class="sig-name descname"><span class="pre">forward</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">observations</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reset</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.ml.hmm.HiddenMarkovModel.forward" title="Link to this definition"></a></dt>
+<dd><p>Compute the forward variables at each time step. Instead of computing
+in the log domain, we normalise at each step, which is faster for the
+forward algorithm.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>observations</strong><span class="classifier">numpy array, shape (num_frames, num_densities)</span></dt><dd><p>Observations to compute the forward variables for.</p>
+</dd>
+<dt><strong>reset</strong><span class="classifier">bool, optional</span></dt><dd><p>Reset the HMM to its initial state before computing the forward
+variables.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>numpy array, shape (num_observations, num_states)</dt><dd><p>Forward variables.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.ml.hmm.HiddenMarkovModel.forward_generator">
+<span class="sig-name descname"><span class="pre">forward_generator</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">observations</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">block_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.ml.hmm.HiddenMarkovModel.forward_generator" title="Link to this definition"></a></dt>
+<dd><p>Compute the forward variables at each time step. Instead of computing
+in the log domain, we normalise at each step, which is faster for
+the forward algorithm. This function is a generator that yields the
+forward variables for each time step individually to save memory.
+The observation densities are computed block-wise to save Python calls
+in the inner loops.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>observations</strong><span class="classifier">numpy array</span></dt><dd><p>Observations to compute the forward variables for.</p>
+</dd>
+<dt><strong>block_size</strong><span class="classifier">int, optional</span></dt><dd><p>Block size for the block-wise computation of observation densities.
+If ‘None’, all observation densities will be computed at once.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Yields<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>numpy array, shape (num_states,)</dt><dd><p>Forward variables.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.ml.hmm.HiddenMarkovModel.forward_states">
+<span class="sig-name descname"><span class="pre">forward_states</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">observations</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reset</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.ml.hmm.HiddenMarkovModel.forward_states" title="Link to this definition"></a></dt>
+<dd><p>Return each frame’s most likely forward state.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>observations</strong><span class="classifier">numpy array, shape (num_frames, num_densities)</span></dt><dd><p>Observations to compute the forward states for.</p>
+</dd>
+<dt><strong>reset</strong><span class="classifier">bool, optional</span></dt><dd><p>Reset the HMM to its initial state before computing the states.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>numpy array, shape (num_observations,)</dt><dd><p>Index of each frame’s most likely forward state.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>The result is identical to <code class="docutils literal notranslate"><span class="pre">forward(...).argmax(axis=1)</span></code>. The
+recursion keeps only one posterior row, so long recordings do not
+require a dense frame-by-state matrix. State and reset behavior match
+<a class="reference internal" href="#madmom.ml.hmm.HiddenMarkovModel.forward" title="madmom.ml.hmm.HiddenMarkovModel.forward"><code class="xref py py-meth docutils literal notranslate"><span class="pre">forward()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.ml.hmm.HiddenMarkovModel.reset">
+<span class="sig-name descname"><span class="pre">reset</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">initial_distribution</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.ml.hmm.HiddenMarkovModel.reset" title="Link to this definition"></a></dt>
+<dd><p>Reset the HMM to its initial state.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>initial_distribution</strong><span class="classifier">numpy array, optional</span></dt><dd><p>Reset to this initial state distribution.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.ml.hmm.HiddenMarkovModel.viterbi">
+<span class="sig-name descname"><span class="pre">viterbi</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">observations</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.ml.hmm.HiddenMarkovModel.viterbi" title="Link to this definition"></a></dt>
+<dd><p>Determine the best path with the Viterbi algorithm.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>observations</strong><span class="classifier">numpy array</span></dt><dd><p>Observations to decode the optimal path for.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>path</strong><span class="classifier">numpy array</span></dt><dd><p>Best state-space path sequence.</p>
+</dd>
+<dt><strong>log_prob</strong><span class="classifier">float</span></dt><dd><p>Corresponding log probability.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="madmom.ml.hmm.ObservationModel">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">madmom.ml.hmm.</span></span><span class="sig-name descname"><span class="pre">ObservationModel</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pointers</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.ml.hmm.ObservationModel" title="Link to this definition"></a></dt>
+<dd><p>Observation model class for a HMM.</p>
+<p>The observation model is defined as a plain 1D numpy arrays <cite>pointers</cite> and
+the methods <cite>log_densities()</cite> and <cite>densities()</cite> which return 2D numpy
+arrays with the (log) densities of the observations.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>pointers</strong><span class="classifier">numpy array (num_states,)</span></dt><dd><p>Pointers from HMM states to the correct densities. The length of the
+array must be equal to the number of states of the HMM and pointing
+from each state to the corresponding column of the array returned
+by one of the <cite>log_densities()</cite> or <cite>densities()</cite> methods. The
+<cite>pointers</cite> type must be np.uint32.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><a class="reference internal" href="#madmom.ml.hmm.ObservationModel.log_densities" title="madmom.ml.hmm.ObservationModel.log_densities"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ObservationModel.log_densities</span></code></a></dt><dd></dd>
+<dt><a class="reference internal" href="#madmom.ml.hmm.ObservationModel.densities" title="madmom.ml.hmm.ObservationModel.densities"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ObservationModel.densities</span></code></a></dt><dd></dd>
+</dl>
+</div>
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.ml.hmm.ObservationModel.densities">
+<span class="sig-name descname"><span class="pre">densities</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">observations</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.ml.hmm.ObservationModel.densities" title="Link to this definition"></a></dt>
+<dd><p>Densities (or probabilities) of the observations for each state.</p>
+<p>This defaults to computing the exp of the <cite>log_densities</cite>.
+You can provide a special implementation to speed-up everything.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>observations</strong><span class="classifier">numpy array</span></dt><dd><p>Observations.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>numpy array</dt><dd><p>Densities as a 2D numpy array with the number of rows being equal
+to the number of observations and the columns representing the
+different observation log probability densities. The type must be
+np.float.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.ml.hmm.ObservationModel.log_densities">
+<span class="sig-name descname"><span class="pre">log_densities</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">observations</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.ml.hmm.ObservationModel.log_densities" title="Link to this definition"></a></dt>
+<dd><p>Log densities (or probabilities) of the observations for each state.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>observations</strong><span class="classifier">numpy array</span></dt><dd><p>Observations.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>numpy array</dt><dd><p>Log densities as a 2D numpy array with the number of rows being
+equal to the number of observations and the columns representing
+the different observation log probability densities. The type must
+be np.float.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="madmom.ml.hmm.TransitionModel">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">madmom.ml.hmm.</span></span><span class="sig-name descname"><span class="pre">TransitionModel</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">states</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pointers</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">probabilities</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.ml.hmm.TransitionModel" title="Link to this definition"></a></dt>
+<dd><p>Transition model class for a HMM.</p>
+<p>The transition model is defined similar to a scipy compressed sparse row
+matrix and holds all transition probabilities from one state to an other.
+This allows an efficient Viterbi decoding of the HMM.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>states</strong><span class="classifier">numpy array</span></dt><dd><p>All states transitioning to state s are stored in:
+states[pointers[s]:pointers[s+1]]</p>
+</dd>
+<dt><strong>pointers</strong><span class="classifier">numpy array</span></dt><dd><p>Pointers for the <cite>states</cite> array for state s.</p>
+</dd>
+<dt><strong>probabilities</strong><span class="classifier">numpy array</span></dt><dd><p>The corresponding transition are stored in:
+probabilities[pointers[s]:pointers[s+1]].</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><code class="xref py py-obj docutils literal notranslate"><span class="pre">scipy.sparse.csr_matrix</span></code></dt><dd></dd>
+</dl>
+</div>
+<p class="rubric">Notes</p>
+<p>This class should be either used for loading saved transition models or
+being sub-classed to define a specific transition model.</p>
+<p class="rubric">Examples</p>
+<p>Create a simple transition model with two states using a list of
+transitions and their probabilities</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">tm</span> <span class="o">=</span> <span class="n">TransitionModel</span><span class="o">.</span><span class="n">from_dense</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span>
+<span class="gp">... </span>                                <span class="p">[</span><span class="mf">0.8</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">,</span> <span class="mf">0.7</span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">tm</span>
+<span class="go">&lt;madmom.ml.hmm.TransitionModel object at 0x...&gt;</span>
+</pre></div>
+</div>
+<p>TransitionModel.from_dense will check if the supplied probabilities for
+each state sum to 1 (and thus represent a correct probability distribution)</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">tm</span> <span class="o">=</span> <span class="n">TransitionModel</span><span class="o">.</span><span class="n">from_dense</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">])</span>
+<span class="gp">...</span>
+<span class="gt">Traceback (most recent call last):</span>
+<span class="c">...</span>
+<span class="gr">ValueError</span>: <span class="n">Not a probability distribution.</span>
+</pre></div>
+</div>
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.ml.hmm.TransitionModel.from_dense">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">from_dense</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cls</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">states</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">prev_states</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">probabilities</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.ml.hmm.TransitionModel.from_dense" title="Link to this definition"></a></dt>
+<dd><p>Instantiate a TransitionModel from dense transitions.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>states</strong><span class="classifier">numpy array, shape (num_transitions,)</span></dt><dd><p>Array with states (i.e. destination states).</p>
+</dd>
+<dt><strong>prev_states</strong><span class="classifier">numpy array, shape (num_transitions,)</span></dt><dd><p>Array with previous states (i.e. origination states).</p>
+</dd>
+<dt><strong>probabilities</strong><span class="classifier">numpy array, shape (num_transitions,)</span></dt><dd><p>Transition probabilities.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><a class="reference internal" href="#madmom.ml.hmm.TransitionModel" title="madmom.ml.hmm.TransitionModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">TransitionModel</span></code></a> instance</dt><dd><p>TransitionModel instance.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="madmom.ml.hmm.TransitionModel.log_probabilities">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">log_probabilities</span></span><a class="headerlink" href="#madmom.ml.hmm.TransitionModel.log_probabilities" title="Link to this definition"></a></dt>
+<dd><p>Transition log probabilities.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.ml.hmm.TransitionModel.make_dense">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">make_dense</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">states</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pointers</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">probabilities</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.ml.hmm.TransitionModel.make_dense" title="Link to this definition"></a></dt>
+<dd><p>Return a dense representation of sparse transitions.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>states</strong><span class="classifier">numpy array</span></dt><dd><p>All states transitioning to state s are returned in:
+states[pointers[s]:pointers[s+1]]</p>
+</dd>
+<dt><strong>pointers</strong><span class="classifier">numpy array</span></dt><dd><p>Pointers for the <cite>states</cite> array for state s.</p>
+</dd>
+<dt><strong>probabilities</strong><span class="classifier">numpy array</span></dt><dd><p>The corresponding transition are returned in:
+probabilities[pointers[s]:pointers[s+1]].</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>states</strong><span class="classifier">numpy array, shape (num_transitions,)</span></dt><dd><p>Array with states (i.e. destination states).</p>
+</dd>
+<dt><strong>prev_states</strong><span class="classifier">numpy array, shape (num_transitions,)</span></dt><dd><p>Array with previous states (i.e. origination states).</p>
+</dd>
+<dt><strong>probabilities</strong><span class="classifier">numpy array, shape (num_transitions,)</span></dt><dd><p>Transition probabilities.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><a class="reference internal" href="#madmom.ml.hmm.TransitionModel" title="madmom.ml.hmm.TransitionModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">TransitionModel</span></code></a></dt><dd></dd>
+</dl>
+</div>
+<p class="rubric">Notes</p>
+<p>Three 1D numpy arrays of same length must be given. The indices
+correspond to each other, i.e. the first entry of all three arrays
+define the transition from the state defined prev_states[0] to that
+defined in states[0] with the probability defined in probabilities[0].</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.ml.hmm.TransitionModel.make_sparse">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">make_sparse</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">states</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">prev_states</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">probabilities</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.ml.hmm.TransitionModel.make_sparse" title="Link to this definition"></a></dt>
+<dd><p>Return a sparse representation of dense transitions.</p>
+<p>This method removes all duplicate states and thus allows an efficient
+Viterbi decoding of the HMM.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>states</strong><span class="classifier">numpy array, shape (num_transitions,)</span></dt><dd><p>Array with states (i.e. destination states).</p>
+</dd>
+<dt><strong>prev_states</strong><span class="classifier">numpy array, shape (num_transitions,)</span></dt><dd><p>Array with previous states (i.e. origination states).</p>
+</dd>
+<dt><strong>probabilities</strong><span class="classifier">numpy array, shape (num_transitions,)</span></dt><dd><p>Transition probabilities.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>states</strong><span class="classifier">numpy array</span></dt><dd><p>All states transitioning to state s are returned in:
+states[pointers[s]:pointers[s+1]]</p>
+</dd>
+<dt><strong>pointers</strong><span class="classifier">numpy array</span></dt><dd><p>Pointers for the <cite>states</cite> array for state s.</p>
+</dd>
+<dt><strong>probabilities</strong><span class="classifier">numpy array</span></dt><dd><p>The corresponding transition are returned in:
+probabilities[pointers[s]:pointers[s+1]].</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><a class="reference internal" href="#madmom.ml.hmm.TransitionModel" title="madmom.ml.hmm.TransitionModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">TransitionModel</span></code></a></dt><dd></dd>
+</dl>
+</div>
+<p class="rubric">Notes</p>
+<p>Three 1D numpy arrays of same length must be given. The indices
+correspond to each other, i.e. the first entry of all three arrays
+define the transition from the state defined prev_states[0] to that
+defined in states[0] with the probability defined in probabilities[0].</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="madmom.ml.hmm.TransitionModel.num_states">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">num_states</span></span><a class="headerlink" href="#madmom.ml.hmm.TransitionModel.num_states" title="Link to this definition"></a></dt>
+<dd><p>Number of states.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="madmom.ml.hmm.TransitionModel.num_transitions">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">num_transitions</span></span><a class="headerlink" href="#madmom.ml.hmm.TransitionModel.num_transitions" title="Link to this definition"></a></dt>
+<dd><p>Number of transitions.</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="gmm.html" class="btn btn-neutral float-left" title="madmom.ml.gmm" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="nn.html" class="btn btn-neutral float-right" title="madmom.ml.nn" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2015, madmom development team.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

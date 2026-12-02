@@ -1,0 +1,1063 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>madmom.audio.spectrogram &mdash; madmom-plus 0.17.0.dev1 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=be04d461"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="madmom.audio.cepstrogram" href="cepstrogram.html" />
+    <link rel="prev" title="madmom.audio.stft" href="stft.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            madmom-plus
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../compatibility.html">Compatibility and source credits</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../native.html">Native online beat core</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../online-processing.html">Downbeat tracking options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../usage.html">Usage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../tutorial.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../development.html">Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../citation.html">Citation</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API Reference</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../audio.html">madmom.audio</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../audio.html#notes">Notes</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../audio.html#submodules">Submodules</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="signal.html">madmom.audio.signal</a></li>
+<li class="toctree-l3"><a class="reference internal" href="filters.html">madmom.audio.filters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="comb_filters.html">madmom.audio.comb_filters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="stft.html">madmom.audio.stft</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">madmom.audio.spectrogram</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.audio.spectrogram.spec"><code class="docutils literal notranslate"><span class="pre">spec()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.audio.spectrogram.tuning_frequency"><code class="docutils literal notranslate"><span class="pre">tuning_frequency()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.audio.spectrogram.Spectrogram"><code class="docutils literal notranslate"><span class="pre">Spectrogram</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.audio.spectrogram.SpectrogramProcessor"><code class="docutils literal notranslate"><span class="pre">SpectrogramProcessor</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.audio.spectrogram.FilteredSpectrogram"><code class="docutils literal notranslate"><span class="pre">FilteredSpectrogram</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.audio.spectrogram.FilteredSpectrogramProcessor"><code class="docutils literal notranslate"><span class="pre">FilteredSpectrogramProcessor</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.audio.spectrogram.LogarithmicSpectrogram"><code class="docutils literal notranslate"><span class="pre">LogarithmicSpectrogram</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.audio.spectrogram.LogarithmicSpectrogramProcessor"><code class="docutils literal notranslate"><span class="pre">LogarithmicSpectrogramProcessor</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.audio.spectrogram.LogarithmicFilteredSpectrogram"><code class="docutils literal notranslate"><span class="pre">LogarithmicFilteredSpectrogram</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.audio.spectrogram.LogarithmicFilteredSpectrogramProcessor"><code class="docutils literal notranslate"><span class="pre">LogarithmicFilteredSpectrogramProcessor</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.audio.spectrogram.SpectrogramDifference"><code class="docutils literal notranslate"><span class="pre">SpectrogramDifference</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.audio.spectrogram.SpectrogramDifferenceProcessor"><code class="docutils literal notranslate"><span class="pre">SpectrogramDifferenceProcessor</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.audio.spectrogram.SuperFluxProcessor"><code class="docutils literal notranslate"><span class="pre">SuperFluxProcessor</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.audio.spectrogram.MultiBandSpectrogram"><code class="docutils literal notranslate"><span class="pre">MultiBandSpectrogram</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.audio.spectrogram.MultiBandSpectrogramProcessor"><code class="docutils literal notranslate"><span class="pre">MultiBandSpectrogramProcessor</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.audio.spectrogram.SemitoneBandpassSpectrogram"><code class="docutils literal notranslate"><span class="pre">SemitoneBandpassSpectrogram</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="cepstrogram.html">madmom.audio.cepstrogram</a></li>
+<li class="toctree-l3"><a class="reference internal" href="chroma.html">madmom.audio.chroma</a></li>
+<li class="toctree-l3"><a class="reference internal" href="hpss.html">madmom.audio.hpss</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../features.html">madmom.features</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../io.html">madmom.io</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ml.html">madmom.ml</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../utils.html">madmom.utils</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../processors.html">madmom.processors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../evaluation.html">madmom.evaluation</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">madmom-plus</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../audio.html">madmom.audio</a></li>
+      <li class="breadcrumb-item active">madmom.audio.spectrogram</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/modules/audio/spectrogram.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-madmom.audio.spectrogram">
+<span id="madmom-audio-spectrogram"></span><h1>madmom.audio.spectrogram<a class="headerlink" href="#module-madmom.audio.spectrogram" title="Link to this heading"></a></h1>
+<p>This module contains spectrogram related functionality.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="madmom.audio.spectrogram.spec">
+<span class="sig-prename descclassname"><span class="pre">madmom.audio.spectrogram.</span></span><span class="sig-name descname"><span class="pre">spec</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">stft</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.audio.spectrogram.spec" title="Link to this definition"></a></dt>
+<dd><p>Computes the magnitudes of the complex Short Time Fourier Transform of a
+signal.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>stft</strong><span class="classifier">numpy array</span></dt><dd><p>Complex STFT of a signal.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>spec</strong><span class="classifier">numpy array</span></dt><dd><p>Magnitude spectrogram.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="madmom.audio.spectrogram.tuning_frequency">
+<span class="sig-prename descclassname"><span class="pre">madmom.audio.spectrogram.</span></span><span class="sig-name descname"><span class="pre">tuning_frequency</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">spectrogram</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bin_frequencies</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_hist_bins</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">15</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fref</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">440.0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.audio.spectrogram.tuning_frequency" title="Link to this definition"></a></dt>
+<dd><p>Determines the tuning frequency of the audio signal based on the given
+magnitude spectrogram.</p>
+<p>To determine the tuning frequency, a weighted histogram of relative
+deviations of the spectrogram bins towards the closest semitones is built.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>spectrogram</strong><span class="classifier">numpy array</span></dt><dd><p>Magnitude spectrogram.</p>
+</dd>
+<dt><strong>bin_frequencies</strong><span class="classifier">numpy array</span></dt><dd><p>Frequencies of the spectrogram bins [Hz].</p>
+</dd>
+<dt><strong>num_hist_bins</strong><span class="classifier">int, optional</span></dt><dd><p>Number of histogram bins.</p>
+</dd>
+<dt><strong>fref</strong><span class="classifier">float, optional</span></dt><dd><p>Reference tuning frequency [Hz].</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>tuning_frequency</strong><span class="classifier">float</span></dt><dd><p>Tuning frequency [Hz].</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="madmom.audio.spectrogram.Spectrogram">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">madmom.audio.spectrogram.</span></span><span class="sig-name descname"><span class="pre">Spectrogram</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">stft</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.audio.spectrogram.Spectrogram" title="Link to this definition"></a></dt>
+<dd><p>A <a class="reference internal" href="#madmom.audio.spectrogram.Spectrogram" title="madmom.audio.spectrogram.Spectrogram"><code class="xref py py-class docutils literal notranslate"><span class="pre">Spectrogram</span></code></a> represents the magnitude spectrogram of a
+<a class="reference internal" href="stft.html#madmom.audio.stft.ShortTimeFourierTransform" title="madmom.audio.stft.ShortTimeFourierTransform"><code class="xref py py-class docutils literal notranslate"><span class="pre">audio.stft.ShortTimeFourierTransform</span></code></a>.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>stft</strong><span class="classifier"><a class="reference internal" href="stft.html#madmom.audio.stft.ShortTimeFourierTransform" title="madmom.audio.stft.ShortTimeFourierTransform"><code class="xref py py-class docutils literal notranslate"><span class="pre">audio.stft.ShortTimeFourierTransform</span></code></a> instance</span></dt><dd><p>Short Time Fourier Transform.</p>
+</dd>
+<dt><strong>kwargs</strong><span class="classifier">dict, optional</span></dt><dd><p>If no <a class="reference internal" href="stft.html#madmom.audio.stft.ShortTimeFourierTransform" title="madmom.audio.stft.ShortTimeFourierTransform"><code class="xref py py-class docutils literal notranslate"><span class="pre">audio.stft.ShortTimeFourierTransform</span></code></a> instance was
+given, one is instantiated with these additional keyword arguments.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<p>Create a <a class="reference internal" href="#madmom.audio.spectrogram.Spectrogram" title="madmom.audio.spectrogram.Spectrogram"><code class="xref py py-class docutils literal notranslate"><span class="pre">Spectrogram</span></code></a> from a
+<a class="reference internal" href="stft.html#madmom.audio.stft.ShortTimeFourierTransform" title="madmom.audio.stft.ShortTimeFourierTransform"><code class="xref py py-class docutils literal notranslate"><span class="pre">audio.stft.ShortTimeFourierTransform</span></code></a> (or anything it can be
+instantiated from:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">spec</span> <span class="o">=</span> <span class="n">Spectrogram</span><span class="p">(</span><span class="s1">'tests/data/audio/sample.wav'</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">spec</span>
+<span class="go">Spectrogram([[ 3.15249,  4.00272, ...,  0.03634,  0.03671],</span>
+<span class="go">             [ 4.28429,  2.85158, ...,  0.0219 ,  0.02227],</span>
+<span class="go">             ...,</span>
+<span class="go">             [ 4.92274, 10.27775, ...,  0.00607,  0.00593],</span>
+<span class="go">             [ 9.22709,  9.6387 , ...,  0.00981,  0.00984]], dtype=float32)</span>
+</pre></div>
+</div>
+<dl class="py property">
+<dt class="sig sig-object py" id="madmom.audio.spectrogram.Spectrogram.num_frames">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">num_frames</span></span><a class="headerlink" href="#madmom.audio.spectrogram.Spectrogram.num_frames" title="Link to this definition"></a></dt>
+<dd><p>Number of frames.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="madmom.audio.spectrogram.Spectrogram.num_bins">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">num_bins</span></span><a class="headerlink" href="#madmom.audio.spectrogram.Spectrogram.num_bins" title="Link to this definition"></a></dt>
+<dd><p>Number of bins.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="madmom.audio.spectrogram.Spectrogram.bin_frequencies">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">bin_frequencies</span></span><a class="headerlink" href="#madmom.audio.spectrogram.Spectrogram.bin_frequencies" title="Link to this definition"></a></dt>
+<dd><p>Bin frequencies.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.audio.spectrogram.Spectrogram.diff">
+<span class="sig-name descname"><span class="pre">diff</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.audio.spectrogram.Spectrogram.diff" title="Link to this definition"></a></dt>
+<dd><p>Return the difference of the magnitude spectrogram.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>kwargs</strong><span class="classifier">dict</span></dt><dd><p>Keyword arguments passed to <a class="reference internal" href="#madmom.audio.spectrogram.SpectrogramDifference" title="madmom.audio.spectrogram.SpectrogramDifference"><code class="xref py py-class docutils literal notranslate"><span class="pre">SpectrogramDifference</span></code></a>.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl>
+<dt><strong>diff</strong><span class="classifier"><a class="reference internal" href="#madmom.audio.spectrogram.SpectrogramDifference" title="madmom.audio.spectrogram.SpectrogramDifference"><code class="xref py py-class docutils literal notranslate"><span class="pre">SpectrogramDifference</span></code></a> instance</span></dt><dd><p>The differences of the magnitude spectrogram.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.audio.spectrogram.Spectrogram.filter">
+<span class="sig-name descname"><span class="pre">filter</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.audio.spectrogram.Spectrogram.filter" title="Link to this definition"></a></dt>
+<dd><p>Return a filtered version of the magnitude spectrogram.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>kwargs</strong><span class="classifier">dict</span></dt><dd><p>Keyword arguments passed to <a class="reference internal" href="#madmom.audio.spectrogram.FilteredSpectrogram" title="madmom.audio.spectrogram.FilteredSpectrogram"><code class="xref py py-class docutils literal notranslate"><span class="pre">FilteredSpectrogram</span></code></a>.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl>
+<dt><strong>filt_spec</strong><span class="classifier"><a class="reference internal" href="#madmom.audio.spectrogram.FilteredSpectrogram" title="madmom.audio.spectrogram.FilteredSpectrogram"><code class="xref py py-class docutils literal notranslate"><span class="pre">FilteredSpectrogram</span></code></a> instance</span></dt><dd><p>Filtered version of the magnitude spectrogram.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.audio.spectrogram.Spectrogram.log">
+<span class="sig-name descname"><span class="pre">log</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.audio.spectrogram.Spectrogram.log" title="Link to this definition"></a></dt>
+<dd><p>Return a logarithmically scaled version of the magnitude spectrogram.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>kwargs</strong><span class="classifier">dict</span></dt><dd><p>Keyword arguments passed to <a class="reference internal" href="#madmom.audio.spectrogram.LogarithmicSpectrogram" title="madmom.audio.spectrogram.LogarithmicSpectrogram"><code class="xref py py-class docutils literal notranslate"><span class="pre">LogarithmicSpectrogram</span></code></a>.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl>
+<dt><strong>log_spec</strong><span class="classifier"><a class="reference internal" href="#madmom.audio.spectrogram.LogarithmicSpectrogram" title="madmom.audio.spectrogram.LogarithmicSpectrogram"><code class="xref py py-class docutils literal notranslate"><span class="pre">LogarithmicSpectrogram</span></code></a> instance</span></dt><dd><p>Logarithmically scaled version of the magnitude spectrogram.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.audio.spectrogram.Spectrogram.tuning_frequency">
+<span class="sig-name descname"><span class="pre">tuning_frequency</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.audio.spectrogram.Spectrogram.tuning_frequency" title="Link to this definition"></a></dt>
+<dd><p>Return the tuning frequency of the audio signal based on peaks of the
+spectrogram.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>kwargs</strong><span class="classifier">dict</span></dt><dd><p>Keyword arguments passed to <a class="reference internal" href="#madmom.audio.spectrogram.tuning_frequency" title="madmom.audio.spectrogram.tuning_frequency"><code class="xref py py-func docutils literal notranslate"><span class="pre">tuning_frequency()</span></code></a>.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>tuning_frequency</strong><span class="classifier">float</span></dt><dd><p>Tuning frequency of the spectrogram.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="madmom.audio.spectrogram.SpectrogramProcessor">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">madmom.audio.spectrogram.</span></span><span class="sig-name descname"><span class="pre">SpectrogramProcessor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.audio.spectrogram.SpectrogramProcessor" title="Link to this definition"></a></dt>
+<dd><p>SpectrogramProcessor class.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.audio.spectrogram.SpectrogramProcessor.process">
+<span class="sig-name descname"><span class="pre">process</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.audio.spectrogram.SpectrogramProcessor.process" title="Link to this definition"></a></dt>
+<dd><p>Create a Spectrogram from the given data.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>data</strong><span class="classifier">numpy array</span></dt><dd><p>Data to be processed.</p>
+</dd>
+<dt><strong>kwargs</strong><span class="classifier">dict</span></dt><dd><p>Keyword arguments passed to <a class="reference internal" href="#madmom.audio.spectrogram.Spectrogram" title="madmom.audio.spectrogram.Spectrogram"><code class="xref py py-class docutils literal notranslate"><span class="pre">Spectrogram</span></code></a>.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl>
+<dt><strong>spec</strong><span class="classifier"><a class="reference internal" href="#madmom.audio.spectrogram.Spectrogram" title="madmom.audio.spectrogram.Spectrogram"><code class="xref py py-class docutils literal notranslate"><span class="pre">Spectrogram</span></code></a> instance</span></dt><dd><p>Spectrogram.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="madmom.audio.spectrogram.FilteredSpectrogram">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">madmom.audio.spectrogram.</span></span><span class="sig-name descname"><span class="pre">FilteredSpectrogram</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">spectrogram</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filterbank</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;class</span> <span class="pre">'madmom.audio.filters.LogarithmicFilterbank'&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_bands</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">12</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fmin</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">30.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fmax</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">17000.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fref</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">440.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">norm_filters</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">unique_filters</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">**kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.audio.spectrogram.FilteredSpectrogram" title="Link to this definition"></a></dt>
+<dd><p>FilteredSpectrogram class.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>spectrogram</strong><span class="classifier"><a class="reference internal" href="#madmom.audio.spectrogram.Spectrogram" title="madmom.audio.spectrogram.Spectrogram"><code class="xref py py-class docutils literal notranslate"><span class="pre">Spectrogram</span></code></a> instance</span></dt><dd><p>Spectrogram.</p>
+</dd>
+<dt><strong>filterbank</strong><span class="classifier"><a class="reference internal" href="filters.html#madmom.audio.filters.Filterbank" title="madmom.audio.filters.Filterbank"><code class="xref py py-class docutils literal notranslate"><span class="pre">audio.filters.Filterbank</span></code></a>, optional</span></dt><dd><p>Filterbank class or instance; if a class is given (rather than an
+instance), one will be created with the given type and parameters.</p>
+</dd>
+<dt><strong>num_bands</strong><span class="classifier">int, optional</span></dt><dd><p>Number of filter bands (per octave, depending on the type of the
+<cite>filterbank</cite>).</p>
+</dd>
+<dt><strong>fmin</strong><span class="classifier">float, optional</span></dt><dd><p>Minimum frequency of the filterbank [Hz].</p>
+</dd>
+<dt><strong>fmax</strong><span class="classifier">float, optional</span></dt><dd><p>Maximum frequency of the filterbank [Hz].</p>
+</dd>
+<dt><strong>fref</strong><span class="classifier">float, optional</span></dt><dd><p>Tuning frequency of the filterbank [Hz].</p>
+</dd>
+<dt><strong>norm_filters</strong><span class="classifier">bool, optional</span></dt><dd><p>Normalize the filter bands of the filterbank to area 1.</p>
+</dd>
+<dt><strong>unique_filters</strong><span class="classifier">bool, optional</span></dt><dd><p>Indicate if the filterbank should contain only unique filters, i.e.
+remove duplicate filters resulting from insufficient resolution at
+low frequencies.</p>
+</dd>
+<dt><strong>kwargs</strong><span class="classifier">dict, optional</span></dt><dd><p>If no <a class="reference internal" href="#madmom.audio.spectrogram.Spectrogram" title="madmom.audio.spectrogram.Spectrogram"><code class="xref py py-class docutils literal notranslate"><span class="pre">Spectrogram</span></code></a> instance was given, one is instantiated
+with these additional keyword arguments.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<p>Create a <a class="reference internal" href="#madmom.audio.spectrogram.FilteredSpectrogram" title="madmom.audio.spectrogram.FilteredSpectrogram"><code class="xref py py-class docutils literal notranslate"><span class="pre">FilteredSpectrogram</span></code></a> from a <a class="reference internal" href="#madmom.audio.spectrogram.Spectrogram" title="madmom.audio.spectrogram.Spectrogram"><code class="xref py py-class docutils literal notranslate"><span class="pre">Spectrogram</span></code></a> (or
+anything it can be instantiated from. Per default a
+<a class="reference internal" href="filters.html#madmom.audio.filters.LogarithmicFilterbank" title="madmom.audio.filters.LogarithmicFilterbank"><code class="xref py py-class docutils literal notranslate"><span class="pre">madmom.audio.filters.LogarithmicFilterbank</span></code></a> with 12 bands per
+octave is used.</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">spec</span> <span class="o">=</span> <span class="n">FilteredSpectrogram</span><span class="p">(</span><span class="s1">'tests/data/audio/sample.wav'</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">spec</span>
+<span class="go">FilteredSpectrogram([[ 5.66156, 6.30141, ..., 0.05426, 0.06461],</span>
+<span class="go">                     [ 8.44266, 8.69582, ..., 0.07703, 0.0902 ],</span>
+<span class="go">                     ...,</span>
+<span class="go">                     [10.04626, 1.12018, ..., 0.0487 , 0.04282],</span>
+<span class="go">                     [ 8.60186, 6.81195, ..., 0.03721, 0.03371]],</span>
+<span class="go">                    dtype=float32)</span>
+</pre></div>
+</div>
+<p>The resulting spectrogram has fewer frequency bins, with the centers of
+the bins aligned logarithmically (lower frequency bins still have a linear
+spacing due to the coarse resolution of the DFT at low frequencies):</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">spec</span><span class="o">.</span><span class="n">shape</span>
+<span class="go">(281, 81)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">spec</span><span class="o">.</span><span class="n">num_bins</span>
+<span class="go">81</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">spec</span><span class="o">.</span><span class="n">bin_frequencies</span>
+<span class="go">array([    43.06641,    64.59961,    86.13281,   107.66602,</span>
+<span class="go">          129.19922,   150.73242,   172.26562,   193.79883, ...,</span>
+<span class="go">        10551.26953, 11175.73242, 11843.26172, 12553.85742,</span>
+<span class="go">        13285.98633, 14082.71484, 14922.50977, 15805.37109])</span>
+</pre></div>
+</div>
+<p>The filterbank used to filter the spectrogram is saved as an attribute:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">spec</span><span class="o">.</span><span class="n">filterbank</span>
+<span class="go">LogarithmicFilterbank([[0., 0., ..., 0., 0.],</span>
+<span class="go">                       [0., 0., ..., 0., 0.],</span>
+<span class="go">                       ...,</span>
+<span class="go">                       [0., 0., ..., 0., 0.],</span>
+<span class="go">                       [0., 0., ..., 0., 0.]], dtype=float32)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">spec</span><span class="o">.</span><span class="n">filterbank</span><span class="o">.</span><span class="n">num_bands</span>
+<span class="go">81</span>
+</pre></div>
+</div>
+<p>The filterbank can be chosen at instantiation time:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">madmom.audio.filters</span><span class="w"> </span><span class="kn">import</span> <span class="n">MelFilterbank</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">spec</span> <span class="o">=</span> <span class="n">FilteredSpectrogram</span><span class="p">(</span><span class="s1">'tests/data/audio/sample.wav'</span><span class="p">,</span>     <span class="n">filterbank</span><span class="o">=</span><span class="n">MelFilterbank</span><span class="p">,</span> <span class="n">num_bands</span><span class="o">=</span><span class="mi">40</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">type</span><span class="p">(</span><span class="n">spec</span><span class="o">.</span><span class="n">filterbank</span><span class="p">)</span>
+<span class="go">&lt;class 'madmom.audio.filters.MelFilterbank'&gt;</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">spec</span><span class="o">.</span><span class="n">shape</span>
+<span class="go">(281, 40)</span>
+</pre></div>
+</div>
+<dl class="py property">
+<dt class="sig sig-object py" id="madmom.audio.spectrogram.FilteredSpectrogram.bin_frequencies">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">bin_frequencies</span></span><a class="headerlink" href="#madmom.audio.spectrogram.FilteredSpectrogram.bin_frequencies" title="Link to this definition"></a></dt>
+<dd><p>Bin frequencies.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="madmom.audio.spectrogram.FilteredSpectrogramProcessor">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">madmom.audio.spectrogram.</span></span><span class="sig-name descname"><span class="pre">FilteredSpectrogramProcessor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">filterbank</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;class</span> <span class="pre">'madmom.audio.filters.LogarithmicFilterbank'&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_bands</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">12</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fmin</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">30.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fmax</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">17000.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fref</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">440.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">norm_filters</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">unique_filters</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">**kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.audio.spectrogram.FilteredSpectrogramProcessor" title="Link to this definition"></a></dt>
+<dd><p>FilteredSpectrogramProcessor class.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>filterbank</strong><span class="classifier"><a class="reference internal" href="filters.html#madmom.audio.filters.Filterbank" title="madmom.audio.filters.Filterbank"><code class="xref py py-class docutils literal notranslate"><span class="pre">audio.filters.Filterbank</span></code></a></span></dt><dd><p>Filterbank used to filter a spectrogram.</p>
+</dd>
+<dt><strong>num_bands</strong><span class="classifier">int</span></dt><dd><p>Number of bands (per octave).</p>
+</dd>
+<dt><strong>fmin</strong><span class="classifier">float, optional</span></dt><dd><p>Minimum frequency of the filterbank [Hz].</p>
+</dd>
+<dt><strong>fmax</strong><span class="classifier">float, optional</span></dt><dd><p>Maximum frequency of the filterbank [Hz].</p>
+</dd>
+<dt><strong>fref</strong><span class="classifier">float, optional</span></dt><dd><p>Tuning frequency of the filterbank [Hz].</p>
+</dd>
+<dt><strong>norm_filters</strong><span class="classifier">bool, optional</span></dt><dd><p>Normalize the filter of the filterbank to area 1.</p>
+</dd>
+<dt><strong>unique_filters</strong><span class="classifier">bool, optional</span></dt><dd><p>Indicate if the filterbank should contain only unique filters, i.e.
+remove duplicate filters resulting from insufficient resolution at
+low frequencies.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.audio.spectrogram.FilteredSpectrogramProcessor.process">
+<span class="sig-name descname"><span class="pre">process</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.audio.spectrogram.FilteredSpectrogramProcessor.process" title="Link to this definition"></a></dt>
+<dd><p>Create a FilteredSpectrogram from the given data.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>data</strong><span class="classifier">numpy array</span></dt><dd><p>Data to be processed.</p>
+</dd>
+<dt><strong>kwargs</strong><span class="classifier">dict</span></dt><dd><p>Keyword arguments passed to <a class="reference internal" href="#madmom.audio.spectrogram.FilteredSpectrogram" title="madmom.audio.spectrogram.FilteredSpectrogram"><code class="xref py py-class docutils literal notranslate"><span class="pre">FilteredSpectrogram</span></code></a>.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl>
+<dt><strong>filt_spec</strong><span class="classifier"><a class="reference internal" href="#madmom.audio.spectrogram.FilteredSpectrogram" title="madmom.audio.spectrogram.FilteredSpectrogram"><code class="xref py py-class docutils literal notranslate"><span class="pre">FilteredSpectrogram</span></code></a> instance</span></dt><dd><p>Filtered spectrogram.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="madmom.audio.spectrogram.LogarithmicSpectrogram">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">madmom.audio.spectrogram.</span></span><span class="sig-name descname"><span class="pre">LogarithmicSpectrogram</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">spectrogram</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">log</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;ufunc</span> <span class="pre">'log10'&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mul</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">add</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">**kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.audio.spectrogram.LogarithmicSpectrogram" title="Link to this definition"></a></dt>
+<dd><p>LogarithmicSpectrogram class.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>spectrogram</strong><span class="classifier"><a class="reference internal" href="#madmom.audio.spectrogram.Spectrogram" title="madmom.audio.spectrogram.Spectrogram"><code class="xref py py-class docutils literal notranslate"><span class="pre">Spectrogram</span></code></a> instance</span></dt><dd><p>Spectrogram.</p>
+</dd>
+<dt><strong>log</strong><span class="classifier">numpy ufunc, optional</span></dt><dd><p>Logarithmic scaling function to apply.</p>
+</dd>
+<dt><strong>mul</strong><span class="classifier">float, optional</span></dt><dd><p>Multiply the magnitude spectrogram with this factor before taking
+the logarithm.</p>
+</dd>
+<dt><strong>add</strong><span class="classifier">float, optional</span></dt><dd><p>Add this value before taking the logarithm of the magnitudes.</p>
+</dd>
+<dt><strong>kwargs</strong><span class="classifier">dict, optional</span></dt><dd><p>If no <a class="reference internal" href="#madmom.audio.spectrogram.Spectrogram" title="madmom.audio.spectrogram.Spectrogram"><code class="xref py py-class docutils literal notranslate"><span class="pre">Spectrogram</span></code></a> instance was given, one is instantiated
+with these additional keyword arguments.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<p>Create a <a class="reference internal" href="#madmom.audio.spectrogram.LogarithmicSpectrogram" title="madmom.audio.spectrogram.LogarithmicSpectrogram"><code class="xref py py-class docutils literal notranslate"><span class="pre">LogarithmicSpectrogram</span></code></a> from a <a class="reference internal" href="#madmom.audio.spectrogram.Spectrogram" title="madmom.audio.spectrogram.Spectrogram"><code class="xref py py-class docutils literal notranslate"><span class="pre">Spectrogram</span></code></a> (or
+anything it can be instantiated from. Per default <cite>np.log10</cite> is used as
+the scaling function and a value of 1 is added to avoid negative values.</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">spec</span> <span class="o">=</span> <span class="n">LogarithmicSpectrogram</span><span class="p">(</span><span class="s1">'tests/data/audio/sample.wav'</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">spec</span>
+<span class="go">LogarithmicSpectrogram([[...]], dtype=float32)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">spec</span><span class="o">.</span><span class="n">min</span><span class="p">()</span>
+<span class="go">LogarithmicSpectrogram(0., dtype=float32)</span>
+</pre></div>
+</div>
+<dl class="py property">
+<dt class="sig sig-object py" id="madmom.audio.spectrogram.LogarithmicSpectrogram.filterbank">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">filterbank</span></span><a class="headerlink" href="#madmom.audio.spectrogram.LogarithmicSpectrogram.filterbank" title="Link to this definition"></a></dt>
+<dd><p>Filterbank.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="madmom.audio.spectrogram.LogarithmicSpectrogram.bin_frequencies">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">bin_frequencies</span></span><a class="headerlink" href="#madmom.audio.spectrogram.LogarithmicSpectrogram.bin_frequencies" title="Link to this definition"></a></dt>
+<dd><p>Bin frequencies.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="madmom.audio.spectrogram.LogarithmicSpectrogramProcessor">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">madmom.audio.spectrogram.</span></span><span class="sig-name descname"><span class="pre">LogarithmicSpectrogramProcessor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">log</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;ufunc</span> <span class="pre">'log10'&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mul</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">add</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">**kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.audio.spectrogram.LogarithmicSpectrogramProcessor" title="Link to this definition"></a></dt>
+<dd><p>Logarithmic Spectrogram Processor class.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>log</strong><span class="classifier">numpy ufunc, optional</span></dt><dd><p>Loagrithmic scaling function to apply.</p>
+</dd>
+<dt><strong>mul</strong><span class="classifier">float, optional</span></dt><dd><p>Multiply the magnitude spectrogram with this factor before taking the
+logarithm.</p>
+</dd>
+<dt><strong>add</strong><span class="classifier">float, optional</span></dt><dd><p>Add this value before taking the logarithm of the magnitudes.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.audio.spectrogram.LogarithmicSpectrogramProcessor.process">
+<span class="sig-name descname"><span class="pre">process</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.audio.spectrogram.LogarithmicSpectrogramProcessor.process" title="Link to this definition"></a></dt>
+<dd><p>Perform logarithmic scaling of a spectrogram.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>data</strong><span class="classifier">numpy array</span></dt><dd><p>Data to be processed.</p>
+</dd>
+<dt><strong>kwargs</strong><span class="classifier">dict</span></dt><dd><p>Keyword arguments passed to <a class="reference internal" href="#madmom.audio.spectrogram.LogarithmicSpectrogram" title="madmom.audio.spectrogram.LogarithmicSpectrogram"><code class="xref py py-class docutils literal notranslate"><span class="pre">LogarithmicSpectrogram</span></code></a>.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl>
+<dt><strong>log_spec</strong><span class="classifier"><a class="reference internal" href="#madmom.audio.spectrogram.LogarithmicSpectrogram" title="madmom.audio.spectrogram.LogarithmicSpectrogram"><code class="xref py py-class docutils literal notranslate"><span class="pre">LogarithmicSpectrogram</span></code></a> instance</span></dt><dd><p>Logarithmically scaled spectrogram.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.audio.spectrogram.LogarithmicSpectrogramProcessor.add_arguments">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">add_arguments</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parser</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">log</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mul</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">add</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.audio.spectrogram.LogarithmicSpectrogramProcessor.add_arguments" title="Link to this definition"></a></dt>
+<dd><p>Add spectrogram scaling related arguments to an existing parser.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>parser</strong><span class="classifier">argparse parser instance</span></dt><dd><p>Existing argparse parser object.</p>
+</dd>
+<dt><strong>log</strong><span class="classifier">bool, optional</span></dt><dd><p>Take the logarithm of the spectrogram.</p>
+</dd>
+<dt><strong>mul</strong><span class="classifier">float, optional</span></dt><dd><p>Multiply the magnitude spectrogram with this factor before taking
+the logarithm.</p>
+</dd>
+<dt><strong>add</strong><span class="classifier">float, optional</span></dt><dd><p>Add this value before taking the logarithm of the magnitudes.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>argparse argument group</dt><dd><p>Spectrogram scaling argument parser group.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>Parameters are included in the group only if they are not ‘None’.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="madmom.audio.spectrogram.LogarithmicFilteredSpectrogram">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">madmom.audio.spectrogram.</span></span><span class="sig-name descname"><span class="pre">LogarithmicFilteredSpectrogram</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">spectrogram</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.audio.spectrogram.LogarithmicFilteredSpectrogram" title="Link to this definition"></a></dt>
+<dd><p>LogarithmicFilteredSpectrogram class.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>spectrogram</strong><span class="classifier"><a class="reference internal" href="#madmom.audio.spectrogram.FilteredSpectrogram" title="madmom.audio.spectrogram.FilteredSpectrogram"><code class="xref py py-class docutils literal notranslate"><span class="pre">FilteredSpectrogram</span></code></a> instance</span></dt><dd><p>Filtered spectrogram.</p>
+</dd>
+<dt><strong>kwargs</strong><span class="classifier">dict, optional</span></dt><dd><p>If no <a class="reference internal" href="#madmom.audio.spectrogram.FilteredSpectrogram" title="madmom.audio.spectrogram.FilteredSpectrogram"><code class="xref py py-class docutils literal notranslate"><span class="pre">FilteredSpectrogram</span></code></a> instance was given, one is
+instantiated with these additional keyword arguments and
+logarithmically scaled afterwards, i.e. passed to
+<a class="reference internal" href="#madmom.audio.spectrogram.LogarithmicSpectrogram" title="madmom.audio.spectrogram.LogarithmicSpectrogram"><code class="xref py py-class docutils literal notranslate"><span class="pre">LogarithmicSpectrogram</span></code></a>.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><a class="reference internal" href="#madmom.audio.spectrogram.FilteredSpectrogram" title="madmom.audio.spectrogram.FilteredSpectrogram"><code class="xref py py-class docutils literal notranslate"><span class="pre">FilteredSpectrogram</span></code></a></dt><dd></dd>
+<dt><a class="reference internal" href="#madmom.audio.spectrogram.LogarithmicSpectrogram" title="madmom.audio.spectrogram.LogarithmicSpectrogram"><code class="xref py py-class docutils literal notranslate"><span class="pre">LogarithmicSpectrogram</span></code></a></dt><dd></dd>
+</dl>
+</div>
+<p class="rubric">Notes</p>
+<p>For the filtering and scaling parameters, please refer to
+<a class="reference internal" href="#madmom.audio.spectrogram.FilteredSpectrogram" title="madmom.audio.spectrogram.FilteredSpectrogram"><code class="xref py py-class docutils literal notranslate"><span class="pre">FilteredSpectrogram</span></code></a> and <a class="reference internal" href="#madmom.audio.spectrogram.LogarithmicSpectrogram" title="madmom.audio.spectrogram.LogarithmicSpectrogram"><code class="xref py py-class docutils literal notranslate"><span class="pre">LogarithmicSpectrogram</span></code></a>.</p>
+<p class="rubric">Examples</p>
+<p>Create a <a class="reference internal" href="#madmom.audio.spectrogram.LogarithmicFilteredSpectrogram" title="madmom.audio.spectrogram.LogarithmicFilteredSpectrogram"><code class="xref py py-class docutils literal notranslate"><span class="pre">LogarithmicFilteredSpectrogram</span></code></a> from a
+<a class="reference internal" href="#madmom.audio.spectrogram.Spectrogram" title="madmom.audio.spectrogram.Spectrogram"><code class="xref py py-class docutils literal notranslate"><span class="pre">Spectrogram</span></code></a> (or anything it can be instantiated from. This is
+mainly a convenience class which first filters the spectrogram and then
+scales it logarithmically.</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">spec</span> <span class="o">=</span> <span class="n">LogarithmicFilteredSpectrogram</span><span class="p">(</span><span class="s1">'tests/data/audio/sample.wav'</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">spec</span>
+<span class="go">LogarithmicFilteredSpectrogram([[0.82358, 0.86341, ..., 0.02295, 0.02719],</span>
+<span class="go">                                [0.97509, 0.98658, ..., 0.03223, 0.0375 ],</span>
+<span class="go">                                ...,</span>
+<span class="go">                                [1.04322, 0.32637, ..., 0.02065, 0.01821],</span>
+<span class="go">                                [0.98236, 0.89276, ..., 0.01587, 0.0144 ]],</span>
+<span class="go">                                dtype=float32)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">spec</span><span class="o">.</span><span class="n">shape</span>
+<span class="go">(281, 81)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">spec</span><span class="o">.</span><span class="n">filterbank</span>
+<span class="go">LogarithmicFilterbank([[...]], dtype=float32)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">spec</span><span class="o">.</span><span class="n">min</span><span class="p">()</span>
+<span class="go">LogarithmicFilteredSpectrogram(0.00831, dtype=float32)</span>
+</pre></div>
+</div>
+<dl class="py property">
+<dt class="sig sig-object py" id="madmom.audio.spectrogram.LogarithmicFilteredSpectrogram.filterbank">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">filterbank</span></span><a class="headerlink" href="#madmom.audio.spectrogram.LogarithmicFilteredSpectrogram.filterbank" title="Link to this definition"></a></dt>
+<dd><p>Filterbank.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="madmom.audio.spectrogram.LogarithmicFilteredSpectrogram.bin_frequencies">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">bin_frequencies</span></span><a class="headerlink" href="#madmom.audio.spectrogram.LogarithmicFilteredSpectrogram.bin_frequencies" title="Link to this definition"></a></dt>
+<dd><p>Bin frequencies.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="madmom.audio.spectrogram.LogarithmicFilteredSpectrogramProcessor">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">madmom.audio.spectrogram.</span></span><span class="sig-name descname"><span class="pre">LogarithmicFilteredSpectrogramProcessor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">filterbank</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;class</span> <span class="pre">'madmom.audio.filters.LogarithmicFilterbank'&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_bands</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">12</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fmin</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">30.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fmax</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">17000.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fref</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">440.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">norm_filters</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">unique_filters</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mul</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">add</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">**kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.audio.spectrogram.LogarithmicFilteredSpectrogramProcessor" title="Link to this definition"></a></dt>
+<dd><p>Logarithmic Filtered Spectrogram Processor class.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>filterbank</strong><span class="classifier"><a class="reference internal" href="filters.html#madmom.audio.filters.Filterbank" title="madmom.audio.filters.Filterbank"><code class="xref py py-class docutils literal notranslate"><span class="pre">audio.filters.Filterbank</span></code></a></span></dt><dd><p>Filterbank used to filter a spectrogram.</p>
+</dd>
+<dt><strong>num_bands</strong><span class="classifier">int</span></dt><dd><p>Number of bands (per octave).</p>
+</dd>
+<dt><strong>fmin</strong><span class="classifier">float, optional</span></dt><dd><p>Minimum frequency of the filterbank [Hz].</p>
+</dd>
+<dt><strong>fmax</strong><span class="classifier">float, optional</span></dt><dd><p>Maximum frequency of the filterbank [Hz].</p>
+</dd>
+<dt><strong>fref</strong><span class="classifier">float, optional</span></dt><dd><p>Tuning frequency of the filterbank [Hz].</p>
+</dd>
+<dt><strong>norm_filters</strong><span class="classifier">bool, optional</span></dt><dd><p>Normalize the filter of the filterbank to area 1.</p>
+</dd>
+<dt><strong>unique_filters</strong><span class="classifier">bool, optional</span></dt><dd><p>Indicate if the filterbank should contain only unique filters, i.e.
+remove duplicate filters resulting from insufficient resolution at
+low frequencies.</p>
+</dd>
+<dt><strong>mul</strong><span class="classifier">float, optional</span></dt><dd><p>Multiply the magnitude spectrogram with this factor before taking the
+logarithm.</p>
+</dd>
+<dt><strong>add</strong><span class="classifier">float, optional</span></dt><dd><p>Add this value before taking the logarithm of the magnitudes.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.audio.spectrogram.LogarithmicFilteredSpectrogramProcessor.process">
+<span class="sig-name descname"><span class="pre">process</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.audio.spectrogram.LogarithmicFilteredSpectrogramProcessor.process" title="Link to this definition"></a></dt>
+<dd><p>Perform filtering and logarithmic scaling of a spectrogram.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>data</strong><span class="classifier">numpy array</span></dt><dd><p>Data to be processed.</p>
+</dd>
+<dt><strong>kwargs</strong><span class="classifier">dict</span></dt><dd><p>Keyword arguments passed to
+<a class="reference internal" href="#madmom.audio.spectrogram.LogarithmicFilteredSpectrogram" title="madmom.audio.spectrogram.LogarithmicFilteredSpectrogram"><code class="xref py py-class docutils literal notranslate"><span class="pre">LogarithmicFilteredSpectrogram</span></code></a>.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl>
+<dt><strong>log_filt_spec</strong><span class="classifier"><a class="reference internal" href="#madmom.audio.spectrogram.LogarithmicFilteredSpectrogram" title="madmom.audio.spectrogram.LogarithmicFilteredSpectrogram"><code class="xref py py-class docutils literal notranslate"><span class="pre">LogarithmicFilteredSpectrogram</span></code></a> instance</span></dt><dd><p>Logarithmically scaled filtered spectrogram.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="madmom.audio.spectrogram.SpectrogramDifference">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">madmom.audio.spectrogram.</span></span><span class="sig-name descname"><span class="pre">SpectrogramDifference</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">spectrogram</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">diff_ratio</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.5</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">diff_frames</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">diff_max_bins</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">positive_diffs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">keep_dims</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.audio.spectrogram.SpectrogramDifference" title="Link to this definition"></a></dt>
+<dd><p>SpectrogramDifference class.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>spectrogram</strong><span class="classifier"><a class="reference internal" href="#madmom.audio.spectrogram.Spectrogram" title="madmom.audio.spectrogram.Spectrogram"><code class="xref py py-class docutils literal notranslate"><span class="pre">Spectrogram</span></code></a> instance</span></dt><dd><p>Spectrogram.</p>
+</dd>
+<dt><strong>diff_ratio</strong><span class="classifier">float, optional</span></dt><dd><p>Calculate the difference to the frame at which the window used for the
+STFT yields this ratio of the maximum height.</p>
+</dd>
+<dt><strong>diff_frames</strong><span class="classifier">int, optional</span></dt><dd><p>Calculate the difference to the <cite>diff_frames</cite>-th previous frame (if
+set, this overrides the value calculated from the <cite>diff_ratio</cite>)</p>
+</dd>
+<dt><strong>diff_max_bins</strong><span class="classifier">int, optional</span></dt><dd><p>Apply a maximum filter with this width (in bins in frequency dimension)
+to the spectrogram the difference is calculated to.</p>
+</dd>
+<dt><strong>positive_diffs</strong><span class="classifier">bool, optional</span></dt><dd><p>Keep only the positive differences, i.e. set all diff values &lt; 0 to 0.</p>
+</dd>
+<dt><strong>keep_dims</strong><span class="classifier">bool, optional</span></dt><dd><p>Indicate if the dimensions (i.e. shape) of the spectrogram should be
+kept.</p>
+</dd>
+<dt><strong>kwargs</strong><span class="classifier">dict, optional</span></dt><dd><p>If no <a class="reference internal" href="#madmom.audio.spectrogram.Spectrogram" title="madmom.audio.spectrogram.Spectrogram"><code class="xref py py-class docutils literal notranslate"><span class="pre">Spectrogram</span></code></a> instance was given, one is instantiated with
+these additional keyword arguments.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>The first <cite>diff_frames</cite> frames will have a value of 0.</p>
+<p>If <cite>keep_dims</cite> is ‘True’ the returned difference has the same shape as the
+spectrogram. This is needed if the diffs should be stacked on top of it.
+If set to ‘False’, the length will be <cite>diff_frames</cite> frames shorter (mostly
+used by the SpectrogramDifferenceProcessor which first buffers that many
+frames.</p>
+<p>The SuperFlux algorithm <a class="reference internal" href="#r7b63f7bc92ad-1" id="id1">[1]</a> uses a maximum filtered spectrogram with 3
+<cite>diff_max_bins</cite> together with a 24 band logarithmic filterbank to calculate
+the difference spectrogram with a <cite>diff_ratio</cite> of 0.5.</p>
+<p>The effect of this maximum filter applied to the spectrogram is that the
+magnitudes are “widened” in frequency direction, i.e. the following
+difference calculation is less sensitive against frequency fluctuations.
+This effect is exploited to suppress false positive energy fragments
+originating from vibrato.</p>
+<p class="rubric">References</p>
+<div role="list" class="citation-list">
+<div class="citation" id="r7b63f7bc92ad-1" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id1">1</a><span class="fn-bracket">]</span></span>
+<p>Sebastian Böck and Gerhard Widmer
+“Maximum Filter Vibrato Suppression for Onset Detection”
+Proceedings of the 16th International Conference on Digital Audio
+Effects (DAFx), 2013.</p>
+</div>
+</div>
+<p class="rubric">Examples</p>
+<p>To obtain the SuperFlux feature as described above first create a filtered
+and logarithmically spaced spectrogram:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">spec</span> <span class="o">=</span> <span class="n">LogarithmicFilteredSpectrogram</span><span class="p">(</span><span class="s1">'tests/data/audio/sample.wav'</span><span class="p">,</span>                                               <span class="n">num_bands</span><span class="o">=</span><span class="mi">24</span><span class="p">,</span> <span class="n">fps</span><span class="o">=</span><span class="mi">200</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">spec</span>
+<span class="go">LogarithmicFilteredSpectrogram([[0.82358, 0.86341, ..., 0.02809, 0.02672],</span>
+<span class="go">                                [0.92514, 0.93211, ..., 0.03607, 0.0317 ],</span>
+<span class="go">                                ...,</span>
+<span class="go">                                [1.03826, 0.767  , ..., 0.01814, 0.01138],</span>
+<span class="go">                                [0.98236, 0.89276, ..., 0.01669, 0.00919]],</span>
+<span class="go">                                dtype=float32)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">spec</span><span class="o">.</span><span class="n">shape</span>
+<span class="go">(561, 140)</span>
+</pre></div>
+</div>
+<p>Then use the temporal first order difference and apply a maximum filter
+with 3 bands, keeping only the positive differences (i.e. rise in energy):</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">superflux</span> <span class="o">=</span> <span class="n">SpectrogramDifference</span><span class="p">(</span><span class="n">spec</span><span class="p">,</span> <span class="n">diff_max_bins</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>                                           <span class="n">positive_diffs</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">superflux</span>
+<span class="go">SpectrogramDifference([[0.     , 0. , ...,  0. ,  0. ],</span>
+<span class="go">                       [0.     , 0. , ...,  0. ,  0. ],</span>
+<span class="go">                       ...,</span>
+<span class="go">                       [0.01941, 0. , ...,  0. ,  0. ],</span>
+<span class="go">                       [0.     , 0. , ...,  0. ,  0. ]], dtype=float32)</span>
+</pre></div>
+</div>
+<dl class="py property">
+<dt class="sig sig-object py" id="madmom.audio.spectrogram.SpectrogramDifference.bin_frequencies">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">bin_frequencies</span></span><a class="headerlink" href="#madmom.audio.spectrogram.SpectrogramDifference.bin_frequencies" title="Link to this definition"></a></dt>
+<dd><p>Bin frequencies.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.audio.spectrogram.SpectrogramDifference.positive_diff">
+<span class="sig-name descname"><span class="pre">positive_diff</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#madmom.audio.spectrogram.SpectrogramDifference.positive_diff" title="Link to this definition"></a></dt>
+<dd><p>Positive diff.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="madmom.audio.spectrogram.SpectrogramDifferenceProcessor">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">madmom.audio.spectrogram.</span></span><span class="sig-name descname"><span class="pre">SpectrogramDifferenceProcessor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">diff_ratio</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.5</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">diff_frames</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">diff_max_bins</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">positive_diffs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stack_diffs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.audio.spectrogram.SpectrogramDifferenceProcessor" title="Link to this definition"></a></dt>
+<dd><p>Difference Spectrogram Processor class.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>diff_ratio</strong><span class="classifier">float, optional</span></dt><dd><p>Calculate the difference to the frame at which the window used for the
+STFT yields this ratio of the maximum height.</p>
+</dd>
+<dt><strong>diff_frames</strong><span class="classifier">int, optional</span></dt><dd><p>Calculate the difference to the <cite>diff_frames</cite>-th previous frame (if
+set, this overrides the value calculated from the <cite>diff_ratio</cite>)</p>
+</dd>
+<dt><strong>diff_max_bins</strong><span class="classifier">int, optional</span></dt><dd><p>Apply a maximum filter with this width (in bins in frequency dimension)
+to the spectrogram the difference is calculated to.</p>
+</dd>
+<dt><strong>positive_diffs</strong><span class="classifier">bool, optional</span></dt><dd><p>Keep only the positive differences, i.e. set all diff values &lt; 0 to 0.</p>
+</dd>
+<dt><strong>stack_diffs</strong><span class="classifier">numpy stacking function, optional</span></dt><dd><p>If ‘None’, only the differences are returned. If set, the diffs are
+stacked with the underlying spectrogram data according to the <cite>stack</cite>
+function:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">np.vstack</span></code>
+the differences and spectrogram are stacked vertically, i.e. in time
+direction,</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">np.hstack</span></code>
+the differences and spectrogram are stacked horizontally, i.e. in
+frequency direction,</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">np.dstack</span></code>
+the differences and spectrogram are stacked in depth, i.e. return
+them as a 3D representation with depth as the third dimension.</p></li>
+</ul>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.audio.spectrogram.SpectrogramDifferenceProcessor.process">
+<span class="sig-name descname"><span class="pre">process</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reset</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.audio.spectrogram.SpectrogramDifferenceProcessor.process" title="Link to this definition"></a></dt>
+<dd><p>Perform a temporal difference calculation on the given data.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>data</strong><span class="classifier">numpy array</span></dt><dd><p>Data to be processed.</p>
+</dd>
+<dt><strong>reset</strong><span class="classifier">bool, optional</span></dt><dd><p>Reset the spectrogram buffer before computing the difference.</p>
+</dd>
+<dt><strong>kwargs</strong><span class="classifier">dict</span></dt><dd><p>Keyword arguments passed to <a class="reference internal" href="#madmom.audio.spectrogram.SpectrogramDifference" title="madmom.audio.spectrogram.SpectrogramDifference"><code class="xref py py-class docutils literal notranslate"><span class="pre">SpectrogramDifference</span></code></a>.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl>
+<dt><strong>diff</strong><span class="classifier"><a class="reference internal" href="#madmom.audio.spectrogram.SpectrogramDifference" title="madmom.audio.spectrogram.SpectrogramDifference"><code class="xref py py-class docutils literal notranslate"><span class="pre">SpectrogramDifference</span></code></a> instance</span></dt><dd><p>Spectrogram difference.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>If <cite>reset</cite> is ‘True’, the first <cite>diff_frames</cite> differences will be 0.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.audio.spectrogram.SpectrogramDifferenceProcessor.reset">
+<span class="sig-name descname"><span class="pre">reset</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#madmom.audio.spectrogram.SpectrogramDifferenceProcessor.reset" title="Link to this definition"></a></dt>
+<dd><p>Reset the SpectrogramDifferenceProcessor.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.audio.spectrogram.SpectrogramDifferenceProcessor.add_arguments">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">add_arguments</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parser</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">diff</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">diff_ratio</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">diff_frames</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">diff_max_bins</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">positive_diffs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.audio.spectrogram.SpectrogramDifferenceProcessor.add_arguments" title="Link to this definition"></a></dt>
+<dd><p>Add spectrogram difference related arguments to an existing parser.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>parser</strong><span class="classifier">argparse parser instance</span></dt><dd><p>Existing argparse parser object.</p>
+</dd>
+<dt><strong>diff</strong><span class="classifier">bool, optional</span></dt><dd><p>Take the difference of the spectrogram.</p>
+</dd>
+<dt><strong>diff_ratio</strong><span class="classifier">float, optional</span></dt><dd><p>Calculate the difference to the frame at which the window used for
+the STFT yields this ratio of the maximum height.</p>
+</dd>
+<dt><strong>diff_frames</strong><span class="classifier">int, optional</span></dt><dd><p>Calculate the difference to the <cite>diff_frames</cite>-th previous frame (if
+set, this overrides the value calculated from the <cite>diff_ratio</cite>)</p>
+</dd>
+<dt><strong>diff_max_bins</strong><span class="classifier">int, optional</span></dt><dd><p>Apply a maximum filter with this width (in bins in frequency
+dimension) to the spectrogram the difference is calculated to.</p>
+</dd>
+<dt><strong>positive_diffs</strong><span class="classifier">bool, optional</span></dt><dd><p>Keep only the positive differences, i.e. set all diff values &lt; 0
+to 0.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>argparse argument group</dt><dd><p>Spectrogram difference argument parser group.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>Parameters are included in the group only if they are not ‘None’.</p>
+<p>Only the <cite>diff_frames</cite> parameter behaves differently, it is included
+if either the <cite>diff_ratio</cite> is set or a value != ‘None’ is given.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="madmom.audio.spectrogram.SuperFluxProcessor">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">madmom.audio.spectrogram.</span></span><span class="sig-name descname"><span class="pre">SuperFluxProcessor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.audio.spectrogram.SuperFluxProcessor" title="Link to this definition"></a></dt>
+<dd><p>Spectrogram processor which sets the default values suitable for the
+SuperFlux algorithm.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="madmom.audio.spectrogram.MultiBandSpectrogram">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">madmom.audio.spectrogram.</span></span><span class="sig-name descname"><span class="pre">MultiBandSpectrogram</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">spectrogram</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">crossover_frequencies</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fmin</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">30.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fmax</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">17000.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">norm_filters</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">unique_filters</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.audio.spectrogram.MultiBandSpectrogram" title="Link to this definition"></a></dt>
+<dd><p>MultiBandSpectrogram class.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>spectrogram</strong><span class="classifier"><a class="reference internal" href="#madmom.audio.spectrogram.Spectrogram" title="madmom.audio.spectrogram.Spectrogram"><code class="xref py py-class docutils literal notranslate"><span class="pre">Spectrogram</span></code></a> instance</span></dt><dd><p>Spectrogram.</p>
+</dd>
+<dt><strong>crossover_frequencies</strong><span class="classifier">list or numpy array</span></dt><dd><p>List of crossover frequencies at which the <cite>spectrogram</cite> is split
+into multiple bands.</p>
+</dd>
+<dt><strong>fmin</strong><span class="classifier">float, optional</span></dt><dd><p>Minimum frequency of the filterbank [Hz].</p>
+</dd>
+<dt><strong>fmax</strong><span class="classifier">float, optional</span></dt><dd><p>Maximum frequency of the filterbank [Hz].</p>
+</dd>
+<dt><strong>norm_filters</strong><span class="classifier">bool, optional</span></dt><dd><p>Normalize the filter bands of the filterbank to area 1.</p>
+</dd>
+<dt><strong>unique_filters</strong><span class="classifier">bool, optional</span></dt><dd><p>Indicate if the filterbank should contain only unique filters, i.e.
+remove duplicate filters resulting from insufficient resolution at
+low frequencies.</p>
+</dd>
+<dt><strong>kwargs</strong><span class="classifier">dict, optional</span></dt><dd><p>If no <a class="reference internal" href="#madmom.audio.spectrogram.Spectrogram" title="madmom.audio.spectrogram.Spectrogram"><code class="xref py py-class docutils literal notranslate"><span class="pre">Spectrogram</span></code></a> instance was given, one is instantiated
+with these additional keyword arguments.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>The MultiBandSpectrogram is implemented as a <a class="reference internal" href="#madmom.audio.spectrogram.Spectrogram" title="madmom.audio.spectrogram.Spectrogram"><code class="xref py py-class docutils literal notranslate"><span class="pre">Spectrogram</span></code></a> which
+uses a <a class="reference internal" href="filters.html#madmom.audio.filters.RectangularFilterbank" title="madmom.audio.filters.RectangularFilterbank"><code class="xref py py-class docutils literal notranslate"><span class="pre">audio.filters.RectangularFilterbank</span></code></a> to combine multiple
+frequency bins.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="madmom.audio.spectrogram.MultiBandSpectrogramProcessor">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">madmom.audio.spectrogram.</span></span><span class="sig-name descname"><span class="pre">MultiBandSpectrogramProcessor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">crossover_frequencies</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fmin</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">30.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fmax</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">17000.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">norm_filters</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">unique_filters</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.audio.spectrogram.MultiBandSpectrogramProcessor" title="Link to this definition"></a></dt>
+<dd><p>Spectrogram processor which combines the spectrogram magnitudes into
+multiple bands.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>crossover_frequencies</strong><span class="classifier">list or numpy array</span></dt><dd><p>List of crossover frequencies at which a spectrogram is split into
+the individual bands.</p>
+</dd>
+<dt><strong>fmin</strong><span class="classifier">float, optional</span></dt><dd><p>Minimum frequency of the filterbank [Hz].</p>
+</dd>
+<dt><strong>fmax</strong><span class="classifier">float, optional</span></dt><dd><p>Maximum frequency of the filterbank [Hz].</p>
+</dd>
+<dt><strong>norm_filters</strong><span class="classifier">bool, optional</span></dt><dd><p>Normalize the filter bands of the filterbank to area 1.</p>
+</dd>
+<dt><strong>unique_filters</strong><span class="classifier">bool, optional</span></dt><dd><p>Indicate if the filterbank should contain only unique filters, i.e.
+remove duplicate filters resulting from insufficient resolution at
+low frequencies.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.audio.spectrogram.MultiBandSpectrogramProcessor.process">
+<span class="sig-name descname"><span class="pre">process</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.audio.spectrogram.MultiBandSpectrogramProcessor.process" title="Link to this definition"></a></dt>
+<dd><p>Return the a multi-band representation of the given data.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>data</strong><span class="classifier">numpy array</span></dt><dd><p>Data to be processed.</p>
+</dd>
+<dt><strong>kwargs</strong><span class="classifier">dict</span></dt><dd><p>Keyword arguments passed to <a class="reference internal" href="#madmom.audio.spectrogram.MultiBandSpectrogram" title="madmom.audio.spectrogram.MultiBandSpectrogram"><code class="xref py py-class docutils literal notranslate"><span class="pre">MultiBandSpectrogram</span></code></a>.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl>
+<dt><strong>multi_band_spec</strong><span class="classifier"><a class="reference internal" href="#madmom.audio.spectrogram.MultiBandSpectrogram" title="madmom.audio.spectrogram.MultiBandSpectrogram"><code class="xref py py-class docutils literal notranslate"><span class="pre">MultiBandSpectrogram</span></code></a> instance</span></dt><dd><p>Spectrogram split into multiple bands.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="madmom.audio.spectrogram.SemitoneBandpassSpectrogram">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">madmom.audio.spectrogram.</span></span><span class="sig-name descname"><span class="pre">SemitoneBandpassSpectrogram</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">signal</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fps</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">50.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fmin</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">27.5</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fmax</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">4200.0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.audio.spectrogram.SemitoneBandpassSpectrogram" title="Link to this definition"></a></dt>
+<dd><p>Construct a semitone spectrogram by using a time domain filterbank of
+bandpass filters as described in <a class="reference internal" href="#r781769bbbe00-1" id="id3">[1]</a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>signal</strong><span class="classifier">Signal</span></dt><dd><p>Signal instance.</p>
+</dd>
+<dt><strong>fps</strong><span class="classifier">float, optional</span></dt><dd><p>Frame rate of the spectrogram [Hz].</p>
+</dd>
+<dt><strong>fmin</strong><span class="classifier">float, optional</span></dt><dd><p>Lowest frequency of the spectrogram [Hz].</p>
+</dd>
+<dt><strong>fmax</strong><span class="classifier">float, optional</span></dt><dd><p>Highest frequency of the spectrogram [Hz].</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">References</p>
+<div role="list" class="citation-list">
+<div class="citation" id="r781769bbbe00-1" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id3">1</a><span class="fn-bracket">]</span></span>
+<p>Meinard Müller,
+“Information retrieval for music and motion”, Springer, 2007.</p>
+</div>
+</div>
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="stft.html" class="btn btn-neutral float-left" title="madmom.audio.stft" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="cepstrogram.html" class="btn btn-neutral float-right" title="madmom.audio.cepstrogram" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2015, madmom development team.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

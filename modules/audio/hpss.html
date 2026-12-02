@@ -1,0 +1,280 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>madmom.audio.hpss &mdash; madmom-plus 0.17.0.dev1 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=be04d461"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="madmom.features" href="../features.html" />
+    <link rel="prev" title="madmom.audio.chroma" href="chroma.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            madmom-plus
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../compatibility.html">Compatibility and source credits</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../native.html">Native online beat core</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../online-processing.html">Downbeat tracking options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../usage.html">Usage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../tutorial.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../development.html">Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../citation.html">Citation</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API Reference</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../audio.html">madmom.audio</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../audio.html#notes">Notes</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../audio.html#submodules">Submodules</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="signal.html">madmom.audio.signal</a></li>
+<li class="toctree-l3"><a class="reference internal" href="filters.html">madmom.audio.filters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="comb_filters.html">madmom.audio.comb_filters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="stft.html">madmom.audio.stft</a></li>
+<li class="toctree-l3"><a class="reference internal" href="spectrogram.html">madmom.audio.spectrogram</a></li>
+<li class="toctree-l3"><a class="reference internal" href="cepstrogram.html">madmom.audio.cepstrogram</a></li>
+<li class="toctree-l3"><a class="reference internal" href="chroma.html">madmom.audio.chroma</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">madmom.audio.hpss</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.audio.hpss.HarmonicPercussiveSourceSeparation"><code class="docutils literal notranslate"><span class="pre">HarmonicPercussiveSourceSeparation</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.audio.hpss.HPSS"><code class="docutils literal notranslate"><span class="pre">HPSS</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../features.html">madmom.features</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../io.html">madmom.io</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ml.html">madmom.ml</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../utils.html">madmom.utils</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../processors.html">madmom.processors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../evaluation.html">madmom.evaluation</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">madmom-plus</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../audio.html">madmom.audio</a></li>
+      <li class="breadcrumb-item active">madmom.audio.hpss</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/modules/audio/hpss.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-madmom.audio.hpss">
+<span id="madmom-audio-hpss"></span><h1>madmom.audio.hpss<a class="headerlink" href="#module-madmom.audio.hpss" title="Link to this heading"></a></h1>
+<p>This module contains all harmonic/percussive source separation functionality.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="madmom.audio.hpss.HarmonicPercussiveSourceSeparation">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">madmom.audio.hpss.</span></span><span class="sig-name descname"><span class="pre">HarmonicPercussiveSourceSeparation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">masking</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'binary'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">harmonic_filter</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">(15,</span> <span class="pre">1)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">percussive_filter</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">(1,</span> <span class="pre">15)</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.audio.hpss.HarmonicPercussiveSourceSeparation" title="Link to this definition"></a></dt>
+<dd><p>HarmonicPercussiveSourceSeparation is a Processor which separates the
+magnitude spectrogram into its harmonic and percussive components with
+median filters.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>masking</strong><span class="classifier">float or str</span></dt><dd><p>Can be either the literal ‘binary’ or any float coefficient resulting
+in a soft mask. ‘None’ translates to a binary mask, too.</p>
+</dd>
+<dt><strong>harmonic_filter</strong><span class="classifier">tuple of ints</span></dt><dd><p>Tuple with harmonic filter size (frames, bins).</p>
+</dd>
+<dt><strong>percussive_filter</strong><span class="classifier">tuple of ints</span></dt><dd><p>Tuple with percussive filter size (frames, bins).</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">References</p>
+<div role="list" class="citation-list">
+<div class="citation" id="rbafd23a594ed-1" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></span>
+<p>Derry FitzGerald,
+“Harmonic/percussive separation using median filtering.”,
+Proceedings of the 13th International Conference on Digital Audio
+Effects (DAFx), Graz, Austria, 2010.</p>
+</div>
+</div>
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.audio.hpss.HarmonicPercussiveSourceSeparation.slices">
+<span class="sig-name descname"><span class="pre">slices</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.audio.hpss.HarmonicPercussiveSourceSeparation.slices" title="Link to this definition"></a></dt>
+<dd><p>Returns the harmonic and percussive slices of the data.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>data</strong><span class="classifier">numpy array</span></dt><dd><p>Data to be sliced (usually a magnitude spectrogram).</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>harmonic_slice</strong><span class="classifier">numpy array</span></dt><dd><p>Harmonic slice.</p>
+</dd>
+<dt><strong>percussive_slice</strong><span class="classifier">numpy array</span></dt><dd><p>Percussive slice.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.audio.hpss.HarmonicPercussiveSourceSeparation.masks">
+<span class="sig-name descname"><span class="pre">masks</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">harmonic_slice</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">percussive_slice</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.audio.hpss.HarmonicPercussiveSourceSeparation.masks" title="Link to this definition"></a></dt>
+<dd><p>Returns the masks given the harmonic and percussive slices.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>harmonic_slice</strong><span class="classifier">numpy array</span></dt><dd><p>Harmonic slice.</p>
+</dd>
+<dt><strong>percussive_slice</strong><span class="classifier">numpy array</span></dt><dd><p>Percussive slice.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>harmonic_mask</strong><span class="classifier">numpy array</span></dt><dd><p>Harmonic mask.</p>
+</dd>
+<dt><strong>percussive_mask</strong><span class="classifier">numpy array</span></dt><dd><p>Percussive mask.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.audio.hpss.HarmonicPercussiveSourceSeparation.process">
+<span class="sig-name descname"><span class="pre">process</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.audio.hpss.HarmonicPercussiveSourceSeparation.process" title="Link to this definition"></a></dt>
+<dd><p>Returns the harmonic and percussive components of the given data.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>data</strong><span class="classifier">numpy array</span></dt><dd><p>Data to be split into harmonic and percussive components.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>harmonic components</strong><span class="classifier">numpy array</span></dt><dd><p>Harmonic components.</p>
+</dd>
+<dt><strong>percussive components</strong><span class="classifier">numpy array</span></dt><dd><p>Percussive components.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.audio.hpss.HarmonicPercussiveSourceSeparation.add_arguments">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">add_arguments</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parser</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">masking</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">harmonic_filter</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">percussive_filter</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.audio.hpss.HarmonicPercussiveSourceSeparation.add_arguments" title="Link to this definition"></a></dt>
+<dd><p>Add harmonic/percussive source separation related arguments to an
+existing parser object.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>parser</strong><span class="classifier">argparse parser instance</span></dt><dd><p>Existing argparse parser object.</p>
+</dd>
+<dt><strong>masking</strong><span class="classifier">float, optional</span></dt><dd><p>Masking; if ‘None’, binary masking is used.</p>
+</dd>
+<dt><strong>harmonic_filter</strong><span class="classifier">tuple, optional</span></dt><dd><p>Harmonic filter (frames, bins).</p>
+</dd>
+<dt><strong>percussive_filter</strong><span class="classifier">tuple, optional</span></dt><dd><p>Percussive filter (frames, bins).</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>argparse argument group</dt><dd><p>Harmonic/percussive source separation argument parser group.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>Parameters are included in the group only if they are not ‘None’.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="madmom.audio.hpss.HPSS">
+<span class="sig-prename descclassname"><span class="pre">madmom.audio.hpss.</span></span><span class="sig-name descname"><span class="pre">HPSS</span></span><a class="headerlink" href="#madmom.audio.hpss.HPSS" title="Link to this definition"></a></dt>
+<dd><p>alias of <a class="reference internal" href="#madmom.audio.hpss.HarmonicPercussiveSourceSeparation" title="madmom.audio.hpss.HarmonicPercussiveSourceSeparation"><code class="xref py py-class docutils literal notranslate"><span class="pre">HarmonicPercussiveSourceSeparation</span></code></a></p>
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="chroma.html" class="btn btn-neutral float-left" title="madmom.audio.chroma" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../features.html" class="btn btn-neutral float-right" title="madmom.features" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2015, madmom development team.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

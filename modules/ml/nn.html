@@ -1,0 +1,1494 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>madmom.ml.nn &mdash; madmom-plus 0.17.0.dev1 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=be04d461"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="madmom.utils" href="../utils.html" />
+    <link rel="prev" title="madmom.ml.hmm" href="hmm.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            madmom-plus
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../compatibility.html">Compatibility and source credits</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../native.html">Native online beat core</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../online-processing.html">Downbeat tracking options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../usage.html">Usage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../tutorial.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../development.html">Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../citation.html">Citation</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API Reference</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../audio.html">madmom.audio</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../features.html">madmom.features</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../io.html">madmom.io</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../ml.html">madmom.ml</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="../ml.html#submodules">Submodules</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="crf.html">madmom.ml.crf</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gmm.html">madmom.ml.gmm</a></li>
+<li class="toctree-l3"><a class="reference internal" href="hmm.html">madmom.ml.hmm</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">madmom.ml.nn</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.ml.nn.average_predictions"><code class="docutils literal notranslate"><span class="pre">average_predictions()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.ml.nn.NeuralNetwork"><code class="docutils literal notranslate"><span class="pre">NeuralNetwork</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.ml.nn.NeuralNetworkEnsemble"><code class="docutils literal notranslate"><span class="pre">NeuralNetworkEnsemble</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#module-madmom.ml.nn.layers">madmom.ml.nn.layers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#module-madmom.ml.nn.activations">madmom.ml.nn.activations</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../utils.html">madmom.utils</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../processors.html">madmom.processors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../evaluation.html">madmom.evaluation</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">madmom-plus</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../ml.html">madmom.ml</a></li>
+      <li class="breadcrumb-item active">madmom.ml.nn</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/modules/ml/nn.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-madmom.ml.nn">
+<span id="madmom-ml-nn"></span><h1>madmom.ml.nn<a class="headerlink" href="#module-madmom.ml.nn" title="Link to this heading"></a></h1>
+<p>Neural Network package.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="madmom.ml.nn.average_predictions">
+<span class="sig-prename descclassname"><span class="pre">madmom.ml.nn.</span></span><span class="sig-name descname"><span class="pre">average_predictions</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">predictions</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.ml.nn.average_predictions" title="Link to this definition"></a></dt>
+<dd><p>Returns the average of all predictions.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>predictions</strong><span class="classifier">list</span></dt><dd><p>Predictions (i.e. NN activation functions).</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>numpy array</dt><dd><p>Averaged prediction.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>If <cite>predictions</cite> is a list of tuples (the output of a multi-task network),
+the tuple’s elements are averaged separately, i.e. the first elements, all
+second elements and so on.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="madmom.ml.nn.NeuralNetwork">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">madmom.ml.nn.</span></span><span class="sig-name descname"><span class="pre">NeuralNetwork</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">layers</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.ml.nn.NeuralNetwork" title="Link to this definition"></a></dt>
+<dd><p>Neural Network class.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>layers</strong><span class="classifier">list</span></dt><dd><p>Layers of the Neural Network.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<p>Create a NeuralNetwork from the given layers.</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">madmom.ml.nn.layers</span><span class="w"> </span><span class="kn">import</span> <span class="n">FeedForwardLayer</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">madmom.ml.nn.activations</span><span class="w"> </span><span class="kn">import</span> <span class="n">tanh</span><span class="p">,</span> <span class="n">sigmoid</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">l1_weights</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mf">0.5</span><span class="p">,</span> <span class="o">-</span><span class="mf">1.</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.3</span> <span class="p">,</span> <span class="o">-</span><span class="mf">0.2</span><span class="p">]])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">l1_bias</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.05</span><span class="p">,</span> <span class="mf">0.</span><span class="p">,</span> <span class="mf">0.8</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.5</span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">l1</span> <span class="o">=</span> <span class="n">FeedForwardLayer</span><span class="p">(</span><span class="n">l1_weights</span><span class="p">,</span> <span class="n">l1_bias</span><span class="p">,</span> <span class="n">activation_fn</span><span class="o">=</span><span class="n">tanh</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">l2_weights</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mf">0.9</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.2</span> <span class="p">,</span> <span class="mf">0.4</span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">l2_bias</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.5</span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">l2</span> <span class="o">=</span> <span class="n">FeedForwardLayer</span><span class="p">(</span><span class="n">l2_weights</span><span class="p">,</span> <span class="n">l2_bias</span><span class="p">,</span> <span class="n">activation_fn</span><span class="o">=</span><span class="n">sigmoid</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">nn</span> <span class="o">=</span> <span class="n">NeuralNetwork</span><span class="p">([</span><span class="n">l1</span><span class="p">,</span> <span class="n">l2</span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">nn</span>
+<span class="go">&lt;madmom.ml.nn.NeuralNetwork object at 0x...&gt;</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">nn</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.5</span><span class="p">],</span> <span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">]]))</span>
+<span class="gp">...</span>
+<span class="go">array([0.53305, 0.36903, 0.265 , 0.53305, 0.265 , 0.18612, 0.53305])</span>
+</pre></div>
+</div>
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.ml.nn.NeuralNetwork.process">
+<span class="sig-name descname"><span class="pre">process</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reset</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.ml.nn.NeuralNetwork.process" title="Link to this definition"></a></dt>
+<dd><p>Process the given data with the neural network.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>data</strong><span class="classifier">numpy array, shape (num_frames, num_inputs)</span></dt><dd><p>Activate the network with this data.</p>
+</dd>
+<dt><strong>reset</strong><span class="classifier">bool, optional</span></dt><dd><p>Reset the network to its initial state before activating it.
+For a continuous stream, call the network in order and wait for
+each call to finish before processing the next block. Keep input
+data and model parameters stable while inference runs.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>numpy array, shape (num_frames, num_outputs)</dt><dd><p>Network predictions for this data.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.ml.nn.NeuralNetwork.reset">
+<span class="sig-name descname"><span class="pre">reset</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#madmom.ml.nn.NeuralNetwork.reset" title="Link to this definition"></a></dt>
+<dd><p>Reset the neural network to its initial state.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="madmom.ml.nn.NeuralNetworkEnsemble">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">madmom.ml.nn.</span></span><span class="sig-name descname"><span class="pre">NeuralNetworkEnsemble</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">networks</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ensemble_fn</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;function</span> <span class="pre">average_predictions&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_threads</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">**kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.ml.nn.NeuralNetworkEnsemble" title="Link to this definition"></a></dt>
+<dd><p>Neural Network ensemble class.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>networks</strong><span class="classifier">list</span></dt><dd><p>List of the Neural Networks.</p>
+</dd>
+<dt><strong>ensemble_fn</strong><span class="classifier">function or callable, optional</span></dt><dd><p>Ensemble function to be applied to the predictions of the neural
+network ensemble (default: average predictions).</p>
+</dd>
+<dt><strong>num_threads</strong><span class="classifier">int, optional</span></dt><dd><p>Number of parallel working threads.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>If <cite>ensemble_fn</cite> is set to ‘None’, the predictions are returned as a list
+with the same length as the number of networks given.</p>
+<p class="rubric">Examples</p>
+<p>Create a NeuralNetworkEnsemble from the networks. Instead of supplying
+the neural networks as parameter, they can also be loaded from file:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">madmom.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">ONSETS_BRNN_PP</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">nn</span> <span class="o">=</span> <span class="n">NeuralNetworkEnsemble</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">ONSETS_BRNN_PP</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">nn</span>
+<span class="go">&lt;madmom.ml.nn.NeuralNetworkEnsemble object at 0x...&gt;</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">nn</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.5</span><span class="p">],</span> <span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">]]))</span>
+<span class="gp">...</span>
+<span class="go">array([0.00116, 0.00213, 0.01428, 0.00729, 0.0088 , 0.21965, 0.00532])</span>
+</pre></div>
+</div>
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.ml.nn.NeuralNetworkEnsemble.process">
+<span class="sig-name descname"><span class="pre">process</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.ml.nn.NeuralNetworkEnsemble.process" title="Link to this definition"></a></dt>
+<dd><p>Process ordinary ensemble members in one call to the shared core.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.ml.nn.NeuralNetworkEnsemble.load">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">load</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">nn_files</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.ml.nn.NeuralNetworkEnsemble.load" title="Link to this definition"></a></dt>
+<dd><p>Instantiate a new Neural Network ensemble from a list of files.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>nn_files</strong><span class="classifier">list</span></dt><dd><p>List of neural network model file names.</p>
+</dd>
+<dt><strong>kwargs</strong><span class="classifier">dict, optional</span></dt><dd><p>Keyword arguments passed to NeuralNetworkEnsemble.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>NeuralNetworkEnsemble</dt><dd><p>NeuralNetworkEnsemble instance.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.ml.nn.NeuralNetworkEnsemble.add_arguments">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">add_arguments</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parser</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nn_files</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.ml.nn.NeuralNetworkEnsemble.add_arguments" title="Link to this definition"></a></dt>
+<dd><p>Add neural network options to an existing parser.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>parser</strong><span class="classifier">argparse parser instance</span></dt><dd><p>Existing argparse parser object.</p>
+</dd>
+<dt><strong>nn_files</strong><span class="classifier">list</span></dt><dd><p>Neural network model files.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>argparse argument group</dt><dd><p>Neural network argument parser group.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<section id="module-madmom.ml.nn.layers">
+<span id="madmom-ml-nn-layers"></span><h2>madmom.ml.nn.layers<a class="headerlink" href="#module-madmom.ml.nn.layers" title="Link to this heading"></a></h2>
+<p>This module contains neural network layers for the ml.nn module.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="madmom.ml.nn.layers.AverageLayer">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">madmom.ml.nn.layers.</span></span><span class="sig-name descname"><span class="pre">AverageLayer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">axis</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dtype</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">keepdims</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.ml.nn.layers.AverageLayer" title="Link to this definition"></a></dt>
+<dd><p>Average layer.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>axis</strong><span class="classifier">None or int or tuple of ints, optional</span></dt><dd><p>Axis or axes along which the means are computed. The default is to
+compute the mean of the flattened array.</p>
+</dd>
+<dt><strong>dtype</strong><span class="classifier">data-type, optional</span></dt><dd><p>Type to use in computing the mean. For integer inputs, the default
+is <cite>float64</cite>; for floating point inputs, it is the same as the
+input dtype.</p>
+</dd>
+<dt><strong>keepdims</strong><span class="classifier">bool, optional</span></dt><dd><p>If this is set to True, the axes which are reduced are left
+in the result as dimensions with size one.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.ml.nn.layers.AverageLayer.activate">
+<span class="sig-name descname"><span class="pre">activate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.ml.nn.layers.AverageLayer.activate" title="Link to this definition"></a></dt>
+<dd><p>Activate AverageLayer.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>data</strong><span class="classifier">numpy array</span></dt><dd><p>Activate with this data.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>numpy array</dt><dd><p>Averaged data.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="madmom.ml.nn.layers.BatchNormLayer">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">madmom.ml.nn.layers.</span></span><span class="sig-name descname"><span class="pre">BatchNormLayer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">beta</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gamma</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mean</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">inv_std</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">activation_fn</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.ml.nn.layers.BatchNormLayer" title="Link to this definition"></a></dt>
+<dd><p>Batch normalization layer with activation function. The previous layer
+is usually linear with no bias - the BatchNormLayer’s beta parameter
+replaces it. See <a class="reference internal" href="#re2f4f09cf7f6-1" id="id1">[1]</a> for a detailed understanding of the parameters.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>beta</strong><span class="classifier">numpy array</span></dt><dd><p>Values for the <cite>beta</cite> parameter. Must be broadcastable to the incoming
+shape.</p>
+</dd>
+<dt><strong>gamma</strong><span class="classifier">numpy array</span></dt><dd><p>Values for the <cite>gamma</cite> parameter. Must be broadcastable to the incoming
+shape.</p>
+</dd>
+<dt><strong>mean</strong><span class="classifier">numpy array</span></dt><dd><p>Mean values of incoming data. Must be broadcastable to the incoming
+shape.</p>
+</dd>
+<dt><strong>inv_std</strong><span class="classifier">numpy array</span></dt><dd><p>Inverse standard deviation of incoming data. Must be broadcastable to
+the incoming shape.</p>
+</dd>
+<dt><strong>activation_fn</strong><span class="classifier">numpy ufunc, optional</span></dt><dd><p>Activation function.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">References</p>
+<div role="list" class="citation-list">
+<div class="citation" id="re2f4f09cf7f6-1" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id1">1</a><span class="fn-bracket">]</span></span>
+<p>“Batch Normalization: Accelerating Deep Network Training by Reducing
+Internal Covariate Shift”
+Sergey Ioffe and Christian Szegedy.
+<a class="reference external" href="http://arxiv.org/abs/1502.03167">http://arxiv.org/abs/1502.03167</a>, 2015.</p>
+</div>
+</div>
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.ml.nn.layers.BatchNormLayer.activate">
+<span class="sig-name descname"><span class="pre">activate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.ml.nn.layers.BatchNormLayer.activate" title="Link to this definition"></a></dt>
+<dd><p>Activate BatchNormLayer.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>data</strong><span class="classifier">numpy array</span></dt><dd><p>Activate with this data.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>numpy array</dt><dd><p>Normalized data.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="madmom.ml.nn.layers.BidirectionalLayer">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">madmom.ml.nn.layers.</span></span><span class="sig-name descname"><span class="pre">BidirectionalLayer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fwd_layer</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bwd_layer</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.ml.nn.layers.BidirectionalLayer" title="Link to this definition"></a></dt>
+<dd><p>Bidirectional network layer.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>fwd_layer</strong><span class="classifier">Layer instance</span></dt><dd><p>Forward layer.</p>
+</dd>
+<dt><strong>bwd_layer</strong><span class="classifier">Layer instance</span></dt><dd><p>Backward layer.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.ml.nn.layers.BidirectionalLayer.activate">
+<span class="sig-name descname"><span class="pre">activate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.ml.nn.layers.BidirectionalLayer.activate" title="Link to this definition"></a></dt>
+<dd><p>Activate BidirectionalLayer.</p>
+<p>After activating the <cite>fwd_layer</cite> with the data and the <cite>bwd_layer</cite> with
+the data in reverse temporal order, the two activations are stacked and
+returned.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>data</strong><span class="classifier">numpy array, shape (num_frames, num_inputs)</span></dt><dd><p>Activate with this data.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>numpy array, shape (num_frames, num_hiddens)</dt><dd><p>Activations for this data.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="madmom.ml.nn.layers.Cell">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">madmom.ml.nn.layers.</span></span><span class="sig-name descname"><span class="pre">Cell</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">weights</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bias</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">recurrent_weights</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">activation_fn</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;function</span> <span class="pre">tanh&gt;</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.ml.nn.layers.Cell" title="Link to this definition"></a></dt>
+<dd><p>Cell as used by LSTM layers.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>weights</strong><span class="classifier">numpy array, shape (num_inputs, num_hiddens)</span></dt><dd><p>Weights.</p>
+</dd>
+<dt><strong>bias</strong><span class="classifier">scalar or numpy array, shape (num_hiddens,)</span></dt><dd><p>Bias.</p>
+</dd>
+<dt><strong>recurrent_weights</strong><span class="classifier">numpy array, shape (num_hiddens, num_hiddens)</span></dt><dd><p>Recurrent weights.</p>
+</dd>
+<dt><strong>activation_fn</strong><span class="classifier">numpy ufunc, optional</span></dt><dd><p>Activation function.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>A Cell is the same as a Gate except it misses peephole connections and
+has a <cite>tanh</cite> activation function. It should not be used directly, only
+inside an LSTMLayer.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="madmom.ml.nn.layers.ConvolutionalLayer">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">madmom.ml.nn.layers.</span></span><span class="sig-name descname"><span class="pre">ConvolutionalLayer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">weights</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bias</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stride</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pad</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'valid'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">activation_fn</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.ml.nn.layers.ConvolutionalLayer" title="Link to this definition"></a></dt>
+<dd><p>Convolutional network layer.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>weights</strong><span class="classifier">numpy array, shape (num_channels, num_feature_maps, &lt;kernel&gt;)</span></dt><dd><p>Weights.</p>
+</dd>
+<dt><strong>bias</strong><span class="classifier">scalar or numpy array, shape (num_filters,)</span></dt><dd><p>Bias.</p>
+</dd>
+<dt><strong>stride</strong><span class="classifier">int, optional</span></dt><dd><p>Stride of the convolution.</p>
+</dd>
+<dt><strong>pad</strong><span class="classifier">{‘valid’, ‘same’, ‘full’}</span></dt><dd><p>A string indicating the size of the output:</p>
+<ul class="simple">
+<li><dl class="simple">
+<dt>full</dt><dd><p>The output is the full discrete linear convolution of the inputs.</p>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt>valid</dt><dd><p>The output consists only of those elements that do not rely on the
+zero-padding.</p>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt>same</dt><dd><p>The output is the same size as the input, centered with respect to
+the ‘full’ output.</p>
+</dd>
+</dl>
+</li>
+</ul>
+</dd>
+<dt><strong>activation_fn</strong><span class="classifier">numpy ufunc, optional</span></dt><dd><p>Activation function.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.ml.nn.layers.ConvolutionalLayer.activate">
+<span class="sig-name descname"><span class="pre">activate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.ml.nn.layers.ConvolutionalLayer.activate" title="Link to this definition"></a></dt>
+<dd><p>Activate ConvolutionalLayer.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>data</strong><span class="classifier">numpy array, shape (num_frames, num_bins, num_channels)</span></dt><dd><p>Activate with this data.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>numpy array, shape (num_frames, num_bins, num_features)</dt><dd><p>Activations for this data.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="madmom.ml.nn.layers.FeedForwardLayer">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">madmom.ml.nn.layers.</span></span><span class="sig-name descname"><span class="pre">FeedForwardLayer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">weights</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bias</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">activation_fn</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.ml.nn.layers.FeedForwardLayer" title="Link to this definition"></a></dt>
+<dd><p>Feed-forward network layer.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>weights</strong><span class="classifier">numpy array, shape (num_inputs, num_hiddens)</span></dt><dd><p>Weights.</p>
+</dd>
+<dt><strong>bias</strong><span class="classifier">scalar or numpy array, shape (num_hiddens,)</span></dt><dd><p>Bias.</p>
+</dd>
+<dt><strong>activation_fn</strong><span class="classifier">numpy ufunc</span></dt><dd><p>Activation function.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.ml.nn.layers.FeedForwardLayer.activate">
+<span class="sig-name descname"><span class="pre">activate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.ml.nn.layers.FeedForwardLayer.activate" title="Link to this definition"></a></dt>
+<dd><p>Activate FeedForwardLayer.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>data</strong><span class="classifier">numpy array, shape (num_frames, num_inputs)</span></dt><dd><p>Activate with this data.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>numpy array, shape (num_frames, num_hiddens)</dt><dd><p>Activations for this data.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="madmom.ml.nn.layers.GRUCell">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">madmom.ml.nn.layers.</span></span><span class="sig-name descname"><span class="pre">GRUCell</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">weights</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bias</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">recurrent_weights</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">activation_fn</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;function</span> <span class="pre">tanh&gt;</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.ml.nn.layers.GRUCell" title="Link to this definition"></a></dt>
+<dd><p>Cell as used by GRU layers proposed in <a class="reference internal" href="#r7084f5473701-1" id="id3">[1]</a>. The cell output is computed by</p>
+<div class="math notranslate nohighlight">
+\[h = tanh(W_{xh} * x_t + W_{hh} * h_{t-1} + b).\]</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>weights</strong><span class="classifier">numpy array, shape (num_inputs, num_hiddens)</span></dt><dd><p>Weights of the connections between inputs and cell.</p>
+</dd>
+<dt><strong>bias</strong><span class="classifier">scalar or numpy array, shape (num_hiddens,)</span></dt><dd><p>Bias.</p>
+</dd>
+<dt><strong>recurrent_weights</strong><span class="classifier">numpy array, shape (num_hiddens, num_hiddens)</span></dt><dd><p>Weights of the connections between cell and cell output of the
+previous time step.</p>
+</dd>
+<dt><strong>activation_fn</strong><span class="classifier">numpy ufunc, optional</span></dt><dd><p>Activation function.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>There are two formulations of the GRUCell in the literature. Here,
+we adopted the (slightly older) one proposed in <a class="reference internal" href="#r7084f5473701-1" id="id4">[1]</a>, which is also
+implemented in the Lasagne toolbox.</p>
+<p>It should not be used directly, only inside a GRULayer.</p>
+<p class="rubric">References</p>
+<div role="list" class="citation-list">
+<div class="citation" id="r7084f5473701-1" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id3">1</a>,<a role="doc-backlink" href="#id4">2</a>)</span>
+<p>Kyunghyun Cho, Bart Van Merrienboer, Dzmitry Bahdanau, and Yoshua
+Bengio,
+“On the properties of neural machine translation: Encoder-decoder
+approaches”, <a class="reference external" href="http://arxiv.org/abs/1409.1259">http://arxiv.org/abs/1409.1259</a>, 2014.</p>
+</div>
+</div>
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.ml.nn.layers.GRUCell.activate">
+<span class="sig-name descname"><span class="pre">activate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">prev</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reset_gate</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.ml.nn.layers.GRUCell.activate" title="Link to this definition"></a></dt>
+<dd><p>Activate GRU cell with the given input, previous output and reset gate.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>data</strong><span class="classifier">numpy array, shape (num_inputs,)</span></dt><dd><p>Input data for the cell.</p>
+</dd>
+<dt><strong>prev</strong><span class="classifier">numpy array, shape (num_hiddens,)</span></dt><dd><p>Output of the previous time step.</p>
+</dd>
+<dt><strong>reset_gate</strong><span class="classifier">numpy array, shape (num_hiddens,)</span></dt><dd><p>Activation of the reset gate.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>numpy array, shape (num_hiddens,)</dt><dd><p>Activations of the cell for this data.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="madmom.ml.nn.layers.GRULayer">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">madmom.ml.nn.layers.</span></span><span class="sig-name descname"><span class="pre">GRULayer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">reset_gate</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">update_gate</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cell</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">init</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.ml.nn.layers.GRULayer" title="Link to this definition"></a></dt>
+<dd><p>Recurrent network layer with Gated Recurrent Units (GRU) as proposed in
+<a class="reference internal" href="#rf35788818216-1" id="id6">[1]</a>.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>reset_gate</strong><span class="classifier"><a class="reference internal" href="#madmom.ml.nn.layers.Gate" title="madmom.ml.nn.layers.Gate"><code class="xref py py-class docutils literal notranslate"><span class="pre">Gate</span></code></a></span></dt><dd><p>Reset gate.</p>
+</dd>
+<dt><strong>update_gate</strong><span class="classifier"><a class="reference internal" href="#madmom.ml.nn.layers.Gate" title="madmom.ml.nn.layers.Gate"><code class="xref py py-class docutils literal notranslate"><span class="pre">Gate</span></code></a></span></dt><dd><p>Update gate.</p>
+</dd>
+<dt><strong>cell</strong><span class="classifier"><a class="reference internal" href="#madmom.ml.nn.layers.GRUCell" title="madmom.ml.nn.layers.GRUCell"><code class="xref py py-class docutils literal notranslate"><span class="pre">GRUCell</span></code></a></span></dt><dd><p>GRU cell.</p>
+</dd>
+<dt><strong>init</strong><span class="classifier">numpy array, shape (num_hiddens,), optional</span></dt><dd><p>Initial state of hidden units.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>There are two formulations of the GRUCell in the literature. Here,
+we adopted the (slightly older) one proposed in [1], which is also
+implemented in the Lasagne toolbox.</p>
+<p class="rubric">References</p>
+<div role="list" class="citation-list">
+<div class="citation" id="rf35788818216-1" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id6">1</a><span class="fn-bracket">]</span></span>
+<p>Kyunghyun Cho, Bart van Merriënboer, Dzmitry Bahdanau, and Yoshua
+Bengio,
+“On the properties of neural machine translation: Encoder-decoder
+approaches”,
+<a class="reference external" href="http://arxiv.org/abs/1409.1259">http://arxiv.org/abs/1409.1259</a>, 2014.</p>
+</div>
+</div>
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.ml.nn.layers.GRULayer.activate">
+<span class="sig-name descname"><span class="pre">activate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reset</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.ml.nn.layers.GRULayer.activate" title="Link to this definition"></a></dt>
+<dd><p>Activate the GRU layer.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>data</strong><span class="classifier">numpy array, shape (num_frames, num_inputs)</span></dt><dd><p>Activate with this data.</p>
+</dd>
+<dt><strong>reset</strong><span class="classifier">bool, optional</span></dt><dd><p>Reset the layer to its initial state before activating it.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>numpy array, shape (num_frames, num_hiddens)</dt><dd><p>Activations for this data.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.ml.nn.layers.GRULayer.reset">
+<span class="sig-name descname"><span class="pre">reset</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">init</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.ml.nn.layers.GRULayer.reset" title="Link to this definition"></a></dt>
+<dd><p>Reset the layer to its initial state.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>init</strong><span class="classifier">numpy array, shape (num_hiddens,), optional</span></dt><dd><p>Reset the hidden units to this initial state.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="madmom.ml.nn.layers.Gate">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">madmom.ml.nn.layers.</span></span><span class="sig-name descname"><span class="pre">Gate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">weights</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bias</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">recurrent_weights</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">peephole_weights</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">activation_fn</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;function</span> <span class="pre">sigmoid&gt;</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.ml.nn.layers.Gate" title="Link to this definition"></a></dt>
+<dd><p>Gate as used by LSTM layers.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>weights</strong><span class="classifier">numpy array, shape (num_inputs, num_hiddens)</span></dt><dd><p>Weights.</p>
+</dd>
+<dt><strong>bias</strong><span class="classifier">scalar or numpy array, shape (num_hiddens,)</span></dt><dd><p>Bias.</p>
+</dd>
+<dt><strong>recurrent_weights</strong><span class="classifier">numpy array, shape (num_hiddens, num_hiddens)</span></dt><dd><p>Recurrent weights.</p>
+</dd>
+<dt><strong>peephole_weights</strong><span class="classifier">numpy array, shape (num_hiddens,), optional</span></dt><dd><p>Peephole weights.</p>
+</dd>
+<dt><strong>activation_fn</strong><span class="classifier">numpy ufunc, optional</span></dt><dd><p>Activation function.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>Gate should not be used directly, only inside an LSTMLayer.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.ml.nn.layers.Gate.activate">
+<span class="sig-name descname"><span class="pre">activate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">prev</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">state</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.ml.nn.layers.Gate.activate" title="Link to this definition"></a></dt>
+<dd><p>Activate gate with the given data, state (if peephole connections
+are used) and the previous output (if recurrent connections are used).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>data</strong><span class="classifier">scalar or numpy array, shape (num_hiddens,)</span></dt><dd><p>Input data for the cell.</p>
+</dd>
+<dt><strong>prev</strong><span class="classifier">scalar or numpy array, shape (num_hiddens,)</span></dt><dd><p>Output data of the previous time step.</p>
+</dd>
+<dt><strong>state</strong><span class="classifier">scalar or numpy array, shape (num_hiddens,)</span></dt><dd><p>State data of the {current | previous} time step.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>numpy array, shape (num_hiddens,)</dt><dd><p>Activations of the gate for this data.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="madmom.ml.nn.layers.LSTMLayer">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">madmom.ml.nn.layers.</span></span><span class="sig-name descname"><span class="pre">LSTMLayer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">input_gate</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">forget_gate</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cell</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_gate</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">activation_fn</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;function</span> <span class="pre">tanh&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">init</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cell_init</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.ml.nn.layers.LSTMLayer" title="Link to this definition"></a></dt>
+<dd><p>Recurrent network layer with Long Short-Term Memory units.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>input_gate</strong><span class="classifier"><a class="reference internal" href="#madmom.ml.nn.layers.Gate" title="madmom.ml.nn.layers.Gate"><code class="xref py py-class docutils literal notranslate"><span class="pre">Gate</span></code></a></span></dt><dd><p>Input gate.</p>
+</dd>
+<dt><strong>forget_gate</strong><span class="classifier"><a class="reference internal" href="#madmom.ml.nn.layers.Gate" title="madmom.ml.nn.layers.Gate"><code class="xref py py-class docutils literal notranslate"><span class="pre">Gate</span></code></a></span></dt><dd><p>Forget gate.</p>
+</dd>
+<dt><strong>cell</strong><span class="classifier"><a class="reference internal" href="#madmom.ml.nn.layers.Cell" title="madmom.ml.nn.layers.Cell"><code class="xref py py-class docutils literal notranslate"><span class="pre">Cell</span></code></a></span></dt><dd><p>Cell (i.e. a Gate without peephole connections).</p>
+</dd>
+<dt><strong>output_gate</strong><span class="classifier"><a class="reference internal" href="#madmom.ml.nn.layers.Gate" title="madmom.ml.nn.layers.Gate"><code class="xref py py-class docutils literal notranslate"><span class="pre">Gate</span></code></a></span></dt><dd><p>Output gate.</p>
+</dd>
+<dt><strong>activation_fn</strong><span class="classifier">numpy ufunc, optional</span></dt><dd><p>Activation function.</p>
+</dd>
+<dt><strong>init</strong><span class="classifier">numpy array, shape (num_hiddens, ), optional</span></dt><dd><p>Initial state of the layer.</p>
+</dd>
+<dt><strong>cell_init</strong><span class="classifier">numpy array, shape (num_hiddens, ), optional</span></dt><dd><p>Initial state of the cell.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.ml.nn.layers.LSTMLayer.activate">
+<span class="sig-name descname"><span class="pre">activate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reset</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.ml.nn.layers.LSTMLayer.activate" title="Link to this definition"></a></dt>
+<dd><p>Activate LSTMLayer.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>data</strong><span class="classifier">numpy array, shape (num_frames, num_inputs)</span></dt><dd><p>Activate with this data.</p>
+</dd>
+<dt><strong>reset</strong><span class="classifier">bool, optional</span></dt><dd><p>Reset the layer to its initial state before activating it.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>numpy array, shape (num_frames, num_hiddens)</dt><dd><p>Activations for this data.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.ml.nn.layers.LSTMLayer.reset">
+<span class="sig-name descname"><span class="pre">reset</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">init</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cell_init</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.ml.nn.layers.LSTMLayer.reset" title="Link to this definition"></a></dt>
+<dd><p>Reset LSTMLayer to its initial state.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>init</strong><span class="classifier">numpy array, shape (num_hiddens,), optional</span></dt><dd><p>Reset the hidden units to this initial state.</p>
+</dd>
+<dt><strong>cell_init</strong><span class="classifier">numpy array, shape (num_hiddens,), optional</span></dt><dd><p>Reset the cells to this initial state.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="madmom.ml.nn.layers.Layer">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">madmom.ml.nn.layers.</span></span><span class="sig-name descname"><span class="pre">Layer</span></span><a class="headerlink" href="#madmom.ml.nn.layers.Layer" title="Link to this definition"></a></dt>
+<dd><p>Generic callable network layer.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.ml.nn.layers.Layer.activate">
+<span class="sig-name descname"><span class="pre">activate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.ml.nn.layers.Layer.activate" title="Link to this definition"></a></dt>
+<dd><p>Activate the layer.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>data</strong><span class="classifier">numpy array</span></dt><dd><p>Activate with this data.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>numpy array</dt><dd><p>Activations for this data.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.ml.nn.layers.Layer.reset">
+<span class="sig-name descname"><span class="pre">reset</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#madmom.ml.nn.layers.Layer.reset" title="Link to this definition"></a></dt>
+<dd><p>Reset the layer to its initial state.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="madmom.ml.nn.layers.MaxPoolLayer">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">madmom.ml.nn.layers.</span></span><span class="sig-name descname"><span class="pre">MaxPoolLayer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">size</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stride</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">axis</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.ml.nn.layers.MaxPoolLayer" title="Link to this definition"></a></dt>
+<dd><p>2D max-pooling network layer.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>size</strong><span class="classifier">tuple</span></dt><dd><p>The size of the pooling region in each dimension.</p>
+</dd>
+<dt><strong>stride</strong><span class="classifier">tuple, optional</span></dt><dd><p>The strides between successive pooling regions in each dimension.
+If ‘None’ <cite>stride</cite> = <cite>size</cite>.</p>
+</dd>
+<dt><strong>axis</strong><span class="classifier">int, optional</span></dt><dd><p>Pool along the given axis. If set, <cite>size</cite> is ignored.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.ml.nn.layers.MaxPoolLayer.activate">
+<span class="sig-name descname"><span class="pre">activate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.ml.nn.layers.MaxPoolLayer.activate" title="Link to this definition"></a></dt>
+<dd><p>Activate MaxPoolLayer.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>data</strong><span class="classifier">numpy array, shape (num_frames, num_bins[, num_channels])</span></dt><dd><p>Activate with this data.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>numpy array</dt><dd><p>Max pooled data.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="madmom.ml.nn.layers.MultiTaskLayer">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">madmom.ml.nn.layers.</span></span><span class="sig-name descname"><span class="pre">MultiTaskLayer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">layers</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mapping</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.ml.nn.layers.MultiTaskLayer" title="Link to this definition"></a></dt>
+<dd><p>MultiTaskLayer.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>layers</strong><span class="classifier">list</span></dt><dd><p>Activate these layers individually.</p>
+</dd>
+<dt><strong>mapping</strong><span class="classifier">dict, optional</span></dt><dd><p>Dict mapping layer indices to (input) data indices, i.e. which layer to
+activate with which input.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.ml.nn.layers.MultiTaskLayer.activate">
+<span class="sig-name descname"><span class="pre">activate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.ml.nn.layers.MultiTaskLayer.activate" title="Link to this definition"></a></dt>
+<dd><p>Activate the defined layers with the data individually.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>data</strong><span class="classifier">tuple or list</span></dt><dd><p>Data tuple/list with numpy arrays, with shapes according to each
+layer’s input shape.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>data</strong><span class="classifier">tuple</span></dt><dd><p>Tuple with activated data, dimensions according to each layer’s
+output shape.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>All layers are activated with the data at the respective position, i.e.
+the first layer with the first element of the data tuple and so on.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="madmom.ml.nn.layers.PadLayer">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">madmom.ml.nn.layers.</span></span><span class="sig-name descname"><span class="pre">PadLayer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">width</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">axes</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.ml.nn.layers.PadLayer" title="Link to this definition"></a></dt>
+<dd><p>Padding layer that pads the input with a constant value.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>width</strong><span class="classifier">int</span></dt><dd><p>Width of the padding (only one value for all dimensions)</p>
+</dd>
+<dt><strong>axes</strong><span class="classifier">iterable</span></dt><dd><p>Indices of axes to be padded</p>
+</dd>
+<dt><strong>value</strong><span class="classifier">float</span></dt><dd><p>Value to be used for padding.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.ml.nn.layers.PadLayer.activate">
+<span class="sig-name descname"><span class="pre">activate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.ml.nn.layers.PadLayer.activate" title="Link to this definition"></a></dt>
+<dd><p>Activate PadLayer.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>data</strong><span class="classifier">numpy array</span></dt><dd><p>Activate with this data.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>numpy array</dt><dd><p>Padded data.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="madmom.ml.nn.layers.ParallelLayer">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">madmom.ml.nn.layers.</span></span><span class="sig-name descname"><span class="pre">ParallelLayer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">layers</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.ml.nn.layers.ParallelLayer" title="Link to this definition"></a></dt>
+<dd><p>ParallelLayer.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>layers</strong><span class="classifier">list</span></dt><dd><p>Activate these layers in parallel.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.ml.nn.layers.ParallelLayer.activate">
+<span class="sig-name descname"><span class="pre">activate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.ml.nn.layers.ParallelLayer.activate" title="Link to this definition"></a></dt>
+<dd><p>Activate the data with the defined layers in parallel.</p>
+<p>All layers are activated with the same input data.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>data</strong><span class="classifier">numpy arrays</span></dt><dd><p>Data with shape according to the layer’s common input shape.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>data</strong><span class="classifier">list</span></dt><dd><p>List with activated data, dimensions according to each layer’s
+output shape.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="madmom.ml.nn.layers.RecurrentLayer">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">madmom.ml.nn.layers.</span></span><span class="sig-name descname"><span class="pre">RecurrentLayer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">weights</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bias</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">recurrent_weights</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">activation_fn</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;function</span> <span class="pre">tanh&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">init</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.ml.nn.layers.RecurrentLayer" title="Link to this definition"></a></dt>
+<dd><p>Recurrent network layer.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>weights</strong><span class="classifier">numpy array, shape (num_inputs, num_hiddens)</span></dt><dd><p>Weights.</p>
+</dd>
+<dt><strong>bias</strong><span class="classifier">scalar or numpy array, shape (num_hiddens,)</span></dt><dd><p>Bias.</p>
+</dd>
+<dt><strong>recurrent_weights</strong><span class="classifier">numpy array, shape (num_hiddens, num_hiddens)</span></dt><dd><p>Recurrent weights.</p>
+</dd>
+<dt><strong>activation_fn</strong><span class="classifier">numpy ufunc, optional</span></dt><dd><p>Activation function.</p>
+</dd>
+<dt><strong>init</strong><span class="classifier">numpy array, shape (num_hiddens,), optional</span></dt><dd><p>Initial state of hidden units.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.ml.nn.layers.RecurrentLayer.activate">
+<span class="sig-name descname"><span class="pre">activate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reset</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.ml.nn.layers.RecurrentLayer.activate" title="Link to this definition"></a></dt>
+<dd><p>Activate RecurrentLayer.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>data</strong><span class="classifier">numpy array, shape (num_frames, num_inputs)</span></dt><dd><p>Activate with this data.</p>
+</dd>
+<dt><strong>reset</strong><span class="classifier">bool, optional</span></dt><dd><p>Reset the layer to its initial state before activating it.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>numpy array, shape (num_frames, num_hiddens)</dt><dd><p>Activations for this data.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.ml.nn.layers.RecurrentLayer.reset">
+<span class="sig-name descname"><span class="pre">reset</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">init</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.ml.nn.layers.RecurrentLayer.reset" title="Link to this definition"></a></dt>
+<dd><p>Reset RecurrentLayer to its initial state.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>init</strong><span class="classifier">numpy array, shape (num_hiddens,), optional</span></dt><dd><p>Reset the hidden units to this initial state.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="madmom.ml.nn.layers.ReshapeLayer">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">madmom.ml.nn.layers.</span></span><span class="sig-name descname"><span class="pre">ReshapeLayer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">newshape</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">order</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'C'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.ml.nn.layers.ReshapeLayer" title="Link to this definition"></a></dt>
+<dd><p>Reshape Layer.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>newshape</strong><span class="classifier">int or tuple of ints</span></dt><dd><p>The new shape should be compatible with the original shape. If
+an integer, then the result will be a 1-D array of that length.
+One shape dimension can be -1. In this case, the value is
+inferred from the length of the array and remaining dimensions.</p>
+</dd>
+<dt><strong>order</strong><span class="classifier">{‘C’, ‘F’, ‘A’}, optional</span></dt><dd><p>Index order or the input. See np.reshape for a detailed description.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.ml.nn.layers.ReshapeLayer.activate">
+<span class="sig-name descname"><span class="pre">activate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.ml.nn.layers.ReshapeLayer.activate" title="Link to this definition"></a></dt>
+<dd><p>Activate ReshapeLayer.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>data</strong><span class="classifier">numpy array</span></dt><dd><p>Activate with this data.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>numpy array</dt><dd><p>Reshaped data.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="madmom.ml.nn.layers.SequentialLayer">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">madmom.ml.nn.layers.</span></span><span class="sig-name descname"><span class="pre">SequentialLayer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">layers</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.ml.nn.layers.SequentialLayer" title="Link to this definition"></a></dt>
+<dd><p>SequentialLayer.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>layers</strong><span class="classifier">list</span></dt><dd><p>Activate these layers sequentially.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.ml.nn.layers.SequentialLayer.activate">
+<span class="sig-name descname"><span class="pre">activate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.ml.nn.layers.SequentialLayer.activate" title="Link to this definition"></a></dt>
+<dd><p>Activate all layers with the data sequentially.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>data</strong><span class="classifier">numpy arrays</span></dt><dd><p>Data with shape according to the first layer’s input shape.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>data</strong><span class="classifier">numpy array</span></dt><dd><p>Activated data with shape according to the last layer’s output
+shape.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>The output of the first layer is fed into the second layer. The last
+layer’s output is returned.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="madmom.ml.nn.layers.StrideLayer">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">madmom.ml.nn.layers.</span></span><span class="sig-name descname"><span class="pre">StrideLayer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">block_size</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.ml.nn.layers.StrideLayer" title="Link to this definition"></a></dt>
+<dd><p>Stride network layer.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>block_size</strong><span class="classifier">int</span></dt><dd><p>Re-arrange (stride) the data in blocks of given size.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.ml.nn.layers.StrideLayer.activate">
+<span class="sig-name descname"><span class="pre">activate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.ml.nn.layers.StrideLayer.activate" title="Link to this definition"></a></dt>
+<dd><p>Activate StrideLayer.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>data</strong><span class="classifier">numpy array</span></dt><dd><p>Activate with this data.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>numpy array</dt><dd><p>Strided data.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="madmom.ml.nn.layers.TCNBlock">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">madmom.ml.nn.layers.</span></span><span class="sig-name descname"><span class="pre">TCNBlock</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dilated_conv</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dilation_rate</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">activation_fn</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">skip_conv</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">residual_conv</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.ml.nn.layers.TCNBlock" title="Link to this definition"></a></dt>
+<dd><p>TCN Block.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>dilated_conv</strong><span class="classifier">ConvolutionalLayer or List thereof</span></dt><dd><p>Layer(s) which performs the dilated convolution.</p>
+</dd>
+<dt><strong>dilation_rate</strong><span class="classifier">int, optional or List of ints</span></dt><dd><p>Dilation rate(s) of the <cite>dilated_conv</cite> layer(s).</p>
+</dd>
+<dt><strong>activation_fn</strong><span class="classifier">numpy ufunc, optional</span></dt><dd><p>Activation function to be applied after the dilated convolution.</p>
+</dd>
+<dt><strong>skip_conv</strong><span class="classifier">ConvolutionalLayer, optional</span></dt><dd><p>Layer which convolves the output of the dilated convolution to be used
+as skip connection and added to the residual data. If ‘None’, the
+output after the activation function is used directly.</p>
+</dd>
+<dt><strong>residual_conv</strong><span class="classifier">ConvolutionalLayer, optional</span></dt><dd><p>Layer which convolves the input data to have the same output dimension
+as the main activation path. If ‘None’, the input data is added
+directly to the output of the skip convolution.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.ml.nn.layers.TCNBlock.activate">
+<span class="sig-name descname"><span class="pre">activate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.ml.nn.layers.TCNBlock.activate" title="Link to this definition"></a></dt>
+<dd><p>Activate TCNBlock.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>data</strong><span class="classifier">numpy array</span></dt><dd><p>Activate with this data.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>tuple</dt><dd><p>Dilated (and activated) data, skip connection.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="madmom.ml.nn.layers.TCNLayer">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">madmom.ml.nn.layers.</span></span><span class="sig-name descname"><span class="pre">TCNLayer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">tcn_blocks</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">activation_fn</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">skip_connections</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.ml.nn.layers.TCNLayer" title="Link to this definition"></a></dt>
+<dd><p>Temporal convolutional network layer.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>tcn_blocks</strong><span class="classifier">list of TCNBlock instances</span></dt><dd><p>TCN blocks which perform the dilated convolutions.</p>
+</dd>
+<dt><strong>activation_fn</strong><span class="classifier">numpy ufunc, optional</span></dt><dd><p>Activation function to be applied after the TCN blocks.</p>
+</dd>
+<dt><strong>skip_connections</strong><span class="classifier">bool, optional</span></dt><dd><p>Aggregate skip connections by summation.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.ml.nn.layers.TCNLayer.activate">
+<span class="sig-name descname"><span class="pre">activate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.ml.nn.layers.TCNLayer.activate" title="Link to this definition"></a></dt>
+<dd><p>Activate TCNLayer.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>data</strong><span class="classifier">numpy array (num_frames, num_inputs)</span></dt><dd><p>Activate with this data.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>numpy array or tuple</dt><dd><p>Activations for this data. If <cite>skip_connections</cite> is ‘True’, a tuple
+with the summed skip connections as its second element is returned.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="madmom.ml.nn.layers.TransposeLayer">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">madmom.ml.nn.layers.</span></span><span class="sig-name descname"><span class="pre">TransposeLayer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">axes</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.ml.nn.layers.TransposeLayer" title="Link to this definition"></a></dt>
+<dd><p>Transpose layer.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>axes</strong><span class="classifier">list of ints, optional</span></dt><dd><p>By default, reverse the dimensions of the input, otherwise permute the
+axes of the input according to the values given.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.ml.nn.layers.TransposeLayer.activate">
+<span class="sig-name descname"><span class="pre">activate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.ml.nn.layers.TransposeLayer.activate" title="Link to this definition"></a></dt>
+<dd><p>Activate TransposeLayer.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>data</strong><span class="classifier">numpy array</span></dt><dd><p>Activate with this data.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>numpy array</dt><dd><p>Transposed data.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="madmom.ml.nn.layers.convolve">
+<span class="sig-prename descclassname"><span class="pre">madmom.ml.nn.layers.</span></span><span class="sig-name descname"><span class="pre">convolve</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">kernel</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pad</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'valid'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.ml.nn.layers.convolve" title="Link to this definition"></a></dt>
+<dd><p>Convolve data with kernel.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>data</strong><span class="classifier">numpy array</span></dt><dd><p>Data to be convolved.</p>
+</dd>
+<dt><strong>kernel</strong><span class="classifier">numpy array</span></dt><dd><p>Convolution kernel</p>
+</dd>
+<dt><strong>pad</strong><span class="classifier">{‘valid’, ‘same’, ‘full’}</span></dt><dd><p>A string indicating the size of the output:</p>
+<ul class="simple">
+<li><dl class="simple">
+<dt>full</dt><dd><p>The output is the full discrete linear convolution of the inputs.</p>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt>valid</dt><dd><p>The output consists only of those elements that do not rely on the
+zero-padding.</p>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt>same</dt><dd><p>The output is the same size as the input, centered with respect to
+the ‘full’ output.</p>
+</dd>
+</dl>
+</li>
+</ul>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>numpy array</dt><dd><p>Convolved data.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-madmom.ml.nn.activations">
+<span id="madmom-ml-nn-activations"></span><h2>madmom.ml.nn.activations<a class="headerlink" href="#module-madmom.ml.nn.activations" title="Link to this heading"></a></h2>
+<p>This module contains neural network activation functions for the ml.nn module.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="madmom.ml.nn.activations.linear">
+<span class="sig-prename descclassname"><span class="pre">madmom.ml.nn.activations.</span></span><span class="sig-name descname"><span class="pre">linear</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">out</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.ml.nn.activations.linear" title="Link to this definition"></a></dt>
+<dd><p>Linear function.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>x</strong><span class="classifier">numpy array</span></dt><dd><p>Input data.</p>
+</dd>
+<dt><strong>out</strong><span class="classifier">numpy array, optional</span></dt><dd><p>Array to hold the output data.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>numpy array</dt><dd><p>Unaltered input data.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="madmom.ml.nn.activations.tanh">
+<span class="sig-prename descclassname"><span class="pre">madmom.ml.nn.activations.</span></span><span class="sig-name descname"><span class="pre">tanh</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">out</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.ml.nn.activations.tanh" title="Link to this definition"></a></dt>
+<dd><p>Hyperbolic tangent function.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>x</strong><span class="classifier">numpy array</span></dt><dd><p>Input data.</p>
+</dd>
+<dt><strong>out</strong><span class="classifier">numpy array, optional</span></dt><dd><p>Array to hold the output data.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>numpy array</dt><dd><p>Hyperbolic tangent of input data.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="madmom.ml.nn.activations.sigmoid">
+<span class="sig-prename descclassname"><span class="pre">madmom.ml.nn.activations.</span></span><span class="sig-name descname"><span class="pre">sigmoid</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">out</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.ml.nn.activations.sigmoid" title="Link to this definition"></a></dt>
+<dd><p>Logistic sigmoid function.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>x</strong><span class="classifier">numpy array</span></dt><dd><p>Input data.</p>
+</dd>
+<dt><strong>out</strong><span class="classifier">numpy array, optional</span></dt><dd><p>Array to hold the output data.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>numpy array</dt><dd><p>Logistic sigmoid of input data.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="madmom.ml.nn.activations.relu">
+<span class="sig-prename descclassname"><span class="pre">madmom.ml.nn.activations.</span></span><span class="sig-name descname"><span class="pre">relu</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">out</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.ml.nn.activations.relu" title="Link to this definition"></a></dt>
+<dd><p>Rectified linear (unit) transfer function.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>x</strong><span class="classifier">numpy array</span></dt><dd><p>Input data.</p>
+</dd>
+<dt><strong>out</strong><span class="classifier">numpy array, optional</span></dt><dd><p>Array to hold the output data.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>numpy array</dt><dd><p>Rectified linear of input data.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="madmom.ml.nn.activations.elu">
+<span class="sig-prename descclassname"><span class="pre">madmom.ml.nn.activations.</span></span><span class="sig-name descname"><span class="pre">elu</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">out</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.ml.nn.activations.elu" title="Link to this definition"></a></dt>
+<dd><p>Exponential linear (unit) transfer function.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>x</strong><span class="classifier">numpy array</span></dt><dd><p>Input data.</p>
+</dd>
+<dt><strong>out</strong><span class="classifier">numpy array, optional</span></dt><dd><p>Array to hold the output data.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>numpy array</dt><dd><p>Exponential linear of input data</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">References</p>
+<div role="list" class="citation-list">
+<div class="citation" id="r1cdf8cf38a4e-1" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></span>
+<p>Djork-Arné Clevert, Thomas Unterthiner, Sepp Hochreiter (2015):
+Fast and Accurate Deep Network Learning by Exponential Linear Units
+(ELUs), <a class="reference external" href="http://arxiv.org/abs/1511.07289">http://arxiv.org/abs/1511.07289</a></p>
+</div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="madmom.ml.nn.activations.softmax">
+<span class="sig-prename descclassname"><span class="pre">madmom.ml.nn.activations.</span></span><span class="sig-name descname"><span class="pre">softmax</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">out</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.ml.nn.activations.softmax" title="Link to this definition"></a></dt>
+<dd><p>Softmax transfer function.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>x</strong><span class="classifier">numpy array</span></dt><dd><p>Input data.</p>
+</dd>
+<dt><strong>out</strong><span class="classifier">numpy array, optional</span></dt><dd><p>Array to hold the output data.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>numpy array</dt><dd><p>Softmax of input data.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="hmm.html" class="btn btn-neutral float-left" title="madmom.ml.hmm" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../utils.html" class="btn btn-neutral float-right" title="madmom.utils" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2015, madmom development team.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

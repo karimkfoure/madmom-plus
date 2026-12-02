@@ -1,0 +1,781 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>madmom.features.downbeats &mdash; madmom-plus 0.17.0.dev1 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=be04d461"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="madmom.features.key" href="key.html" />
+    <link rel="prev" title="madmom.features.chords" href="chords.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            madmom-plus
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../compatibility.html">Compatibility and source credits</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../native.html">Native online beat core</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../online-processing.html">Downbeat tracking options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../usage.html">Usage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../tutorial.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../development.html">Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../citation.html">Citation</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API Reference</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../audio.html">madmom.audio</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../features.html">madmom.features</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../features.html#notes">Notes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../features.html#madmom.features.Activations"><code class="docutils literal notranslate"><span class="pre">Activations</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../features.html#madmom.features.ActivationsProcessor"><code class="docutils literal notranslate"><span class="pre">ActivationsProcessor</span></code></a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../features.html#submodules">Submodules</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="beats.html">madmom.features.beats</a></li>
+<li class="toctree-l3"><a class="reference internal" href="beats_crf.html">madmom.features.beats_crf</a></li>
+<li class="toctree-l3"><a class="reference internal" href="beats_hmm.html">madmom.features.beats_hmm</a></li>
+<li class="toctree-l3"><a class="reference internal" href="chords.html">madmom.features.chords</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">madmom.features.downbeats</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.features.downbeats.RNNDownBeatProcessor"><code class="docutils literal notranslate"><span class="pre">RNNDownBeatProcessor</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.features.downbeats.DBNDownBeatTrackingProcessor"><code class="docutils literal notranslate"><span class="pre">DBNDownBeatTrackingProcessor</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.features.downbeats.PatternTrackingProcessor"><code class="docutils literal notranslate"><span class="pre">PatternTrackingProcessor</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.features.downbeats.LoadBeatsProcessor"><code class="docutils literal notranslate"><span class="pre">LoadBeatsProcessor</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.features.downbeats.SyncronizeFeaturesProcessor"><code class="docutils literal notranslate"><span class="pre">SyncronizeFeaturesProcessor</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.features.downbeats.RNNBarProcessor"><code class="docutils literal notranslate"><span class="pre">RNNBarProcessor</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.features.downbeats.DBNBarTrackingProcessor"><code class="docutils literal notranslate"><span class="pre">DBNBarTrackingProcessor</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="key.html">madmom.features.key</a></li>
+<li class="toctree-l3"><a class="reference internal" href="notes.html">madmom.features.notes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="notes_hmm.html">madmom.features.notes_hmm</a></li>
+<li class="toctree-l3"><a class="reference internal" href="onsets.html">madmom.features.onsets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tempo.html">madmom.features.tempo</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../io.html">madmom.io</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ml.html">madmom.ml</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../utils.html">madmom.utils</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../processors.html">madmom.processors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../evaluation.html">madmom.evaluation</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">madmom-plus</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../features.html">madmom.features</a></li>
+      <li class="breadcrumb-item active">madmom.features.downbeats</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/modules/features/downbeats.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-madmom.features.downbeats">
+<span id="madmom-features-downbeats"></span><h1>madmom.features.downbeats<a class="headerlink" href="#module-madmom.features.downbeats" title="Link to this heading"></a></h1>
+<p>This module contains downbeat and bar tracking related functionality.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="madmom.features.downbeats.RNNDownBeatProcessor">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">madmom.features.downbeats.</span></span><span class="sig-name descname"><span class="pre">RNNDownBeatProcessor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.features.downbeats.RNNDownBeatProcessor" title="Link to this definition"></a></dt>
+<dd><p>Processor to get a joint beat and downbeat activation function from
+multiple RNNs.</p>
+<p class="rubric">References</p>
+<div role="list" class="citation-list">
+<div class="citation" id="r17b0ad972333-1" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></span>
+<p>Sebastian Böck, Florian Krebs and Gerhard Widmer,
+“Joint Beat and Downbeat Tracking with Recurrent Neural Networks”
+Proceedings of the 17th International Society for Music Information
+Retrieval Conference (ISMIR), 2016.</p>
+</div>
+</div>
+<p class="rubric">Examples</p>
+<p>Create a RNNDownBeatProcessor and pass a file through the processor.
+The returned 2d array represents the probabilities at each frame, sampled
+at 100 frames per second. The columns represent ‘beat’ and ‘downbeat’.</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">proc</span> <span class="o">=</span> <span class="n">RNNDownBeatProcessor</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">proc</span>
+<span class="go">&lt;madmom.features.downbeats.RNNDownBeatProcessor object at 0x...&gt;</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">proc</span><span class="p">(</span><span class="s1">'tests/data/audio/sample.wav'</span><span class="p">)</span>
+<span class="gp">...</span>
+<span class="go">array([[0.00011, 0.00037],</span>
+<span class="go">       [0.00008, 0.00043],</span>
+<span class="go">       ...,</span>
+<span class="go">       [0.00791, 0.00169],</span>
+<span class="go">       [0.03425, 0.00494]], dtype=float32)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="madmom.features.downbeats.DBNDownBeatTrackingProcessor">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">madmom.features.downbeats.</span></span><span class="sig-name descname"><span class="pre">DBNDownBeatTrackingProcessor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">beats_per_bar</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">min_bpm</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">55.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_bpm</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">215.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_tempi</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">60</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">transition_lambda</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">100</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">observation_lambda</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">16</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">threshold</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.05</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">correct</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fps</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">beats_per_bar_weights</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pool</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.features.downbeats.DBNDownBeatTrackingProcessor" title="Link to this definition"></a></dt>
+<dd><p>Downbeat tracking with RNNs and a dynamic Bayesian network (DBN)
+approximated by a Hidden Markov Model (HMM).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>beats_per_bar</strong><span class="classifier">int or list</span></dt><dd><p>Number of beats per bar to be modeled. Can be either a single number
+or a list or array with bar lengths (in beats).</p>
+</dd>
+<dt><strong>min_bpm</strong><span class="classifier">float or list, optional</span></dt><dd><p>Minimum tempo used for beat tracking [bpm]. If a list is given, each
+item corresponds to the number of beats per bar at the same position.</p>
+</dd>
+<dt><strong>max_bpm</strong><span class="classifier">float or list, optional</span></dt><dd><p>Maximum tempo used for beat tracking [bpm]. If a list is given, each
+item corresponds to the number of beats per bar at the same position.</p>
+</dd>
+<dt><strong>num_tempi</strong><span class="classifier">int or list, optional</span></dt><dd><p>Number of tempi to model; if set, limit the number of tempi and use a
+log spacing, otherwise a linear spacing. If a list is given, each
+item corresponds to the number of beats per bar at the same position.</p>
+</dd>
+<dt><strong>transition_lambda</strong><span class="classifier">float or list, optional</span></dt><dd><p>Lambda for the exponential tempo change distribution (higher values
+prefer a constant tempo from one beat to the next one).  If a list is
+given, each item corresponds to the number of beats per bar at the
+same position.</p>
+</dd>
+<dt><strong>observation_lambda</strong><span class="classifier">int, optional</span></dt><dd><p>Split one (down-)beat period into <cite>observation_lambda</cite> parts, the first
+representing (down-)beat states and the remaining non-beat states.</p>
+</dd>
+<dt><strong>threshold</strong><span class="classifier">float, optional</span></dt><dd><p>Threshold the RNN (down-)beat activations before Viterbi decoding.</p>
+</dd>
+<dt><strong>correct</strong><span class="classifier">bool, optional</span></dt><dd><p>Correct the beats (i.e. align them to the nearest peak of the
+(down-)beat activation function).</p>
+</dd>
+<dt><strong>fps</strong><span class="classifier">float, optional</span></dt><dd><p>Frames per second.</p>
+</dd>
+<dt><strong>beats_per_bar_weights</strong><span class="classifier">list or numpy array, optional</span></dt><dd><p>Non-negative meter prior weights, in the order of <cite>beats_per_bar</cite>.
+Values are normalised to sum to one. Zero excludes a meter. The
+default gives equal weights and preserves unweighted decoding.</p>
+</dd>
+<dt><strong>pool</strong><span class="classifier">multiprocessing.pool.Pool, optional</span></dt><dd><p>Caller-owned worker pool. The processor does not close this pool.
+Without a supplied pool, parallel workers are created for each
+decoding call and released when that call completes.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">References</p>
+<div role="list" class="citation-list">
+<div class="citation" id="re98a62451ab5-1" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></span>
+<p>Sebastian Böck, Florian Krebs and Gerhard Widmer,
+“Joint Beat and Downbeat Tracking with Recurrent Neural Networks”
+Proceedings of the 17th International Society for Music Information
+Retrieval Conference (ISMIR), 2016.</p>
+</div>
+</div>
+<p class="rubric">Examples</p>
+<p>Create a DBNDownBeatTrackingProcessor. The returned array represents the
+positions of the beats and their position inside the bar. The position is
+given in seconds, thus the expected sampling rate is needed. The position
+inside the bar follows the natural counting and starts at 1.</p>
+<p>The number of beats per bar which should be modelled must be given, all
+other parameters (e.g. tempo range) are optional but must have the same
+length as <cite>beats_per_bar</cite>, i.e. must be given for each bar length.</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">proc</span> <span class="o">=</span> <span class="n">DBNDownBeatTrackingProcessor</span><span class="p">(</span><span class="n">beats_per_bar</span><span class="o">=</span><span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">],</span> <span class="n">fps</span><span class="o">=</span><span class="mi">100</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">proc</span>
+<span class="go">&lt;madmom.features.downbeats.DBNDownBeatTrackingProcessor object at 0x...&gt;</span>
+</pre></div>
+</div>
+<p>Call this DBNDownBeatTrackingProcessor with the beat activation function
+returned by RNNDownBeatProcessor to obtain the beat positions.</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">act</span> <span class="o">=</span> <span class="n">RNNDownBeatProcessor</span><span class="p">()(</span><span class="s1">'tests/data/audio/sample.wav'</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">proc</span><span class="p">(</span><span class="n">act</span><span class="p">)</span>
+<span class="go">array([[0.09, 1. ],</span>
+<span class="go">       [0.45, 2. ],</span>
+<span class="go">       ...,</span>
+<span class="go">       [2.14, 3. ],</span>
+<span class="go">       [2.49, 4. ]])</span>
+</pre></div>
+</div>
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.features.downbeats.DBNDownBeatTrackingProcessor.process">
+<span class="sig-name descname"><span class="pre">process</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">activations</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.features.downbeats.DBNDownBeatTrackingProcessor.process" title="Link to this definition"></a></dt>
+<dd><p>Detect the (down-)beats in the given activation function.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>activations</strong><span class="classifier">numpy array, shape (num_frames, 2)</span></dt><dd><p>Activation function with probabilities corresponding to beats
+and downbeats given in the first and second column, respectively.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>beats</strong><span class="classifier">numpy array, shape (num_beats, 2)</span></dt><dd><p>Detected (down-)beat positions [seconds] and beat numbers.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.features.downbeats.DBNDownBeatTrackingProcessor.add_arguments">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">add_arguments</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parser</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">beats_per_bar</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">min_bpm</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">55.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_bpm</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">215.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_tempi</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">60</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">transition_lambda</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">100</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">observation_lambda</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">16</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">threshold</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.05</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">correct</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.features.downbeats.DBNDownBeatTrackingProcessor.add_arguments" title="Link to this definition"></a></dt>
+<dd><p>Add DBN downbeat tracking related arguments to an existing parser
+object.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>parser</strong><span class="classifier">argparse parser instance</span></dt><dd><p>Existing argparse parser object.</p>
+</dd>
+<dt><strong>beats_per_bar</strong><span class="classifier">int or list, optional</span></dt><dd><p>Number of beats per bar to be modeled. Can be either a single
+number or a list with bar lengths (in beats).</p>
+</dd>
+<dt><strong>min_bpm</strong><span class="classifier">float or list, optional</span></dt><dd><p>Minimum tempo used for beat tracking [bpm]. If a list is given,
+each item corresponds to the number of beats per bar at the same
+position.</p>
+</dd>
+<dt><strong>max_bpm</strong><span class="classifier">float or list, optional</span></dt><dd><p>Maximum tempo used for beat tracking [bpm]. If a list is given,
+each item corresponds to the number of beats per bar at the same
+position.</p>
+</dd>
+<dt><strong>num_tempi</strong><span class="classifier">int or list, optional</span></dt><dd><p>Number of tempi to model; if set, limit the number of tempi and use
+a log spacing, otherwise a linear spacing. If a list is given,
+each item corresponds to the number of beats per bar at the same
+position.</p>
+</dd>
+<dt><strong>transition_lambda</strong><span class="classifier">float or list, optional</span></dt><dd><p>Lambda for the exponential tempo change distribution (higher values
+prefer a constant tempo over a tempo change from one beat to the
+next one). If a list is given, each item corresponds to the number
+of beats per bar at the same position.</p>
+</dd>
+<dt><strong>observation_lambda</strong><span class="classifier">float, optional</span></dt><dd><p>Split one (down-)beat period into <cite>observation_lambda</cite> parts, the
+first representing (down-)beat states and the remaining non-beat
+states.</p>
+</dd>
+<dt><strong>threshold</strong><span class="classifier">float, optional</span></dt><dd><p>Threshold the RNN (down-)beat activations before Viterbi decoding.</p>
+</dd>
+<dt><strong>correct</strong><span class="classifier">bool, optional</span></dt><dd><p>Correct the beats (i.e. align them to the nearest peak of the
+(down-)beat activation function).</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>parser_group</strong><span class="classifier">argparse argument group</span></dt><dd><p>DBN downbeat tracking argument parser group</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="madmom.features.downbeats.PatternTrackingProcessor">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">madmom.features.downbeats.</span></span><span class="sig-name descname"><span class="pre">PatternTrackingProcessor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pattern_files</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">min_bpm</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">(55,</span> <span class="pre">60)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_bpm</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">(205,</span> <span class="pre">225)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_tempi</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">transition_lambda</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">100</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fps</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.features.downbeats.PatternTrackingProcessor" title="Link to this definition"></a></dt>
+<dd><p>Pattern tracking with a dynamic Bayesian network (DBN) approximated by a
+Hidden Markov Model (HMM).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>pattern_files</strong><span class="classifier">list</span></dt><dd><p>List of files with the patterns (including the fitted GMMs and
+information about the number of beats).</p>
+</dd>
+<dt><strong>min_bpm</strong><span class="classifier">list, optional</span></dt><dd><p>Minimum tempi used for pattern tracking [bpm].</p>
+</dd>
+<dt><strong>max_bpm</strong><span class="classifier">list, optional</span></dt><dd><p>Maximum tempi used for pattern tracking [bpm].</p>
+</dd>
+<dt><strong>num_tempi</strong><span class="classifier">int or list, optional</span></dt><dd><p>Number of tempi to model; if set, limit the number of tempi and use a
+log spacings, otherwise a linear spacings.</p>
+</dd>
+<dt><strong>transition_lambda</strong><span class="classifier">float or list, optional</span></dt><dd><p>Lambdas for the exponential tempo change distributions (higher values
+prefer constant tempi from one beat to the next one).</p>
+</dd>
+<dt><strong>fps</strong><span class="classifier">float, optional</span></dt><dd><p>Frames per second.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p><cite>min_bpm</cite>, <cite>max_bpm</cite>, <cite>num_tempo_states</cite>, and <cite>transition_lambda</cite> must
+contain as many items as rhythmic patterns are modeled (i.e. length of
+<cite>pattern_files</cite>).
+If a single value is given for <cite>num_tempo_states</cite> and <cite>transition_lambda</cite>,
+this value is used for all rhythmic patterns.</p>
+<p>Instead of the originally proposed state space and transition model for
+the DBN <a class="reference internal" href="#rb62d43d40dc9-1" id="id3">[1]</a>, the more efficient version proposed in <a class="reference internal" href="#rb62d43d40dc9-2" id="id4">[2]</a> is used.</p>
+<p class="rubric">References</p>
+<div role="list" class="citation-list">
+<div class="citation" id="rb62d43d40dc9-1" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id3">1</a><span class="fn-bracket">]</span></span>
+<p>Florian Krebs, Sebastian Böck and Gerhard Widmer,
+“Rhythmic Pattern Modeling for Beat and Downbeat Tracking in Musical
+Audio”,
+Proceedings of the 15th International Society for Music Information
+Retrieval Conference (ISMIR), 2013.</p>
+</div>
+<div class="citation" id="rb62d43d40dc9-2" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id4">2</a><span class="fn-bracket">]</span></span>
+<p>Florian Krebs, Sebastian Böck and Gerhard Widmer,
+“An Efficient State Space Model for Joint Tempo and Meter Tracking”,
+Proceedings of the 16th International Society for Music Information
+Retrieval Conference (ISMIR), 2015.</p>
+</div>
+</div>
+<p class="rubric">Examples</p>
+<p>Create a PatternTrackingProcessor from the given pattern files. These
+pattern files include fitted GMMs for the observation model of the HMM.
+The returned array represents the positions of the beats and their position
+inside the bar. The position is given in seconds, thus the expected
+sampling rate is needed. The position inside the bar follows the natural
+counting and starts at 1.</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">madmom.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">PATTERNS_BALLROOM</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">proc</span> <span class="o">=</span> <span class="n">PatternTrackingProcessor</span><span class="p">(</span><span class="n">PATTERNS_BALLROOM</span><span class="p">,</span> <span class="n">fps</span><span class="o">=</span><span class="mi">50</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">proc</span>
+<span class="go">&lt;madmom.features.downbeats.PatternTrackingProcessor object at 0x...&gt;</span>
+</pre></div>
+</div>
+<p>Call this PatternTrackingProcessor with a multi-band spectrogram to obtain
+the beat and downbeat positions. The parameters of the spectrogram have to
+correspond to those used to fit the GMMs.</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">madmom.audio.spectrogram</span><span class="w"> </span><span class="kn">import</span> <span class="n">LogarithmicSpectrogramProcessor</span><span class="p">,</span> <span class="n">SpectrogramDifferenceProcessor</span><span class="p">,</span> <span class="n">MultiBandSpectrogramProcessor</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">madmom.processors</span><span class="w"> </span><span class="kn">import</span> <span class="n">SequentialProcessor</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">log</span> <span class="o">=</span> <span class="n">LogarithmicSpectrogramProcessor</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">diff</span> <span class="o">=</span> <span class="n">SpectrogramDifferenceProcessor</span><span class="p">(</span><span class="n">positive_diffs</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">mb</span> <span class="o">=</span> <span class="n">MultiBandSpectrogramProcessor</span><span class="p">(</span><span class="n">crossover_frequencies</span><span class="o">=</span><span class="p">[</span><span class="mi">270</span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">pre_proc</span> <span class="o">=</span> <span class="n">SequentialProcessor</span><span class="p">([</span><span class="n">log</span><span class="p">,</span> <span class="n">diff</span><span class="p">,</span> <span class="n">mb</span><span class="p">])</span>
+</pre></div>
+</div>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">act</span> <span class="o">=</span> <span class="n">pre_proc</span><span class="p">(</span><span class="s1">'tests/data/audio/sample.wav'</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">proc</span><span class="p">(</span><span class="n">act</span><span class="p">)</span>
+<span class="go">array([[0.82, 4.  ],</span>
+<span class="go">       [1.78, 1.  ],</span>
+<span class="go">       ...,</span>
+<span class="go">       [3.7 , 3.  ],</span>
+<span class="go">       [4.66, 4.  ]])</span>
+</pre></div>
+</div>
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.features.downbeats.PatternTrackingProcessor.process">
+<span class="sig-name descname"><span class="pre">process</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">features</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.features.downbeats.PatternTrackingProcessor.process" title="Link to this definition"></a></dt>
+<dd><p>Detect the (down-)beats given the features.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>features</strong><span class="classifier">numpy array</span></dt><dd><p>Multi-band spectral features.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>beats</strong><span class="classifier">numpy array, shape (num_beats, 2)</span></dt><dd><p>Detected (down-)beat positions [seconds] and beat numbers.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.features.downbeats.PatternTrackingProcessor.add_arguments">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">add_arguments</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parser</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pattern_files</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">min_bpm</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">(55,</span> <span class="pre">60)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_bpm</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">(205,</span> <span class="pre">225)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_tempi</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">transition_lambda</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">100</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.features.downbeats.PatternTrackingProcessor.add_arguments" title="Link to this definition"></a></dt>
+<dd><p>Add DBN related arguments for pattern tracking to an existing parser
+object.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>parser</strong><span class="classifier">argparse parser instance</span></dt><dd><p>Existing argparse parser object.</p>
+</dd>
+<dt><strong>pattern_files</strong><span class="classifier">list</span></dt><dd><p>Load the patterns from these files.</p>
+</dd>
+<dt><strong>min_bpm</strong><span class="classifier">list, optional</span></dt><dd><p>Minimum tempi used for beat tracking [bpm].</p>
+</dd>
+<dt><strong>max_bpm</strong><span class="classifier">list, optional</span></dt><dd><p>Maximum tempi used for beat tracking [bpm].</p>
+</dd>
+<dt><strong>num_tempi</strong><span class="classifier">int or list, optional</span></dt><dd><p>Number of tempi to model; if set, limit the number of states and
+use log spacings, otherwise a linear spacings.</p>
+</dd>
+<dt><strong>transition_lambda</strong><span class="classifier">float or list, optional</span></dt><dd><p>Lambdas for the exponential tempo change distribution (higher
+values prefer constant tempi from one beat to the next one).</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>parser_group</strong><span class="classifier">argparse argument group</span></dt><dd><p>Pattern tracking argument parser group</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p><cite>pattern_files</cite>, <cite>min_bpm</cite>, <cite>max_bpm</cite>, <cite>num_tempi</cite>, and
+<cite>transition_lambda</cite> must have the same number of items.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="madmom.features.downbeats.LoadBeatsProcessor">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">madmom.features.downbeats.</span></span><span class="sig-name descname"><span class="pre">LoadBeatsProcessor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">beats</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">files</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">beats_suffix</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.features.downbeats.LoadBeatsProcessor" title="Link to this definition"></a></dt>
+<dd><p>Load beat times from file or handle.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.features.downbeats.LoadBeatsProcessor.process">
+<span class="sig-name descname"><span class="pre">process</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.features.downbeats.LoadBeatsProcessor.process" title="Link to this definition"></a></dt>
+<dd><p>Load the beats from file (handle) or read them from STDIN.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.features.downbeats.LoadBeatsProcessor.process_single">
+<span class="sig-name descname"><span class="pre">process_single</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#madmom.features.downbeats.LoadBeatsProcessor.process_single" title="Link to this definition"></a></dt>
+<dd><p>Load the beats in bulk-mode (i.e. all at once) from the input stream
+or file.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>beats</strong><span class="classifier">numpy array</span></dt><dd><p>Beat positions [seconds].</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.features.downbeats.LoadBeatsProcessor.process_batch">
+<span class="sig-name descname"><span class="pre">process_batch</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">filename</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.features.downbeats.LoadBeatsProcessor.process_batch" title="Link to this definition"></a></dt>
+<dd><p>Load beat times from file.</p>
+<p>First match the given input filename to the beat filenames, then load
+the beats.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>filename</strong><span class="classifier">str</span></dt><dd><p>Input file name.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>beats</strong><span class="classifier">numpy array</span></dt><dd><p>Beat positions [seconds].</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>Both the file names to search for the beats as well as the suffix to
+determine the beat files must be given at instantiation time.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.features.downbeats.LoadBeatsProcessor.add_arguments">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">add_arguments</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parser</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">beats</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;_io.TextIOWrapper</span> <span class="pre">name='&lt;stdin&gt;'</span> <span class="pre">mode='r'</span> <span class="pre">encoding='utf-8'&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">beats_suffix</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'.beats.txt'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.features.downbeats.LoadBeatsProcessor.add_arguments" title="Link to this definition"></a></dt>
+<dd><p>Add beat loading related arguments to an existing parser.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>parser</strong><span class="classifier">argparse parser instance</span></dt><dd><p>Existing argparse parser object.</p>
+</dd>
+<dt><strong>beats</strong><span class="classifier">FileType, optional</span></dt><dd><p>Where to read the beats from (‘single’ mode).</p>
+</dd>
+<dt><strong>beats_suffix</strong><span class="classifier">str, optional</span></dt><dd><p>Suffix of beat files (‘batch’ mode)</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>argparse argument group</dt><dd><p>Beat loading argument parser group.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="madmom.features.downbeats.SyncronizeFeaturesProcessor">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">madmom.features.downbeats.</span></span><span class="sig-name descname"><span class="pre">SyncronizeFeaturesProcessor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">beat_subdivisions</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fps</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.features.downbeats.SyncronizeFeaturesProcessor" title="Link to this definition"></a></dt>
+<dd><p>Synchronize features to beats.</p>
+<p>First, divide a beat interval into <cite>beat_subdivision</cite> divisions. Then
+summarise all features that fall into one subdivision. If no feature value
+for a subdivision is found, it is set to 0.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>beat_subdivisions</strong><span class="classifier">int</span></dt><dd><p>Number of subdivisions a beat is divided into.</p>
+</dd>
+<dt><strong>fps</strong><span class="classifier">float</span></dt><dd><p>Frames per second.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.features.downbeats.SyncronizeFeaturesProcessor.process">
+<span class="sig-name descname"><span class="pre">process</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.features.downbeats.SyncronizeFeaturesProcessor.process" title="Link to this definition"></a></dt>
+<dd><p>Synchronize features to beats.</p>
+<p>Average all feature values that fall into a window of beat duration /
+beat subdivisions, centered on the beat positions or interpolated
+subdivisions, starting with the first beat.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>data</strong><span class="classifier">tuple (features, beats)</span></dt><dd><p>Tuple of two numpy arrays, the first containing features to be
+synchronized and second the beat times.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>numpy array (num beats - 1, beat subdivisions, features dim.)</dt><dd><p>Beat synchronous features.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="madmom.features.downbeats.RNNBarProcessor">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">madmom.features.downbeats.</span></span><span class="sig-name descname"><span class="pre">RNNBarProcessor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">beat_subdivisions</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">(4,</span> <span class="pre">2)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fps</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">100</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.features.downbeats.RNNBarProcessor" title="Link to this definition"></a></dt>
+<dd><p>Retrieve a downbeat activation function from a signal and pre-determined
+beat positions by obtaining beat-synchronous harmonic and percussive
+features which are processed with a GRU-RNN.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>beat_subdivisions</strong><span class="classifier">tuple, optional</span></dt><dd><p>Number of beat subdivisions for the percussive and harmonic feature.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">References</p>
+<div role="list" class="citation-list">
+<div class="citation" id="raad9ede93be7-1" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></span>
+<p>Florian Krebs, Sebastian Böck and Gerhard Widmer,
+“Downbeat Tracking Using Beat-Synchronous Features and Recurrent
+Networks”,
+Proceedings of the 17th International Society for Music Information
+Retrieval Conference (ISMIR), 2016.</p>
+</div>
+</div>
+<p class="rubric">Examples</p>
+<p>Create an RNNBarProcessor and pass an audio file and pre-determined (or
+given) beat positions through the processor. The returned tuple contains
+the beats positions and the probability to be a downbeat.</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">proc</span> <span class="o">=</span> <span class="n">RNNBarProcessor</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">proc</span>
+<span class="go">&lt;madmom.features.downbeats.RNNBarProcessor object at 0x...&gt;</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">beats</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">loadtxt</span><span class="p">(</span><span class="s1">'tests/data/detections/sample.dbn_beat_tracker.txt'</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">downbeat_prob</span> <span class="o">=</span> <span class="n">proc</span><span class="p">((</span><span class="s1">'tests/data/audio/sample.wav'</span><span class="p">,</span> <span class="n">beats</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">np</span><span class="o">.</span><span class="n">around</span><span class="p">(</span><span class="n">downbeat_prob</span><span class="p">,</span> <span class="n">decimals</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+<span class="gp">...</span>
+<span class="go">array([[0.1  , 0.378],</span>
+<span class="go">       [0.45 , 0.19 ],</span>
+<span class="go">       [0.8  , 0.112],</span>
+<span class="go">       [1.12 , 0.328],</span>
+<span class="go">       [1.48 , 0.27 ],</span>
+<span class="go">       [1.8  , 0.181],</span>
+<span class="go">       [2.15 , 0.162],</span>
+<span class="go">       [2.49 ,   nan]])</span>
+</pre></div>
+</div>
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.features.downbeats.RNNBarProcessor.process">
+<span class="sig-name descname"><span class="pre">process</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.features.downbeats.RNNBarProcessor.process" title="Link to this definition"></a></dt>
+<dd><p>Retrieve a downbeat activation function from a signal and beat
+positions.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>data</strong><span class="classifier">tuple</span></dt><dd><p>Tuple containing a signal or file (handle) and corresponding beat
+times [seconds].</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>numpy array, shape (num_beats, 2)</dt><dd><p>Array containing the beat positions (first column) and the
+corresponding downbeat activations, i.e. the probability that a
+beat is a downbeat (second column).</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>Since features are synchronized to the beats, and the probability of
+being a downbeat depends on a whole beat duration, only num_beats-1
+activations can be computed and the last value is filled with ‘NaN’.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="madmom.features.downbeats.DBNBarTrackingProcessor">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">madmom.features.downbeats.</span></span><span class="sig-name descname"><span class="pre">DBNBarTrackingProcessor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">beats_per_bar</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">(3,</span> <span class="pre">4)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">observation_weight</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">100</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">meter_change_prob</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1e-07</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.features.downbeats.DBNBarTrackingProcessor" title="Link to this definition"></a></dt>
+<dd><p>Bar tracking with a dynamic Bayesian network (DBN) approximated by a
+Hidden Markov Model (HMM).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>beats_per_bar</strong><span class="classifier">int or list</span></dt><dd><p>Number of beats per bar to be modeled. Can be either a single number
+or a list or array with bar lengths (in beats).</p>
+</dd>
+<dt><strong>observation_weight</strong><span class="classifier">int, optional</span></dt><dd><p>Weight for the downbeat activations.</p>
+</dd>
+<dt><strong>meter_change_prob</strong><span class="classifier">float, optional</span></dt><dd><p>Probability to change meter at bar boundaries.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<p>Create a DBNBarTrackingProcessor. The returned array represents the
+positions of the beats and their position inside the bar. The position
+inside the bar follows the natural counting and starts at 1.</p>
+<p>The number of beats per bar which should be modelled must be given, all
+other parameters (e.g. probability to change the meter at bar boundaries)
+are optional but must have the same length as <cite>beats_per_bar</cite>.</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">proc</span> <span class="o">=</span> <span class="n">DBNBarTrackingProcessor</span><span class="p">(</span><span class="n">beats_per_bar</span><span class="o">=</span><span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">proc</span>
+<span class="go">&lt;madmom.features.downbeats.DBNBarTrackingProcessor object at 0x...&gt;</span>
+</pre></div>
+</div>
+<p>Call this DBNDownBeatTrackingProcessor with beat positions and downbeat
+activation function returned by RNNBarProcessor to obtain the positions.</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">beats</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">loadtxt</span><span class="p">(</span><span class="s1">'tests/data/detections/sample.dbn_beat_tracker.txt'</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">act</span> <span class="o">=</span> <span class="n">RNNBarProcessor</span><span class="p">()((</span><span class="s1">'tests/data/audio/sample.wav'</span><span class="p">,</span> <span class="n">beats</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">proc</span><span class="p">(</span><span class="n">act</span><span class="p">)</span>
+<span class="go">array([[0.1 , 1. ],</span>
+<span class="go">       [0.45, 2. ],</span>
+<span class="go">       [0.8 , 3. ],</span>
+<span class="go">       [1.12, 1. ],</span>
+<span class="go">       [1.48, 2. ],</span>
+<span class="go">       [1.8 , 3. ],</span>
+<span class="go">       [2.15, 1. ],</span>
+<span class="go">       [2.49, 2. ]])</span>
+</pre></div>
+</div>
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.features.downbeats.DBNBarTrackingProcessor.process">
+<span class="sig-name descname"><span class="pre">process</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.features.downbeats.DBNBarTrackingProcessor.process" title="Link to this definition"></a></dt>
+<dd><p>Detect downbeats from the given beats and activation function with
+Viterbi decoding.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>data</strong><span class="classifier">numpy array, shape (num_beats, 2)</span></dt><dd><p>Array containing beat positions (first column) and corresponding
+downbeat activations (second column).</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>numpy array, shape (num_beats, 2)</dt><dd><p>Decoded (down-)beat positions and beat numbers.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>The position of the last beat is not decoded, but rather extrapolated
+based on the position and meter of the second to last beat.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.features.downbeats.DBNBarTrackingProcessor.add_arguments">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">add_arguments</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parser</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">beats_per_bar</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">observation_weight</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">100</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">meter_change_prob</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1e-07</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.features.downbeats.DBNBarTrackingProcessor.add_arguments" title="Link to this definition"></a></dt>
+<dd><p>Add DBN related arguments to an existing parser.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>parser</strong><span class="classifier">argparse parser instance</span></dt><dd><p>Existing argparse parser object.</p>
+</dd>
+<dt><strong>beats_per_bar</strong><span class="classifier">int or list, optional</span></dt><dd><p>Number of beats per bar to be modeled. Can be either a single
+number or a list with bar lengths (in beats).</p>
+</dd>
+<dt><strong>observation_weight</strong><span class="classifier">float, optional</span></dt><dd><p>Weight for the activations at downbeat times.</p>
+</dd>
+<dt><strong>meter_change_prob</strong><span class="classifier">float, optional</span></dt><dd><p>Probability to change meter at bar boundaries.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>parser_group</strong><span class="classifier">argparse argument group</span></dt><dd><p>DBN bar tracking argument parser group</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<p>See <a class="reference internal" href="../../online-processing.html"><span class="doc">Downbeat tracking options</span></a> for completed-window bar labels and optional offline meter priors.</p>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="chords.html" class="btn btn-neutral float-left" title="madmom.features.chords" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="key.html" class="btn btn-neutral float-right" title="madmom.features.key" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2015, madmom development team.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

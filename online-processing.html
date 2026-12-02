@@ -1,0 +1,434 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Downbeat tracking options &mdash; madmom-plus 0.17.0.dev1 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=be04d461"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Usage" href="usage.html" />
+    <link rel="prev" title="Native online beat core" href="native.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            madmom-plus
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="compatibility.html">Compatibility and source credits</a></li>
+<li class="toctree-l1"><a class="reference internal" href="native.html">Native online beat core</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Downbeat tracking options</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#optional-meter-priors">Optional meter priors</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#madmom.features.downbeats.BarPhaseVotingProcessor"><code class="docutils literal notranslate"><span class="pre">BarPhaseVotingProcessor</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.features.downbeats.BarPhaseVotingProcessor.reset"><code class="docutils literal notranslate"><span class="pre">BarPhaseVotingProcessor.reset()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.features.downbeats.BarPhaseVotingProcessor.reset_bar"><code class="docutils literal notranslate"><span class="pre">BarPhaseVotingProcessor.reset_bar()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.features.downbeats.BarPhaseVotingProcessor.bar_position"><code class="docutils literal notranslate"><span class="pre">BarPhaseVotingProcessor.bar_position</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.features.downbeats.BarPhaseVotingProcessor.phase"><code class="docutils literal notranslate"><span class="pre">BarPhaseVotingProcessor.phase</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.features.downbeats.BarPhaseVotingProcessor.process"><code class="docutils literal notranslate"><span class="pre">BarPhaseVotingProcessor.process()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.features.downbeats.BarPhaseVotingProcessor.process_online"><code class="docutils literal notranslate"><span class="pre">BarPhaseVotingProcessor.process_online()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#madmom.features.downbeats.WindowedDownBeatTrackingProcessor"><code class="docutils literal notranslate"><span class="pre">WindowedDownBeatTrackingProcessor</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.features.downbeats.WindowedDownBeatTrackingProcessor.reset"><code class="docutils literal notranslate"><span class="pre">WindowedDownBeatTrackingProcessor.reset()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.features.downbeats.WindowedDownBeatTrackingProcessor.process"><code class="docutils literal notranslate"><span class="pre">WindowedDownBeatTrackingProcessor.process()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.features.downbeats.WindowedDownBeatTrackingProcessor.process_online"><code class="docutils literal notranslate"><span class="pre">WindowedDownBeatTrackingProcessor.process_online()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#madmom.features.downbeats.WindowedDownBeatTrackingProcessor.close"><code class="docutils literal notranslate"><span class="pre">WindowedDownBeatTrackingProcessor.close()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="usage.html">Usage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tutorial.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="development.html">Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="citation.html">Citation</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="modules/audio.html">madmom.audio</a></li>
+<li class="toctree-l1"><a class="reference internal" href="modules/features.html">madmom.features</a></li>
+<li class="toctree-l1"><a class="reference internal" href="modules/io.html">madmom.io</a></li>
+<li class="toctree-l1"><a class="reference internal" href="modules/ml.html">madmom.ml</a></li>
+<li class="toctree-l1"><a class="reference internal" href="modules/utils.html">madmom.utils</a></li>
+<li class="toctree-l1"><a class="reference internal" href="modules/processors.html">madmom.processors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="modules/evaluation.html">madmom.evaluation</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">madmom-plus</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Downbeat tracking options</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/online-processing.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="downbeat-tracking-options">
+<h1>Downbeat tracking options<a class="headerlink" href="#downbeat-tracking-options" title="Link to this heading"></a></h1>
+<p><code class="docutils literal notranslate"><span class="pre">WindowedDownBeatTrackingProcessor</span></code> assigns bar positions to causal beat detections. It runs the bundled bidirectional downbeat network on completed audio windows and applies the evidence to later beats. It never revises a returned event. Existing processors and command-line defaults do not change.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">madmom.audio.signal</span><span class="w"> </span><span class="kn">import</span> <span class="n">Signal</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">madmom.features.downbeats</span><span class="w"> </span><span class="kn">import</span> <span class="n">WindowedDownBeatTrackingProcessor</span>
+
+<span class="n">audio</span> <span class="o">=</span> <span class="n">Signal</span><span class="p">(</span><span class="s1">'song.wav'</span><span class="p">,</span> <span class="n">sample_rate</span><span class="o">=</span><span class="mi">44100</span><span class="p">,</span>
+               <span class="n">num_channels</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
+<span class="k">with</span> <span class="n">WindowedDownBeatTrackingProcessor</span><span class="p">()</span> <span class="k">as</span> <span class="n">tracker</span><span class="p">:</span>
+    <span class="k">for</span> <span class="n">first</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">audio</span><span class="p">),</span> <span class="mi">441</span><span class="p">):</span>
+        <span class="n">rows</span> <span class="o">=</span> <span class="n">tracker</span><span class="p">(</span><span class="n">audio</span><span class="p">[</span><span class="n">first</span><span class="p">:</span><span class="n">first</span> <span class="o">+</span> <span class="mi">441</span><span class="p">],</span> <span class="n">reset</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+        <span class="n">downbeats</span> <span class="o">=</span> <span class="n">rows</span><span class="p">[</span><span class="n">rows</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">]</span> <span class="o">==</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span>
+</pre></div>
+</div>
+<p>Each row contains an event time in seconds and its beat number within the bar. Zero means that bar position is unknown. Input must be mono floating point PCM at 44100 Hz. Use <code class="docutils literal notranslate"><span class="pre">reset=False</span></code> to continue a stream. The first frame refers to sample zero; later frames advance by 441 samples. There is no tail padding or flush operation.</p>
+<p>The default window is 6 seconds with a 2-second hop, candidate meters are 3 and 4, and beat times are preserved. You can select other meters from 2 to 16 beats per bar. To acquire a meter, a window must contain at least two observed beats at each position in that meter. At 60 bpm, a 6-second window cannot acquire four-beat labels even after more audio arrives; a longer window is necessary. <code class="docutils literal notranslate"><span class="pre">window</span></code> and <code class="docutils literal notranslate"><span class="pre">hop</span></code> must be positive multiples of 10 ms, with <code class="docutils literal notranslate"><span class="pre">hop</span> <span class="pre">&lt;=</span> <span class="pre">window</span></code>.</p>
+<p>Synchronous inference pauses the caller and gives the same labels for every input chunk size. With <code class="docutils literal notranslate"><span class="pre">background=True</span></code>, one worker skips windows while busy; its completion time can change which beat first receives a label. Use one calling thread per instance and <code class="docutils literal notranslate"><span class="pre">close()</span></code> or a context manager to release resources. Supplied beat processors remain caller-owned. Optional <code class="docutils literal notranslate"><span class="pre">fill_gaps=True</span></code> inserts bounded missing beats only after a later detection confirms a gap, so those inserted events arrive late. <code class="docutils literal notranslate"><span class="pre">max_fill</span></code> limits insertion, not beat-index inference. On a stable grid, gaps up to the largest candidate bar preserve beat indices; longer or irregular gaps clear bar evidence. Saving waits for running inference; loading starts a new stream with the saved configuration.</p>
+<p><code class="docutils literal notranslate"><span class="pre">BarPhaseVotingProcessor</span></code> accepts beat times and completed downbeat activation windows separately. Both inputs must use the same time base. The processor emits beats before it applies new evidence. A late beat dated before the latest window end gets an unknown label. An inferred gap beat before that cutoff is skipped. Flat windows do not extend the time before evidence expires. Its <code class="docutils literal notranslate"><span class="pre">confidence</span></code> is a phase margin, not a calibrated probability. A wrong beat grid can give stable wrong bar labels.</p>
+<section id="optional-meter-priors">
+<h2>Optional meter priors<a class="headerlink" href="#optional-meter-priors" title="Link to this heading"></a></h2>
+<p>The offline <code class="docutils literal notranslate"><span class="pre">DBNDownBeatTrackingProcessor</span></code> accepts <code class="docutils literal notranslate"><span class="pre">beats_per_bar_weights</span></code> in the order of <code class="docutils literal notranslate"><span class="pre">beats_per_bar</span></code>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">madmom.features.downbeats</span><span class="w"> </span><span class="kn">import</span> <span class="n">DBNDownBeatTrackingProcessor</span>
+
+<span class="n">tracker</span> <span class="o">=</span> <span class="n">DBNDownBeatTrackingProcessor</span><span class="p">(</span>
+    <span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">],</span> <span class="n">fps</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span> <span class="n">beats_per_bar_weights</span><span class="o">=</span><span class="p">[</span><span class="mi">9</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span>
+</pre></div>
+</div>
+<p>Weights must be finite and non-negative, with at least one positive value. Zero excludes a meter. The decoder adds the normalized log prior once when selecting a meter for the complete recording. Omitted or equal weights preserve default decoding. Supply a preference only when there is independent information about meter. This option adapts <a class="reference external" href="https://github.com/CPJKU/madmom/pull/408">madmom PR #408</a> by declension.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="madmom.features.downbeats.BarPhaseVotingProcessor">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">madmom.features.downbeats.</span></span><span class="sig-name descname"><span class="pre">BarPhaseVotingProcessor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">beats_per_bar</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">(3,</span> <span class="pre">4)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">memory</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">3.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">min_score</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.15</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">phase_hysteresis</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.3</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">meter_hysteresis</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.3</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">min_beats_per_phase</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">2</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fill_gaps</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fill_confidence</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.6</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_fill</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">2</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">history</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">30.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">evidence_expiry</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">12.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">peak_radius</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.07</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tempo_change</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.2</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.features.downbeats.BarPhaseVotingProcessor" title="Link to this definition"></a></dt>
+<dd><p>Assign bar positions to detected beats using recent downbeat evidence.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>beats_per_bar</strong><span class="classifier">int or sequence of int, optional</span></dt><dd><p>Distinct candidate meters from 2 to 16 beats per bar. Smaller meters
+win near ties between multiples.</p>
+</dd>
+<dt><strong>memory</strong><span class="classifier">float, optional</span></dt><dd><p>Time constant of the moving average of window evidence [seconds].</p>
+</dd>
+<dt><strong>min_score</strong><span class="classifier">float, optional</span></dt><dd><p>Minimum contrast above the mean phase activation for meter selection.</p>
+</dd>
+<dt><strong>phase_hysteresis, meter_hysteresis</strong><span class="classifier">float, optional</span></dt><dd><p>Required score ratios to replace an established phase or meter.</p>
+</dd>
+<dt><strong>min_beats_per_phase</strong><span class="classifier">int, optional</span></dt><dd><p>Minimum observed beats in every phase class of a window.</p>
+</dd>
+<dt><strong>fill_gaps</strong><span class="classifier">bool, optional</span></dt><dd><p>Insert missing beats between two observed beats on a stable grid.
+The default preserves the input beat events.</p>
+</dd>
+<dt><strong>fill_confidence</strong><span class="classifier">float, optional</span></dt><dd><p>Minimum raw phase margin for inserting missing beats.</p>
+</dd>
+<dt><strong>max_fill</strong><span class="classifier">int, optional</span></dt><dd><p>Maximum missing beats to insert. Filling never predicts future beats.</p>
+</dd>
+<dt><strong>history</strong><span class="classifier">float, optional</span></dt><dd><p>Maximum retained beat history [seconds].</p>
+</dd>
+<dt><strong>evidence_expiry</strong><span class="classifier">float, optional</span></dt><dd><p>Clear bar state after this many seconds without fresh evidence.</p>
+</dd>
+<dt><strong>peak_radius</strong><span class="classifier">float, optional</span></dt><dd><p>Search radius around each beat in the activation window [seconds].</p>
+</dd>
+<dt><strong>tempo_change</strong><span class="classifier">float, optional</span></dt><dd><p>Relative tempo change that clears old votes after three consistent
+new intervals. Integer gaps are treated as missing beats first.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>Window scores use mean downbeat activation per beat-index phase class.
+Meter scores compare the best phase with the mean of all phases. The
+moving average uses elapsed evidence time, so its memory does not grow
+with recording length. Overlapping windows are correlated observations.
+On a stable grid, integer gaps up to the largest candidate bar advance
+the beat index. Longer or irregular gaps clear uncertain bar evidence.</p>
+<p><code class="docutils literal notranslate"><span class="pre">meter</span></code> is None until acquired. <code class="docutils literal notranslate"><span class="pre">phase_class</span></code> is the downbeat beat
+index modulo the selected meter. <code class="docutils literal notranslate"><span class="pre">phase</span></code> is an absolute downbeat anchor
+in seconds, derived from the latest beat and median interval. <code class="docutils literal notranslate"><span class="pre">period</span></code>
+is that interval in seconds. <code class="docutils literal notranslate"><span class="pre">bar_position</span></code> starts at zero.
+<code class="docutils literal notranslate"><span class="pre">confidence</span></code> is a raw phase margin in [0, 1], not a calibrated
+probability of correctness or music presence.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.features.downbeats.BarPhaseVotingProcessor.reset">
+<span class="sig-name descname"><span class="pre">reset</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#madmom.features.downbeats.BarPhaseVotingProcessor.reset" title="Link to this definition"></a></dt>
+<dd><p>Clear beat history, bar votes and the stream clock.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.features.downbeats.BarPhaseVotingProcessor.reset_bar">
+<span class="sig-name descname"><span class="pre">reset_bar</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#madmom.features.downbeats.BarPhaseVotingProcessor.reset_bar" title="Link to this definition"></a></dt>
+<dd><p>Clear bar evidence while preserving the beat clock and interval fit.</p>
+<p>Call this at a known recording boundary. No audio classification or
+silence threshold is applied by this processor.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="madmom.features.downbeats.BarPhaseVotingProcessor.bar_position">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">bar_position</span></span><a class="headerlink" href="#madmom.features.downbeats.BarPhaseVotingProcessor.bar_position" title="Link to this definition"></a></dt>
+<dd><p>Latest beat position, starting at zero, or NaN before acquisition.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="madmom.features.downbeats.BarPhaseVotingProcessor.phase">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">phase</span></span><a class="headerlink" href="#madmom.features.downbeats.BarPhaseVotingProcessor.phase" title="Link to this definition"></a></dt>
+<dd><p>Absolute latest downbeat anchor [seconds], or NaN if unavailable.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.features.downbeats.BarPhaseVotingProcessor.process">
+<span class="sig-name descname"><span class="pre">process</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">beats</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">activations</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">start</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fps</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">100.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">now</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reset</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.features.downbeats.BarPhaseVotingProcessor.process" title="Link to this definition"></a></dt>
+<dd><p>Emit new beats, then apply evidence to subsequent beat labels.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>beats</strong><span class="classifier">numpy array</span></dt><dd><p>New, strictly increasing beat times [seconds]. An empty array
+applies evidence without emitting beats.</p>
+</dd>
+<dt><strong>activations</strong><span class="classifier">numpy array, shape (num_frames, 2), optional</span></dt><dd><p>Beat and downbeat probabilities from a completed audio window.
+Window end times must increase; windows can overlap. Evidence
+affects beats at or after the latest window end on subsequent
+calls. Previously returned rows never change.</p>
+</dd>
+<dt><strong>start</strong><span class="classifier">float, optional</span></dt><dd><p>Time of activation frame zero [seconds].</p>
+</dd>
+<dt><strong>fps</strong><span class="classifier">float, optional</span></dt><dd><p>Activation frames per second.</p>
+</dd>
+<dt><strong>now</strong><span class="classifier">float, optional</span></dt><dd><p>Monotonic delivery time [seconds], covering all supplied input.
+Defaults to the latest input time. Empty calls can expire old
+evidence without new beats or activations.</p>
+</dd>
+<dt><strong>reset</strong><span class="classifier">bool, optional</span></dt><dd><p>Reset before processing. Use False to continue a stream.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>numpy array, shape (num_beats, 2)</dt><dd><p>Beat times [seconds] and beat numbers within the bar.
+Zero means that the bar position is unknown.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.features.downbeats.BarPhaseVotingProcessor.process_online">
+<span class="sig-name descname"><span class="pre">process_online</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">beats</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">activations</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">start</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fps</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">100.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">now</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reset</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.features.downbeats.BarPhaseVotingProcessor.process_online" title="Link to this definition"></a></dt>
+<dd><p>Emit new beats, then apply evidence to subsequent beat labels.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>beats</strong><span class="classifier">numpy array</span></dt><dd><p>New, strictly increasing beat times [seconds]. An empty array
+applies evidence without emitting beats.</p>
+</dd>
+<dt><strong>activations</strong><span class="classifier">numpy array, shape (num_frames, 2), optional</span></dt><dd><p>Beat and downbeat probabilities from a completed audio window.
+Window end times must increase; windows can overlap. Evidence
+affects beats at or after the latest window end on subsequent
+calls. Previously returned rows never change.</p>
+</dd>
+<dt><strong>start</strong><span class="classifier">float, optional</span></dt><dd><p>Time of activation frame zero [seconds].</p>
+</dd>
+<dt><strong>fps</strong><span class="classifier">float, optional</span></dt><dd><p>Activation frames per second.</p>
+</dd>
+<dt><strong>now</strong><span class="classifier">float, optional</span></dt><dd><p>Monotonic delivery time [seconds], covering all supplied input.
+Defaults to the latest input time. Empty calls can expire old
+evidence without new beats or activations.</p>
+</dd>
+<dt><strong>reset</strong><span class="classifier">bool, optional</span></dt><dd><p>Reset before processing. Use False to continue a stream.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>numpy array, shape (num_beats, 2)</dt><dd><p>Beat times [seconds] and beat numbers within the bar.
+Zero means that the bar position is unknown.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="madmom.features.downbeats.WindowedDownBeatTrackingProcessor">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">madmom.features.downbeats.</span></span><span class="sig-name descname"><span class="pre">WindowedDownBeatTrackingProcessor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">window</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">6.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hop</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">2.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">beat_backend</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'python'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">background</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">beat_processor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">downbeat_processor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.features.downbeats.WindowedDownBeatTrackingProcessor" title="Link to this definition"></a></dt>
+<dd><p>Track causal beats with delayed, rolling-window bar-position evidence.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>window, hop</strong><span class="classifier">float, optional</span></dt><dd><p>Downbeat audio window length and inference hop [seconds]. Both must
+be positive multiples of 10 ms, and hop must not exceed window.</p>
+</dd>
+<dt><strong>beat_backend</strong><span class="classifier">{‘python’, ‘native’}, optional</span></dt><dd><p>Beat interface: existing Python processors or the direct native
+engine. Both use the required native core; the default retains the
+Python processor objects.</p>
+</dd>
+<dt><strong>background</strong><span class="classifier">bool, optional</span></dt><dd><p>Run downbeat inference in one owned background thread. Busy workers
+skip new windows; there is no queued backlog. Results take effect on
+the next audio update after completion. The default is synchronous
+and produces the same result for every input chunk size.</p>
+</dd>
+<dt><strong>beat_processor</strong><span class="classifier">object, optional</span></dt><dd><p>Caller-owned replacement with push(audio) returning native-style
+(frames, 4) rows and a reset() method.</p>
+</dd>
+<dt><strong>downbeat_processor</strong><span class="classifier">callable, optional</span></dt><dd><p>Caller-owned replacement for RNNDownBeatProcessor. Called with a
+complete audio window and reset=True; returns (frames, 2) at 100 fps.</p>
+</dd>
+<dt><strong>**kwargs</strong><span class="classifier">dict</span></dt><dd><p>Options passed to BarPhaseVotingProcessor. History must cover window.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>Input is mono floating point PCM at 44100 Hz, normally in [-1, 1]. Mix
+channels and resample before calling. Integer input is rejected because
+implicit conversion would change the model’s amplitude scale.</p>
+<p>The bidirectional downbeat network reads the complete received window;
+it never reads unreceived audio. It does not revise earlier beat events.
+Startup requires a full window and enough observed beats per candidate
+phase. Larger meters and slow tempos can require longer windows.</p>
+<p>Use a context manager or close() when background=True. Each instance
+must be used by one caller thread.</p>
+<p>Saving waits for any running inference. Loading starts a new stream with
+the saved configuration; owned beat engines and workers are recreated
+when needed.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.features.downbeats.WindowedDownBeatTrackingProcessor.reset">
+<span class="sig-name descname"><span class="pre">reset</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#madmom.features.downbeats.WindowedDownBeatTrackingProcessor.reset" title="Link to this definition"></a></dt>
+<dd><p>Reset audio, beat and vote state; discard pending old bar evidence.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.features.downbeats.WindowedDownBeatTrackingProcessor.process">
+<span class="sig-name descname"><span class="pre">process</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">audio</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reset</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.features.downbeats.WindowedDownBeatTrackingProcessor.process" title="Link to this definition"></a></dt>
+<dd><p>Process mono PCM and return beat times and bar positions.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>audio</strong><span class="classifier">numpy array</span></dt><dd><p>Mono floating-point PCM at 44100 Hz. Empty input polls completed
+background work without advancing audio time.</p>
+</dd>
+<dt><strong>reset</strong><span class="classifier">bool, optional</span></dt><dd><p>Reset before processing. Use False to continue a stream.
+A reset never publishes old worker results.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>numpy array, shape (num_beats, 2)</dt><dd><p>Beat times [seconds] and beat numbers within the bar.
+Zero means that the bar position is unknown.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.features.downbeats.WindowedDownBeatTrackingProcessor.process_online">
+<span class="sig-name descname"><span class="pre">process_online</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">audio</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reset</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.features.downbeats.WindowedDownBeatTrackingProcessor.process_online" title="Link to this definition"></a></dt>
+<dd><p>Process mono PCM and return beat times and bar positions.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>audio</strong><span class="classifier">numpy array</span></dt><dd><p>Mono floating-point PCM at 44100 Hz. Empty input polls completed
+background work without advancing audio time.</p>
+</dd>
+<dt><strong>reset</strong><span class="classifier">bool, optional</span></dt><dd><p>Reset before processing. Use False to continue a stream.
+A reset never publishes old worker results.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>numpy array, shape (num_beats, 2)</dt><dd><p>Beat times [seconds] and beat numbers within the bar.
+Zero means that the bar position is unknown.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.features.downbeats.WindowedDownBeatTrackingProcessor.close">
+<span class="sig-name descname"><span class="pre">close</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#madmom.features.downbeats.WindowedDownBeatTrackingProcessor.close" title="Link to this definition"></a></dt>
+<dd><p>Wait for the owned worker and release owned beat resources.</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="native.html" class="btn btn-neutral float-left" title="Native online beat core" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="usage.html" class="btn btn-neutral float-right" title="Usage" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2015, madmom development team.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

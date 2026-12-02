@@ -1,0 +1,758 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>madmom.processors &mdash; madmom-plus 0.17.0.dev1 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=be04d461"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="madmom.evaluation" href="evaluation.html" />
+    <link rel="prev" title="madmom.utils.stats" href="utils/stats.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            madmom-plus
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../compatibility.html">Compatibility and source credits</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../native.html">Native online beat core</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../online-processing.html">Downbeat tracking options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../usage.html">Usage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorial.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../development.html">Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../citation.html">Citation</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API Reference</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="audio.html">madmom.audio</a></li>
+<li class="toctree-l1"><a class="reference internal" href="features.html">madmom.features</a></li>
+<li class="toctree-l1"><a class="reference internal" href="io.html">madmom.io</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ml.html">madmom.ml</a></li>
+<li class="toctree-l1"><a class="reference internal" href="utils.html">madmom.utils</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">madmom.processors</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#notes">Notes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#madmom.processors.Processor"><code class="docutils literal notranslate"><span class="pre">Processor</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#madmom.processors.Processor.load"><code class="docutils literal notranslate"><span class="pre">Processor.load()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#madmom.processors.Processor.dump"><code class="docutils literal notranslate"><span class="pre">Processor.dump()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#madmom.processors.Processor.process"><code class="docutils literal notranslate"><span class="pre">Processor.process()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#madmom.processors.OnlineProcessor"><code class="docutils literal notranslate"><span class="pre">OnlineProcessor</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#madmom.processors.OnlineProcessor.process"><code class="docutils literal notranslate"><span class="pre">OnlineProcessor.process()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#madmom.processors.OnlineProcessor.process_online"><code class="docutils literal notranslate"><span class="pre">OnlineProcessor.process_online()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#madmom.processors.OnlineProcessor.process_offline"><code class="docutils literal notranslate"><span class="pre">OnlineProcessor.process_offline()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#madmom.processors.OnlineProcessor.reset"><code class="docutils literal notranslate"><span class="pre">OnlineProcessor.reset()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#madmom.processors.OutputProcessor"><code class="docutils literal notranslate"><span class="pre">OutputProcessor</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#madmom.processors.OutputProcessor.process"><code class="docutils literal notranslate"><span class="pre">OutputProcessor.process()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#madmom.processors.SequentialProcessor"><code class="docutils literal notranslate"><span class="pre">SequentialProcessor</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#madmom.processors.SequentialProcessor.insert"><code class="docutils literal notranslate"><span class="pre">SequentialProcessor.insert()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#madmom.processors.SequentialProcessor.append"><code class="docutils literal notranslate"><span class="pre">SequentialProcessor.append()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#madmom.processors.SequentialProcessor.extend"><code class="docutils literal notranslate"><span class="pre">SequentialProcessor.extend()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#madmom.processors.SequentialProcessor.process"><code class="docutils literal notranslate"><span class="pre">SequentialProcessor.process()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#madmom.processors.ParallelProcessor"><code class="docutils literal notranslate"><span class="pre">ParallelProcessor</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#madmom.processors.ParallelProcessor.process"><code class="docutils literal notranslate"><span class="pre">ParallelProcessor.process()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#madmom.processors.IOProcessor"><code class="docutils literal notranslate"><span class="pre">IOProcessor</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#madmom.processors.IOProcessor.process"><code class="docutils literal notranslate"><span class="pre">IOProcessor.process()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#madmom.processors.process_single"><code class="docutils literal notranslate"><span class="pre">process_single()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#madmom.processors.process_batch"><code class="docutils literal notranslate"><span class="pre">process_batch()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#madmom.processors.BufferProcessor"><code class="docutils literal notranslate"><span class="pre">BufferProcessor</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#madmom.processors.BufferProcessor.buffer_length"><code class="docutils literal notranslate"><span class="pre">BufferProcessor.buffer_length</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#madmom.processors.BufferProcessor.reset"><code class="docutils literal notranslate"><span class="pre">BufferProcessor.reset()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#madmom.processors.BufferProcessor.process"><code class="docutils literal notranslate"><span class="pre">BufferProcessor.process()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#madmom.processors.BufferProcessor.buffer"><code class="docutils literal notranslate"><span class="pre">BufferProcessor.buffer()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#madmom.processors.process_online"><code class="docutils literal notranslate"><span class="pre">process_online()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#madmom.processors.pickle_processor"><code class="docutils literal notranslate"><span class="pre">pickle_processor()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#madmom.processors.io_arguments"><code class="docutils literal notranslate"><span class="pre">io_arguments()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="evaluation.html">madmom.evaluation</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">madmom-plus</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">madmom.processors</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/modules/processors.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-madmom.processors">
+<span id="madmom-processors"></span><h1>madmom.processors<a class="headerlink" href="#module-madmom.processors" title="Link to this heading"></a></h1>
+<p>This module contains all processor related functionality.</p>
+<section id="notes">
+<h2>Notes<a class="headerlink" href="#notes" title="Link to this heading"></a></h2>
+<p>All features should be implemented as classes which inherit from Processor
+(or provide a XYZProcessor(Processor) variant). This way, multiple Processor
+objects can be chained/combined to achieve the wanted functionality.</p>
+</section>
+<dl class="py class">
+<dt class="sig sig-object py" id="madmom.processors.Processor">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">madmom.processors.</span></span><span class="sig-name descname"><span class="pre">Processor</span></span><a class="headerlink" href="#madmom.processors.Processor" title="Link to this definition"></a></dt>
+<dd><p>Abstract base class for processing data.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.processors.Processor.load">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">load</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">infile</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.processors.Processor.load" title="Link to this definition"></a></dt>
+<dd><p>Instantiate a new Processor from a file.</p>
+<p>This method un-pickles a saved Processor object. Subclasses should
+overwrite this method with a better performing solution if speed is an
+issue.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>infile</strong><span class="classifier">str or file handle</span></dt><dd><p>Pickled processor.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><a class="reference internal" href="#madmom.processors.Processor" title="madmom.processors.Processor"><code class="xref py py-class docutils literal notranslate"><span class="pre">Processor</span></code></a> instance</dt><dd><p>Processor.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.processors.Processor.dump">
+<span class="sig-name descname"><span class="pre">dump</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">outfile</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.processors.Processor.dump" title="Link to this definition"></a></dt>
+<dd><p>Save the Processor to a file.</p>
+<p>This method pickles a Processor object and saves it. Subclasses should
+overwrite this method with a better performing solution if speed is an
+issue.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>outfile</strong><span class="classifier">str or file handle</span></dt><dd><p>Output file for pickling the processor.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.processors.Processor.process">
+<span class="sig-name descname"><span class="pre">process</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.processors.Processor.process" title="Link to this definition"></a></dt>
+<dd><p>Process the data.</p>
+<p>This method must be implemented by the derived class and should
+process the given data and return the processed output.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>data</strong><span class="classifier">depends on the implementation of subclass</span></dt><dd><p>Data to be processed.</p>
+</dd>
+<dt><strong>kwargs</strong><span class="classifier">dict, optional</span></dt><dd><p>Keyword arguments for processing.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>depends on the implementation of subclass</dt><dd><p>Processed data.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="madmom.processors.OnlineProcessor">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">madmom.processors.</span></span><span class="sig-name descname"><span class="pre">OnlineProcessor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">online</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.processors.OnlineProcessor" title="Link to this definition"></a></dt>
+<dd><p>Abstract base class for processing data in online mode.</p>
+<p>Derived classes must implement the following methods:</p>
+<ul class="simple">
+<li><p>process_online(): process the data in online mode,</p></li>
+<li><p>process_offline(): process the data in offline mode.</p></li>
+</ul>
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.processors.OnlineProcessor.process">
+<span class="sig-name descname"><span class="pre">process</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.processors.OnlineProcessor.process" title="Link to this definition"></a></dt>
+<dd><p>Process the data either in online or offline mode.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>data</strong><span class="classifier">depends on the implementation of subclass</span></dt><dd><p>Data to be processed.</p>
+</dd>
+<dt><strong>kwargs</strong><span class="classifier">dict, optional</span></dt><dd><p>Keyword arguments for processing.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>depends on the implementation of subclass</dt><dd><p>Processed data.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>This method is used to pass the data to either <cite>process_online</cite> or
+<cite>process_offline</cite>, depending on the <cite>online</cite> setting of the processor.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.processors.OnlineProcessor.process_online">
+<span class="sig-name descname"><span class="pre">process_online</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reset</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.processors.OnlineProcessor.process_online" title="Link to this definition"></a></dt>
+<dd><p>Process the data in online mode.</p>
+<p>This method must be implemented by the derived class and should process
+the given data frame by frame and return the processed output.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>data</strong><span class="classifier">depends on the implementation of subclass</span></dt><dd><p>Data to be processed.</p>
+</dd>
+<dt><strong>reset</strong><span class="classifier">bool, optional</span></dt><dd><p>Reset the processor to its initial state before processing.</p>
+</dd>
+<dt><strong>kwargs</strong><span class="classifier">dict, optional</span></dt><dd><p>Keyword arguments for processing.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>depends on the implementation of subclass</dt><dd><p>Processed data.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.processors.OnlineProcessor.process_offline">
+<span class="sig-name descname"><span class="pre">process_offline</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.processors.OnlineProcessor.process_offline" title="Link to this definition"></a></dt>
+<dd><p>Process the data in offline mode.</p>
+<p>This method must be implemented by the derived class and should process
+the given data and return the processed output.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>data</strong><span class="classifier">depends on the implementation of subclass</span></dt><dd><p>Data to be processed.</p>
+</dd>
+<dt><strong>kwargs</strong><span class="classifier">dict, optional</span></dt><dd><p>Keyword arguments for processing.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>depends on the implementation of subclass</dt><dd><p>Processed data.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.processors.OnlineProcessor.reset">
+<span class="sig-name descname"><span class="pre">reset</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#madmom.processors.OnlineProcessor.reset" title="Link to this definition"></a></dt>
+<dd><p>Reset the OnlineProcessor.</p>
+<p>This method must be implemented by the derived class and should reset
+the processor to its initial state.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="madmom.processors.OutputProcessor">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">madmom.processors.</span></span><span class="sig-name descname"><span class="pre">OutputProcessor</span></span><a class="headerlink" href="#madmom.processors.OutputProcessor" title="Link to this definition"></a></dt>
+<dd><p>Class for processing data and/or feeding it into some sort of output.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.processors.OutputProcessor.process">
+<span class="sig-name descname"><span class="pre">process</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.processors.OutputProcessor.process" title="Link to this definition"></a></dt>
+<dd><p>Processes the data and feed it to the output.</p>
+<p>This method must be implemented by the derived class and should
+process the given data and return the processed output.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>data</strong><span class="classifier">depends on the implementation of subclass</span></dt><dd><p>Data to be processed (e.g. written to file).</p>
+</dd>
+<dt><strong>output</strong><span class="classifier">str or file handle</span></dt><dd><p>Output file name or file handle.</p>
+</dd>
+<dt><strong>kwargs</strong><span class="classifier">dict, optional</span></dt><dd><p>Keyword arguments for processing.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>depends on the implementation of subclass</dt><dd><p>Processed data.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="madmom.processors.SequentialProcessor">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">madmom.processors.</span></span><span class="sig-name descname"><span class="pre">SequentialProcessor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">processors</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.processors.SequentialProcessor" title="Link to this definition"></a></dt>
+<dd><p>Processor class for sequential processing of data.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>processors</strong><span class="classifier">list</span></dt><dd><p>Processor instances to be processed sequentially.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>If the <cite>processors</cite> list contains lists or tuples, these get wrapped as a
+SequentialProcessor itself.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.processors.SequentialProcessor.insert">
+<span class="sig-name descname"><span class="pre">insert</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">index</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">processor</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.processors.SequentialProcessor.insert" title="Link to this definition"></a></dt>
+<dd><p>Insert a Processor at the given processing chain position.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>index</strong><span class="classifier">int</span></dt><dd><p>Position inside the processing chain.</p>
+</dd>
+<dt><strong>processor</strong><span class="classifier"><a class="reference internal" href="#madmom.processors.Processor" title="madmom.processors.Processor"><code class="xref py py-class docutils literal notranslate"><span class="pre">Processor</span></code></a></span></dt><dd><p>Processor to insert.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.processors.SequentialProcessor.append">
+<span class="sig-name descname"><span class="pre">append</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">other</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.processors.SequentialProcessor.append" title="Link to this definition"></a></dt>
+<dd><p>Append another Processor to the processing chain.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>other</strong><span class="classifier"><a class="reference internal" href="#madmom.processors.Processor" title="madmom.processors.Processor"><code class="xref py py-class docutils literal notranslate"><span class="pre">Processor</span></code></a></span></dt><dd><p>Processor to append to the processing chain.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.processors.SequentialProcessor.extend">
+<span class="sig-name descname"><span class="pre">extend</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">other</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.processors.SequentialProcessor.extend" title="Link to this definition"></a></dt>
+<dd><p>Extend the processing chain with a list of Processors.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>other</strong><span class="classifier">list</span></dt><dd><p>Processors to be appended to the processing chain.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.processors.SequentialProcessor.process">
+<span class="sig-name descname"><span class="pre">process</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.processors.SequentialProcessor.process" title="Link to this definition"></a></dt>
+<dd><p>Process the data sequentially with the defined processing chain.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>data</strong><span class="classifier">depends on the first processor of the processing chain</span></dt><dd><p>Data to be processed.</p>
+</dd>
+<dt><strong>kwargs</strong><span class="classifier">dict, optional</span></dt><dd><p>Keyword arguments for processing.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>depends on the last processor of the processing chain</dt><dd><p>Processed data.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="madmom.processors.ParallelProcessor">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">madmom.processors.</span></span><span class="sig-name descname"><span class="pre">ParallelProcessor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">processors</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_threads</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.processors.ParallelProcessor" title="Link to this definition"></a></dt>
+<dd><p>Processor class for parallel processing of data.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>processors</strong><span class="classifier">list</span></dt><dd><p>Processor instances to be processed in parallel.</p>
+</dd>
+<dt><strong>num_threads</strong><span class="classifier">int, optional</span></dt><dd><p>Number of parallel working threads.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>If the <cite>processors</cite> list contains lists or tuples, these get wrapped as a
+<a class="reference internal" href="#madmom.processors.SequentialProcessor" title="madmom.processors.SequentialProcessor"><code class="xref py py-class docutils literal notranslate"><span class="pre">SequentialProcessor</span></code></a>.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.processors.ParallelProcessor.process">
+<span class="sig-name descname"><span class="pre">process</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.processors.ParallelProcessor.process" title="Link to this definition"></a></dt>
+<dd><p>Process the data in parallel.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>data</strong><span class="classifier">depends on the processors</span></dt><dd><p>Data to be processed.</p>
+</dd>
+<dt><strong>kwargs</strong><span class="classifier">dict, optional</span></dt><dd><p>Keyword arguments for processing.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>list</dt><dd><p>Processed data.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="madmom.processors.IOProcessor">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">madmom.processors.</span></span><span class="sig-name descname"><span class="pre">IOProcessor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">in_processor</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">out_processor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.processors.IOProcessor" title="Link to this definition"></a></dt>
+<dd><p>Input/Output Processor which processes the input data with the input
+processor and pipes everything into the given output processor.</p>
+<p>All Processors defined in the input chain are sequentially called with the
+‘data’ argument only. The output Processor is the only one ever called with
+two arguments (‘data’, ‘output’).</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>in_processor</strong><span class="classifier"><a class="reference internal" href="#madmom.processors.Processor" title="madmom.processors.Processor"><code class="xref py py-class docutils literal notranslate"><span class="pre">Processor</span></code></a>, function, tuple or list</span></dt><dd><p>Input processor. Can be a <a class="reference internal" href="#madmom.processors.Processor" title="madmom.processors.Processor"><code class="xref py py-class docutils literal notranslate"><span class="pre">Processor</span></code></a> (or subclass thereof
+like <a class="reference internal" href="#madmom.processors.SequentialProcessor" title="madmom.processors.SequentialProcessor"><code class="xref py py-class docutils literal notranslate"><span class="pre">SequentialProcessor</span></code></a> or <a class="reference internal" href="#madmom.processors.ParallelProcessor" title="madmom.processors.ParallelProcessor"><code class="xref py py-class docutils literal notranslate"><span class="pre">ParallelProcessor</span></code></a>), a
+function accepting a single argument (‘data’). If a tuple or list
+is given, it is wrapped as a <a class="reference internal" href="#madmom.processors.SequentialProcessor" title="madmom.processors.SequentialProcessor"><code class="xref py py-class docutils literal notranslate"><span class="pre">SequentialProcessor</span></code></a>.</p>
+</dd>
+<dt><strong>out_processor</strong><span class="classifier"><a class="reference internal" href="#madmom.processors.OutputProcessor" title="madmom.processors.OutputProcessor"><code class="xref py py-class docutils literal notranslate"><span class="pre">OutputProcessor</span></code></a>, function, tuple or list</span></dt><dd><p>OutputProcessor or function accepting two arguments (‘data’, ‘output’).
+If a tuple or list is given, it is wrapped in an <a class="reference internal" href="#madmom.processors.IOProcessor" title="madmom.processors.IOProcessor"><code class="xref py py-class docutils literal notranslate"><span class="pre">IOProcessor</span></code></a>
+itself with the last element regarded as the <cite>out_processor</cite> and all
+others as <cite>in_processor</cite>.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.processors.IOProcessor.process">
+<span class="sig-name descname"><span class="pre">process</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.processors.IOProcessor.process" title="Link to this definition"></a></dt>
+<dd><p>Processes the data with the input processor and pipe everything into
+the output processor, which also pipes it to <cite>output</cite>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>data</strong><span class="classifier">depends on the input processors</span></dt><dd><p>Data to be processed.</p>
+</dd>
+<dt><strong>output: str or file handle</strong></dt><dd><p>Output file (handle).</p>
+</dd>
+<dt><strong>kwargs</strong><span class="classifier">dict, optional</span></dt><dd><p>Keyword arguments for processing.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>depends on the output processors</dt><dd><p>Processed data.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="madmom.processors.process_single">
+<span class="sig-prename descclassname"><span class="pre">madmom.processors.</span></span><span class="sig-name descname"><span class="pre">process_single</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">processor</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">infile</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">outfile</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.processors.process_single" title="Link to this definition"></a></dt>
+<dd><p>Process a single file with the given Processor.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>processor</strong><span class="classifier"><a class="reference internal" href="#madmom.processors.Processor" title="madmom.processors.Processor"><code class="xref py py-class docutils literal notranslate"><span class="pre">Processor</span></code></a> instance</span></dt><dd><p>Processor to be processed.</p>
+</dd>
+<dt><strong>infile</strong><span class="classifier">str or file handle</span></dt><dd><p>Input file (handle).</p>
+</dd>
+<dt><strong>outfile</strong><span class="classifier">str or file handle</span></dt><dd><p>Output file (handle).</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="madmom.processors.process_batch">
+<span class="sig-prename descclassname"><span class="pre">madmom.processors.</span></span><span class="sig-name descname"><span class="pre">process_batch</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">processor</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">files</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_dir</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_suffix</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">strip_ext</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_workers</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">24</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">shuffle</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.processors.process_batch" title="Link to this definition"></a></dt>
+<dd><p>Process a list of files with the given Processor in batch mode.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>processor</strong><span class="classifier"><a class="reference internal" href="#madmom.processors.Processor" title="madmom.processors.Processor"><code class="xref py py-class docutils literal notranslate"><span class="pre">Processor</span></code></a> instance</span></dt><dd><p>Processor to be processed.</p>
+</dd>
+<dt><strong>files</strong><span class="classifier">list</span></dt><dd><p>Input file(s) (handles).</p>
+</dd>
+<dt><strong>output_dir</strong><span class="classifier">str, optional</span></dt><dd><p>Output directory.</p>
+</dd>
+<dt><strong>output_suffix</strong><span class="classifier">str, optional</span></dt><dd><p>Output suffix (e.g. ‘.txt’ including the dot).</p>
+</dd>
+<dt><strong>strip_ext</strong><span class="classifier">bool, optional</span></dt><dd><p>Strip off the extension from the input files.</p>
+</dd>
+<dt><strong>num_workers</strong><span class="classifier">int, optional</span></dt><dd><p>Number of parallel working threads.</p>
+</dd>
+<dt><strong>shuffle</strong><span class="classifier">bool, optional</span></dt><dd><p>Shuffle the <cite>files</cite> before distributing them to the working threads</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>Either <cite>output_dir</cite> and/or <cite>output_suffix</cite> must be set. If <cite>strip_ext</cite> is
+True, the extension of the input file names is stripped off before the
+<cite>output_suffix</cite> is appended to the input file names.</p>
+<p>Use <cite>shuffle</cite> if you experience out of memory errors (can occur for certain
+methods with high memory consumptions if consecutive files are rather
+long).</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="madmom.processors.BufferProcessor">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">madmom.processors.</span></span><span class="sig-name descname"><span class="pre">BufferProcessor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">buffer_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">init</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">init_value</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.processors.BufferProcessor" title="Link to this definition"></a></dt>
+<dd><p>Buffer for processors which need context to do their processing.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>buffer_size</strong><span class="classifier">int or tuple</span></dt><dd><p>Size of the buffer (time steps, [additional dimensions]).</p>
+</dd>
+<dt><strong>init</strong><span class="classifier">numpy array, optional</span></dt><dd><p>Init the buffer with this array.</p>
+</dd>
+<dt><strong>init_value</strong><span class="classifier">float, optional</span></dt><dd><p>If only <cite>buffer_size</cite> is given but no <cite>init</cite>, use this value to
+initialise the buffer.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>If <cite>buffer_size</cite> (or the first item thereof in case of tuple) is 1,
+only the un-buffered current value is returned.</p>
+<p>If context is needed, <cite>buffer_size</cite> must be set to &gt;1.
+E.g. SpectrogramDifference needs a context of two frames to be able to
+compute the difference between two consecutive frames.</p>
+<dl class="py property">
+<dt class="sig sig-object py" id="madmom.processors.BufferProcessor.buffer_length">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">buffer_length</span></span><a class="headerlink" href="#madmom.processors.BufferProcessor.buffer_length" title="Link to this definition"></a></dt>
+<dd><p>Length of the buffer (time steps).</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.processors.BufferProcessor.reset">
+<span class="sig-name descname"><span class="pre">reset</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">init</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.processors.BufferProcessor.reset" title="Link to this definition"></a></dt>
+<dd><p>Reset BufferProcessor to its initial state.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>init</strong><span class="classifier">numpy array, shape (num_hiddens,), optional</span></dt><dd><p>Reset BufferProcessor to this initial state.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.processors.BufferProcessor.process">
+<span class="sig-name descname"><span class="pre">process</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.processors.BufferProcessor.process" title="Link to this definition"></a></dt>
+<dd><p>Buffer the data.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>data</strong><span class="classifier">numpy array or subclass thereof</span></dt><dd><p>Data to be buffered.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>numpy array or subclass thereof</dt><dd><p>Data with buffered context.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>If the length of data is the same as the buffer’s length, the data of
+the buffer is completely overwritten by new data. If it exceeds the
+length, only the latest ‘buffer_length’ items of data are used.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="madmom.processors.BufferProcessor.buffer">
+<span class="sig-name descname"><span class="pre">buffer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.processors.BufferProcessor.buffer" title="Link to this definition"></a></dt>
+<dd><p>Buffer the data.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>data</strong><span class="classifier">numpy array or subclass thereof</span></dt><dd><p>Data to be buffered.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>numpy array or subclass thereof</dt><dd><p>Data with buffered context.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>If the length of data is the same as the buffer’s length, the data of
+the buffer is completely overwritten by new data. If it exceeds the
+length, only the latest ‘buffer_length’ items of data are used.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="madmom.processors.process_online">
+<span class="sig-prename descclassname"><span class="pre">madmom.processors.</span></span><span class="sig-name descname"><span class="pre">process_online</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">processor</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">infile</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">outfile</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.processors.process_online" title="Link to this definition"></a></dt>
+<dd><p>Process a file or audio stream with the given Processor.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>processor</strong><span class="classifier"><a class="reference internal" href="#madmom.processors.Processor" title="madmom.processors.Processor"><code class="xref py py-class docutils literal notranslate"><span class="pre">Processor</span></code></a> instance</span></dt><dd><p>Processor to be processed.</p>
+</dd>
+<dt><strong>infile</strong><span class="classifier">str or file handle, optional</span></dt><dd><p>Input file (handle). If none is given, the stream present at the
+system’s audio input is used. Additional keyword arguments can be used
+to influence the frame size and hop size.</p>
+</dd>
+<dt><strong>outfile</strong><span class="classifier">str or file handle</span></dt><dd><p>Output file (handle).</p>
+</dd>
+<dt><strong>kwargs</strong><span class="classifier">dict, optional</span></dt><dd><p>Keyword arguments passed to <a class="reference internal" href="audio/signal.html#madmom.audio.signal.Stream" title="madmom.audio.signal.Stream"><code class="xref py py-class docutils literal notranslate"><span class="pre">audio.signal.Stream</span></code></a> if
+<cite>in_stream</cite> is ‘None’.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>Right now there is no way to determine if a processor is online-capable or
+not. Thus, calling any processor with this function may not produce the
+results expected.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="madmom.processors.pickle_processor">
+<span class="sig-prename descclassname"><span class="pre">madmom.processors.</span></span><span class="sig-name descname"><span class="pre">pickle_processor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">processor</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">outfile</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.processors.pickle_processor" title="Link to this definition"></a></dt>
+<dd><p>Pickle the Processor to a file.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>processor</strong><span class="classifier"><a class="reference internal" href="#madmom.processors.Processor" title="madmom.processors.Processor"><code class="xref py py-class docutils literal notranslate"><span class="pre">Processor</span></code></a> instance</span></dt><dd><p>Processor to be pickled.</p>
+</dd>
+<dt><strong>outfile</strong><span class="classifier">str or file handle</span></dt><dd><p>Output file (handle) where to pickle it.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="madmom.processors.io_arguments">
+<span class="sig-prename descclassname"><span class="pre">madmom.processors.</span></span><span class="sig-name descname"><span class="pre">io_arguments</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parser</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_suffix</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'.txt'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pickle</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">online</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#madmom.processors.io_arguments" title="Link to this definition"></a></dt>
+<dd><p>Add input / output related arguments to an existing parser.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>parser</strong><span class="classifier">argparse parser instance</span></dt><dd><p>Existing argparse parser object.</p>
+</dd>
+<dt><strong>output_suffix</strong><span class="classifier">str, optional</span></dt><dd><p>Suffix appended to the output files.</p>
+</dd>
+<dt><strong>pickle</strong><span class="classifier">bool, optional</span></dt><dd><p>Add a ‘pickle’ sub-parser to the parser.</p>
+</dd>
+<dt><strong>online</strong><span class="classifier">bool, optional</span></dt><dd><p>Add a ‘online’ sub-parser to the parser.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="utils/stats.html" class="btn btn-neutral float-left" title="madmom.utils.stats" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="evaluation.html" class="btn btn-neutral float-right" title="madmom.evaluation" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2015, madmom development team.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

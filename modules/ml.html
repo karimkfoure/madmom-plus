@@ -1,0 +1,311 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>madmom.ml &mdash; madmom-plus 0.17.0.dev1 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=be04d461"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="madmom.ml.crf" href="ml/crf.html" />
+    <link rel="prev" title="madmom.io.midi" href="io/midi.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            madmom-plus
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../compatibility.html">Compatibility and source credits</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../native.html">Native online beat core</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../online-processing.html">Downbeat tracking options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../usage.html">Usage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorial.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../development.html">Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../citation.html">Citation</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API Reference</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="audio.html">madmom.audio</a></li>
+<li class="toctree-l1"><a class="reference internal" href="features.html">madmom.features</a></li>
+<li class="toctree-l1"><a class="reference internal" href="io.html">madmom.io</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">madmom.ml</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#submodules">Submodules</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="ml/crf.html">madmom.ml.crf</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ml/gmm.html">madmom.ml.gmm</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ml/hmm.html">madmom.ml.hmm</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ml/nn.html">madmom.ml.nn</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="utils.html">madmom.utils</a></li>
+<li class="toctree-l1"><a class="reference internal" href="processors.html">madmom.processors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="evaluation.html">madmom.evaluation</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">madmom-plus</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">madmom.ml</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/modules/ml.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-madmom.ml">
+<span id="madmom-ml"></span><h1>madmom.ml<a class="headerlink" href="#module-madmom.ml" title="Link to this heading"></a></h1>
+<p>Machine learning package.</p>
+<section id="submodules">
+<h2>Submodules<a class="headerlink" href="#submodules" title="Link to this heading"></a></h2>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ml/crf.html">madmom.ml.crf</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="ml/crf.html#madmom.ml.crf.ConditionalRandomField"><code class="docutils literal notranslate"><span class="pre">ConditionalRandomField</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="ml/crf.html#madmom.ml.crf.ConditionalRandomField.process"><code class="docutils literal notranslate"><span class="pre">ConditionalRandomField.process()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="ml/gmm.html">madmom.ml.gmm</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="ml/gmm.html#madmom.ml.gmm.logsumexp"><code class="docutils literal notranslate"><span class="pre">logsumexp()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="ml/gmm.html#madmom.ml.gmm.pinvh"><code class="docutils literal notranslate"><span class="pre">pinvh()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="ml/gmm.html#madmom.ml.gmm.log_multivariate_normal_density"><code class="docutils literal notranslate"><span class="pre">log_multivariate_normal_density()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="ml/gmm.html#madmom.ml.gmm.GMM"><code class="docutils literal notranslate"><span class="pre">GMM</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="ml/gmm.html#madmom.ml.gmm.GMM.score_samples"><code class="docutils literal notranslate"><span class="pre">GMM.score_samples()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="ml/gmm.html#madmom.ml.gmm.GMM.score"><code class="docutils literal notranslate"><span class="pre">GMM.score()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="ml/gmm.html#madmom.ml.gmm.GMM.fit"><code class="docutils literal notranslate"><span class="pre">GMM.fit()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="ml/hmm.html">madmom.ml.hmm</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="ml/hmm.html#notes">Notes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ml/hmm.html#madmom.ml.hmm.DiscreteObservationModel"><code class="docutils literal notranslate"><span class="pre">DiscreteObservationModel</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="ml/hmm.html#madmom.ml.hmm.DiscreteObservationModel.densities"><code class="docutils literal notranslate"><span class="pre">DiscreteObservationModel.densities()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="ml/hmm.html#madmom.ml.hmm.DiscreteObservationModel.log_densities"><code class="docutils literal notranslate"><span class="pre">DiscreteObservationModel.log_densities()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="ml/hmm.html#madmom.ml.hmm.HMM"><code class="docutils literal notranslate"><span class="pre">HMM</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="ml/hmm.html#madmom.ml.hmm.HiddenMarkovModel"><code class="docutils literal notranslate"><span class="pre">HiddenMarkovModel</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="ml/hmm.html#madmom.ml.hmm.HiddenMarkovModel.forward"><code class="docutils literal notranslate"><span class="pre">HiddenMarkovModel.forward()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="ml/hmm.html#madmom.ml.hmm.HiddenMarkovModel.forward_generator"><code class="docutils literal notranslate"><span class="pre">HiddenMarkovModel.forward_generator()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="ml/hmm.html#madmom.ml.hmm.HiddenMarkovModel.forward_states"><code class="docutils literal notranslate"><span class="pre">HiddenMarkovModel.forward_states()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="ml/hmm.html#madmom.ml.hmm.HiddenMarkovModel.reset"><code class="docutils literal notranslate"><span class="pre">HiddenMarkovModel.reset()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="ml/hmm.html#madmom.ml.hmm.HiddenMarkovModel.viterbi"><code class="docutils literal notranslate"><span class="pre">HiddenMarkovModel.viterbi()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="ml/hmm.html#madmom.ml.hmm.ObservationModel"><code class="docutils literal notranslate"><span class="pre">ObservationModel</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="ml/hmm.html#madmom.ml.hmm.ObservationModel.densities"><code class="docutils literal notranslate"><span class="pre">ObservationModel.densities()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="ml/hmm.html#madmom.ml.hmm.ObservationModel.log_densities"><code class="docutils literal notranslate"><span class="pre">ObservationModel.log_densities()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="ml/hmm.html#madmom.ml.hmm.TransitionModel"><code class="docutils literal notranslate"><span class="pre">TransitionModel</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="ml/hmm.html#madmom.ml.hmm.TransitionModel.from_dense"><code class="docutils literal notranslate"><span class="pre">TransitionModel.from_dense()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="ml/hmm.html#madmom.ml.hmm.TransitionModel.log_probabilities"><code class="docutils literal notranslate"><span class="pre">TransitionModel.log_probabilities</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="ml/hmm.html#madmom.ml.hmm.TransitionModel.make_dense"><code class="docutils literal notranslate"><span class="pre">TransitionModel.make_dense()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="ml/hmm.html#madmom.ml.hmm.TransitionModel.make_sparse"><code class="docutils literal notranslate"><span class="pre">TransitionModel.make_sparse()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="ml/hmm.html#madmom.ml.hmm.TransitionModel.num_states"><code class="docutils literal notranslate"><span class="pre">TransitionModel.num_states</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="ml/hmm.html#madmom.ml.hmm.TransitionModel.num_transitions"><code class="docutils literal notranslate"><span class="pre">TransitionModel.num_transitions</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="ml/nn.html">madmom.ml.nn</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="ml/nn.html#madmom.ml.nn.average_predictions"><code class="docutils literal notranslate"><span class="pre">average_predictions()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="ml/nn.html#madmom.ml.nn.NeuralNetwork"><code class="docutils literal notranslate"><span class="pre">NeuralNetwork</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="ml/nn.html#madmom.ml.nn.NeuralNetwork.process"><code class="docutils literal notranslate"><span class="pre">NeuralNetwork.process()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="ml/nn.html#madmom.ml.nn.NeuralNetwork.reset"><code class="docutils literal notranslate"><span class="pre">NeuralNetwork.reset()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="ml/nn.html#madmom.ml.nn.NeuralNetworkEnsemble"><code class="docutils literal notranslate"><span class="pre">NeuralNetworkEnsemble</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="ml/nn.html#madmom.ml.nn.NeuralNetworkEnsemble.process"><code class="docutils literal notranslate"><span class="pre">NeuralNetworkEnsemble.process()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="ml/nn.html#madmom.ml.nn.NeuralNetworkEnsemble.load"><code class="docutils literal notranslate"><span class="pre">NeuralNetworkEnsemble.load()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="ml/nn.html#madmom.ml.nn.NeuralNetworkEnsemble.add_arguments"><code class="docutils literal notranslate"><span class="pre">NeuralNetworkEnsemble.add_arguments()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="ml/nn.html#module-madmom.ml.nn.layers">madmom.ml.nn.layers</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="ml/nn.html#madmom.ml.nn.layers.AverageLayer"><code class="docutils literal notranslate"><span class="pre">AverageLayer</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="ml/nn.html#madmom.ml.nn.layers.AverageLayer.activate"><code class="docutils literal notranslate"><span class="pre">AverageLayer.activate()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="ml/nn.html#madmom.ml.nn.layers.BatchNormLayer"><code class="docutils literal notranslate"><span class="pre">BatchNormLayer</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="ml/nn.html#madmom.ml.nn.layers.BatchNormLayer.activate"><code class="docutils literal notranslate"><span class="pre">BatchNormLayer.activate()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="ml/nn.html#madmom.ml.nn.layers.BidirectionalLayer"><code class="docutils literal notranslate"><span class="pre">BidirectionalLayer</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="ml/nn.html#madmom.ml.nn.layers.BidirectionalLayer.activate"><code class="docutils literal notranslate"><span class="pre">BidirectionalLayer.activate()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="ml/nn.html#madmom.ml.nn.layers.Cell"><code class="docutils literal notranslate"><span class="pre">Cell</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="ml/nn.html#madmom.ml.nn.layers.ConvolutionalLayer"><code class="docutils literal notranslate"><span class="pre">ConvolutionalLayer</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="ml/nn.html#madmom.ml.nn.layers.ConvolutionalLayer.activate"><code class="docutils literal notranslate"><span class="pre">ConvolutionalLayer.activate()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="ml/nn.html#madmom.ml.nn.layers.FeedForwardLayer"><code class="docutils literal notranslate"><span class="pre">FeedForwardLayer</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="ml/nn.html#madmom.ml.nn.layers.FeedForwardLayer.activate"><code class="docutils literal notranslate"><span class="pre">FeedForwardLayer.activate()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="ml/nn.html#madmom.ml.nn.layers.GRUCell"><code class="docutils literal notranslate"><span class="pre">GRUCell</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="ml/nn.html#madmom.ml.nn.layers.GRUCell.activate"><code class="docutils literal notranslate"><span class="pre">GRUCell.activate()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="ml/nn.html#madmom.ml.nn.layers.GRULayer"><code class="docutils literal notranslate"><span class="pre">GRULayer</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="ml/nn.html#madmom.ml.nn.layers.GRULayer.activate"><code class="docutils literal notranslate"><span class="pre">GRULayer.activate()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="ml/nn.html#madmom.ml.nn.layers.GRULayer.reset"><code class="docutils literal notranslate"><span class="pre">GRULayer.reset()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="ml/nn.html#madmom.ml.nn.layers.Gate"><code class="docutils literal notranslate"><span class="pre">Gate</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="ml/nn.html#madmom.ml.nn.layers.Gate.activate"><code class="docutils literal notranslate"><span class="pre">Gate.activate()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="ml/nn.html#madmom.ml.nn.layers.LSTMLayer"><code class="docutils literal notranslate"><span class="pre">LSTMLayer</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="ml/nn.html#madmom.ml.nn.layers.LSTMLayer.activate"><code class="docutils literal notranslate"><span class="pre">LSTMLayer.activate()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="ml/nn.html#madmom.ml.nn.layers.LSTMLayer.reset"><code class="docutils literal notranslate"><span class="pre">LSTMLayer.reset()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="ml/nn.html#madmom.ml.nn.layers.Layer"><code class="docutils literal notranslate"><span class="pre">Layer</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="ml/nn.html#madmom.ml.nn.layers.Layer.activate"><code class="docutils literal notranslate"><span class="pre">Layer.activate()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="ml/nn.html#madmom.ml.nn.layers.Layer.reset"><code class="docutils literal notranslate"><span class="pre">Layer.reset()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="ml/nn.html#madmom.ml.nn.layers.MaxPoolLayer"><code class="docutils literal notranslate"><span class="pre">MaxPoolLayer</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="ml/nn.html#madmom.ml.nn.layers.MaxPoolLayer.activate"><code class="docutils literal notranslate"><span class="pre">MaxPoolLayer.activate()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="ml/nn.html#madmom.ml.nn.layers.MultiTaskLayer"><code class="docutils literal notranslate"><span class="pre">MultiTaskLayer</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="ml/nn.html#madmom.ml.nn.layers.MultiTaskLayer.activate"><code class="docutils literal notranslate"><span class="pre">MultiTaskLayer.activate()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="ml/nn.html#madmom.ml.nn.layers.PadLayer"><code class="docutils literal notranslate"><span class="pre">PadLayer</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="ml/nn.html#madmom.ml.nn.layers.PadLayer.activate"><code class="docutils literal notranslate"><span class="pre">PadLayer.activate()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="ml/nn.html#madmom.ml.nn.layers.ParallelLayer"><code class="docutils literal notranslate"><span class="pre">ParallelLayer</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="ml/nn.html#madmom.ml.nn.layers.ParallelLayer.activate"><code class="docutils literal notranslate"><span class="pre">ParallelLayer.activate()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="ml/nn.html#madmom.ml.nn.layers.RecurrentLayer"><code class="docutils literal notranslate"><span class="pre">RecurrentLayer</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="ml/nn.html#madmom.ml.nn.layers.RecurrentLayer.activate"><code class="docutils literal notranslate"><span class="pre">RecurrentLayer.activate()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="ml/nn.html#madmom.ml.nn.layers.RecurrentLayer.reset"><code class="docutils literal notranslate"><span class="pre">RecurrentLayer.reset()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="ml/nn.html#madmom.ml.nn.layers.ReshapeLayer"><code class="docutils literal notranslate"><span class="pre">ReshapeLayer</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="ml/nn.html#madmom.ml.nn.layers.ReshapeLayer.activate"><code class="docutils literal notranslate"><span class="pre">ReshapeLayer.activate()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="ml/nn.html#madmom.ml.nn.layers.SequentialLayer"><code class="docutils literal notranslate"><span class="pre">SequentialLayer</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="ml/nn.html#madmom.ml.nn.layers.SequentialLayer.activate"><code class="docutils literal notranslate"><span class="pre">SequentialLayer.activate()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="ml/nn.html#madmom.ml.nn.layers.StrideLayer"><code class="docutils literal notranslate"><span class="pre">StrideLayer</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="ml/nn.html#madmom.ml.nn.layers.StrideLayer.activate"><code class="docutils literal notranslate"><span class="pre">StrideLayer.activate()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="ml/nn.html#madmom.ml.nn.layers.TCNBlock"><code class="docutils literal notranslate"><span class="pre">TCNBlock</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="ml/nn.html#madmom.ml.nn.layers.TCNBlock.activate"><code class="docutils literal notranslate"><span class="pre">TCNBlock.activate()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="ml/nn.html#madmom.ml.nn.layers.TCNLayer"><code class="docutils literal notranslate"><span class="pre">TCNLayer</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="ml/nn.html#madmom.ml.nn.layers.TCNLayer.activate"><code class="docutils literal notranslate"><span class="pre">TCNLayer.activate()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="ml/nn.html#madmom.ml.nn.layers.TransposeLayer"><code class="docutils literal notranslate"><span class="pre">TransposeLayer</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="ml/nn.html#madmom.ml.nn.layers.TransposeLayer.activate"><code class="docutils literal notranslate"><span class="pre">TransposeLayer.activate()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="ml/nn.html#madmom.ml.nn.layers.convolve"><code class="docutils literal notranslate"><span class="pre">convolve()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="ml/nn.html#module-madmom.ml.nn.activations">madmom.ml.nn.activations</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="ml/nn.html#madmom.ml.nn.activations.linear"><code class="docutils literal notranslate"><span class="pre">linear()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="ml/nn.html#madmom.ml.nn.activations.tanh"><code class="docutils literal notranslate"><span class="pre">tanh()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="ml/nn.html#madmom.ml.nn.activations.sigmoid"><code class="docutils literal notranslate"><span class="pre">sigmoid()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="ml/nn.html#madmom.ml.nn.activations.relu"><code class="docutils literal notranslate"><span class="pre">relu()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="ml/nn.html#madmom.ml.nn.activations.elu"><code class="docutils literal notranslate"><span class="pre">elu()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="ml/nn.html#madmom.ml.nn.activations.softmax"><code class="docutils literal notranslate"><span class="pre">softmax()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="io/midi.html" class="btn btn-neutral float-left" title="madmom.io.midi" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="ml/crf.html" class="btn btn-neutral float-right" title="madmom.ml.crf" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2015, madmom development team.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

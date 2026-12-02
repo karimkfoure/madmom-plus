@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 248" width="840" height="248" role="img" aria-labelledby="ws-title ws-desc">
+  <title id="ws-title">CPJKU/madmom vs. madmom-plus upgrade summary</title>
+  <desc id="ws-desc">Comparison of upstream CPJKU/madmom and madmom-plus across Python and OS support, speed and memory, live beat and bar tracking, and packaging with standalone C library.</desc>
+  <defs>
+    <style>
+      .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace; }
+    </style>
+  </defs>
+
+  <rect x="1" y="1" width="838" height="246" rx="10" fill="#0f172a" stroke="#334155" stroke-width="1.2"/>
+
+  <!-- Column headers -->
+  <text x="24" y="34" class="sans" font-size="11.5" font-weight="700" fill="#94a3b8" letter-spacing="0.04em">AREA</text>
+  <text x="176" y="34" class="sans" font-size="11.5" font-weight="700" fill="#94a3b8" letter-spacing="0.04em">UPSTREAM MADMOM</text>
+  <text x="458" y="34" class="sans" font-size="11.5" font-weight="700" fill="#38bdf8" letter-spacing="0.04em">MADMOM-PLUS</text>
+  <line x1="20" y1="48" x2="820" y2="48" stroke="#1e293b" stroke-width="1.5"/>
+
+  <!-- Row 1: Python & OS -->
+  <text x="24" y="81" class="sans" font-size="13" font-weight="600" fill="#e2e8f0">Python &amp; OS</text>
+  <text x="176" y="81" class="sans" font-size="13" fill="#94a3b8">Breaks on Py 3.10+ &amp; NumPy 2</text>
+  <text x="424" y="81" class="sans" font-size="14" font-weight="700" fill="#38bdf8">→</text>
+  <text x="458" y="81" class="sans" font-size="13" font-weight="600" fill="#f8fafc">Python 3.9–3.14, NumPy 2, Linux &amp; Apple Silicon</text>
+  <line x1="20" y1="98" x2="820" y2="98" stroke="#1e293b" stroke-width="1"/>
+
+  <!-- Row 2: Speed & RAM -->
+  <text x="24" y="131" class="sans" font-size="13" font-weight="600" fill="#e2e8f0">Speed &amp; RAM</text>
+  <text x="176" y="131" class="sans" font-size="13" fill="#94a3b8">75.8 ms/s · 480 MiB peak</text>
+  <text x="424" y="131" class="sans" font-size="14" font-weight="700" fill="#34d399">→</text>
+  <text x="458" y="131" class="sans" font-size="13" font-weight="600" fill="#f8fafc"><tspan font-weight="700" fill="#34d399">12.35× faster</tspan> · 123 MiB peak (same API)</text>
+  <line x1="20" y1="148" x2="820" y2="148" stroke="#1e293b" stroke-width="1"/>
+
+  <!-- Row 3: Live Tracking -->
+  <text x="24" y="181" class="sans" font-size="13" font-weight="600" fill="#e2e8f0">Live Tracking</text>
+  <text x="176" y="181" class="sans" font-size="13" fill="#94a3b8">Python-only beats (offline bars)</text>
+  <text x="424" y="181" class="sans" font-size="14" font-weight="700" fill="#38bdf8">→</text>
+  <text x="458" y="181" class="sans" font-size="13" font-weight="600" fill="#f8fafc"><tspan font-weight="700" fill="#38bdf8">3× faster live beats</tspan> + live bar downbeats (1-2-3-4)</text>
+  <line x1="20" y1="198" x2="820" y2="198" stroke="#1e293b" stroke-width="1"/>
+
+  <!-- Row 4: Models & C -->
+  <text x="24" y="229" class="sans" font-size="13" font-weight="600" fill="#e2e8f0">Models &amp; C</text>
+  <text x="176" y="229" class="sans" font-size="13" fill="#94a3b8">Missing 20 models · Python-only</text>
+  <text x="424" y="229" class="sans" font-size="14" font-weight="700" fill="#38bdf8">→</text>
+  <text x="458" y="229" class="sans" font-size="13" font-weight="600" fill="#f8fafc">All 92 models included + standalone C library</text>
+</svg>

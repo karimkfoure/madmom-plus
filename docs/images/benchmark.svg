@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 210" width="840" height="210" role="img" aria-labelledby="bench-title bench-desc">
+  <title id="bench-title">madmom-plus vs. upstream madmom: speed and peak memory</title>
+  <desc id="bench-desc">Batch speed: 75.8 ms to 6.1 ms per audio second (12.35x faster). Live streaming: 117.7 ms to 38.9 ms per audio second (3.02x faster). Peak RAM: 480 MiB to 123 MiB (3.90x lower).</desc>
+  <defs>
+    <style>
+      .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace; }
+    </style>
+  </defs>
+
+  <rect x="1" y="1" width="838" height="208" rx="10" fill="#0f172a" stroke="#334155" stroke-width="1.2"/>
+
+  <!-- Header & Legend -->
+  <text x="24" y="30" class="sans" font-size="13" font-weight="600" fill="#f8fafc">Measured Speed &amp; Memory (lower bar is better)</text>
+  <rect x="614" y="20" width="10" height="10" rx="2" fill="#475569"/>
+  <text x="630" y="29" class="sans" font-size="11.5" fill="#94a3b8">Upstream</text>
+  <rect x="708" y="20" width="10" height="10" rx="2" fill="#38bdf8"/>
+  <text x="724" y="29" class="sans" font-size="11.5" fill="#f8fafc">madmom-plus</text>
+
+  <!-- Column 1: Batch speed -->
+  <text x="24" y="58" class="sans" font-size="12" font-weight="600" fill="#94a3b8">Batch speed</text>
+  <text x="24" y="88" class="sans" font-size="26" font-weight="700" fill="#38bdf8">12.35× faster</text>
+  <rect x="24" y="106" width="236" height="13" rx="3.5" fill="#1e293b"/>
+  <rect x="24" y="106" width="218" height="13" rx="3.5" fill="#475569"/>
+  <text x="24" y="135" class="mono" font-size="11" fill="#94a3b8">75.8 ms / audio s</text>
+
+  <rect x="24" y="150" width="236" height="13" rx="3.5" fill="#1e293b"/>
+  <rect x="24" y="150" width="18" height="13" rx="3.5" fill="#38bdf8"/>
+  <text x="24" y="180" class="mono" font-size="11.5" font-weight="700" fill="#f8fafc">6.1 ms / audio s</text>
+
+  <!-- Divider 1 -->
+  <line x1="286" y1="52" x2="286" y2="188" stroke="#1e293b" stroke-width="1.5"/>
+
+  <!-- Column 2: Live streaming -->
+  <text x="312" y="58" class="sans" font-size="12" font-weight="600" fill="#94a3b8">Live streaming</text>
+  <text x="312" y="88" class="sans" font-size="26" font-weight="700" fill="#38bdf8">3.02× faster</text>
+  <rect x="312" y="106" width="236" height="13" rx="3.5" fill="#1e293b"/>
+  <rect x="312" y="106" width="218" height="13" rx="3.5" fill="#475569"/>
+  <text x="312" y="135" class="mono" font-size="11" fill="#94a3b8">117.7 ms / audio s</text>
+
+  <rect x="312" y="150" width="236" height="13" rx="3.5" fill="#1e293b"/>
+  <rect x="312" y="150" width="72" height="13" rx="3.5" fill="#38bdf8"/>
+  <text x="312" y="180" class="mono" font-size="11.5" font-weight="700" fill="#f8fafc">38.9 ms / audio s</text>
+
+  <!-- Divider 2 -->
+  <line x1="574" y1="52" x2="574" y2="188" stroke="#1e293b" stroke-width="1.5"/>
+
+  <!-- Column 3: Peak RAM -->
+  <text x="600" y="58" class="sans" font-size="12" font-weight="600" fill="#94a3b8">Peak RAM</text>
+  <text x="600" y="88" class="sans" font-size="26" font-weight="700" fill="#34d399">3.90× lower</text>
+  <rect x="600" y="106" width="216" height="13" rx="3.5" fill="#1e293b"/>
+  <rect x="600" y="106" width="200" height="13" rx="3.5" fill="#475569"/>
+  <text x="600" y="135" class="mono" font-size="11" fill="#94a3b8">480 MiB</text>
+
+  <rect x="600" y="150" width="216" height="13" rx="3.5" fill="#1e293b"/>
+  <rect x="600" y="150" width="51" height="13" rx="3.5" fill="#34d399"/>
+  <text x="600" y="180" class="mono" font-size="11.5" font-weight="700" fill="#f8fafc">123 MiB</text>
+</svg>

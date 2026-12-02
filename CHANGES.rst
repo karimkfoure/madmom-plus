@@ -1,8 +1,8 @@
 Release Notes
 =============
 
-Version 0.17.0.dev1 (madmom-plus)
----------------------------------
+Version 0.18.0 (madmom-plus)
+----------------------------
 
 * Add opt-in bar position labels for streaming audio and meter priors for offline downbeat tracking.
 * Share the C++17 frontend, neural, forward HMM, and event kernels across Python processors and a versioned standalone C engine. Keep one posterior row for online beat decoding.

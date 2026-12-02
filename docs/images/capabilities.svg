@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 220" width="840" height="220" role="img" aria-labelledby="cap-title cap-desc">
+  <title id="cap-title">What madmom-plus extracts from audio with 92 pretrained models</title>
+  <desc id="cap-desc">Six built-in music analysis tasks: Beats and Tempo (12x faster, DBNBeatTracker), Downbeats and Bars (Live plus Offline, DBNDownBeatTracker), Onsets (CNNOnsetDetector), Chords (CNNChordRecognition), Musical Key (KeyRecognition), and Piano Notes (PianoTranscriptor).</desc>
+  <defs>
+    <style>
+      .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace; }
+    </style>
+  </defs>
+
+  <rect x="1" y="1" width="838" height="218" rx="10" fill="#0f172a" stroke="#334155" stroke-width="1.2"/>
+
+  <!-- Header -->
+  <text x="24" y="30" class="sans" font-size="13" font-weight="600" fill="#f8fafc">What madmom-plus Extracts From Audio</text>
+  <text x="816" y="30" text-anchor="end" class="sans" font-size="11.5" fill="#94a3b8">92 pretrained models · Python API &amp; CLI</text>
+
+  <!-- Row 1, Col 1: Beats & Tempo -->
+  <rect x="24" y="46" width="254" height="72" rx="8" fill="#1e293b" stroke="#0284c7" stroke-width="1"/>
+  <!-- Pulse icon -->
+  <path d="M 38 72 L 44 72 L 48 61 L 53 81 L 57 68 L 62 72 L 66 72" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="76" y="68" class="sans" font-size="13" font-weight="700" fill="#f8fafc">Beats &amp; Tempo</text>
+  <text x="266" y="67" text-anchor="end" class="mono" font-size="10" font-weight="700" fill="#34d399">12× faster</text>
+  <text x="76" y="86" class="sans" font-size="11" fill="#cbd5e1">Beat times + BPM (live &amp; batch)</text>
+  <text x="76" y="104" class="mono" font-size="10" fill="#94a3b8">NativeBeatTracker · CLI</text>
+
+  <!-- Row 1, Col 2: Downbeats & Bars -->
+  <rect x="293" y="46" width="254" height="72" rx="8" fill="#1e293b" stroke="#059669" stroke-width="1"/>
+  <!-- 4-bar beat icon (tall beat 1 + 3 beats) -->
+  <rect x="308" y="60" width="4" height="20" rx="1.5" fill="#34d399"/>
+  <rect x="315" y="68" width="4" height="12" rx="1.5" fill="#38bdf8"/>
+  <rect x="322" y="68" width="4" height="12" rx="1.5" fill="#38bdf8"/>
+  <rect x="329" y="68" width="4" height="12" rx="1.5" fill="#38bdf8"/>
+  <text x="345" y="68" class="sans" font-size="13" font-weight="700" fill="#f8fafc">Downbeats &amp; Bars</text>
+  <text x="535" y="67" text-anchor="end" class="mono" font-size="10" font-weight="700" fill="#38bdf8">New: Live</text>
+  <text x="345" y="86" class="sans" font-size="11" fill="#cbd5e1">Bar positions (1-2-3-4) + meter</text>
+  <text x="345" y="104" class="mono" font-size="10" fill="#94a3b8">DBNDownBeatTracker</text>
+
+  <!-- Row 1, Col 3: Onsets -->
+  <rect x="562" y="46" width="254" height="72" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+  <!-- Onset spikes icon -->
+  <line x1="578" y1="80" x2="578" y2="66" stroke="#94a3b8" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="586" y1="80" x2="586" y2="59" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="594" y1="80" x2="594" y2="70" stroke="#94a3b8" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="602" y1="80" x2="602" y2="63" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round"/>
+  <text x="616" y="68" class="sans" font-size="13" font-weight="700" fill="#f8fafc">Onsets</text>
+  <text x="616" y="86" class="sans" font-size="11" fill="#cbd5e1">Drum hits &amp; note attack times</text>
+  <text x="616" y="104" class="mono" font-size="10" fill="#94a3b8">CNNOnsetDetector</text>
+
+  <!-- Row 2, Col 1: Chords -->
+  <rect x="24" y="130" width="254" height="72" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+  <!-- Triad bars icon -->
+  <rect x="40" y="150" width="22" height="4" rx="2" fill="#38bdf8"/>
+  <rect x="40" y="158" width="16" height="4" rx="2" fill="#94a3b8"/>
+  <rect x="40" y="166" width="22" height="4" rx="2" fill="#38bdf8"/>
+  <text x="76" y="152" class="sans" font-size="13" font-weight="700" fill="#f8fafc">Chords</text>
+  <text x="76" y="170" class="sans" font-size="11" fill="#cbd5e1">Timed labels (C:maj, A:min, G:7)</text>
+  <text x="76" y="188" class="mono" font-size="10" fill="#94a3b8">CNNChordRecognition</text>
+
+  <!-- Row 2, Col 2: Musical Key -->
+  <rect x="293" y="130" width="254" height="72" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+  <!-- Key/tuning icon -->
+  <circle cx="319" cy="160" r="10" fill="none" stroke="#38bdf8" stroke-width="2"/>
+  <circle cx="319" cy="160" r="3" fill="#34d399"/>
+  <text x="345" y="152" class="sans" font-size="13" font-weight="700" fill="#f8fafc">Musical Key</text>
+  <text x="345" y="170" class="sans" font-size="11" fill="#cbd5e1">Global key (F# minor, C major)</text>
+  <text x="345" y="188" class="mono" font-size="10" fill="#94a3b8">KeyRecognition</text>
+
+  <!-- Row 2, Col 3: Piano Notes -->
+  <rect x="562" y="130" width="254" height="72" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+  <!-- Piano keys icon -->
+  <rect x="576" y="149" width="28" height="20" rx="2" fill="#0f172a" stroke="#64748b" stroke-width="1.2"/>
+  <line x1="585" y1="149" x2="585" y2="169" stroke="#64748b" stroke-width="1"/>
+  <line x1="595" y1="149" x2="595" y2="169" stroke="#64748b" stroke-width="1"/>
+  <rect x="582" y="149" width="5" height="11" rx="1" fill="#38bdf8"/>
+  <rect x="592" y="149" width="5" height="11" rx="1" fill="#38bdf8"/>
+  <text x="616" y="152" class="sans" font-size="13" font-weight="700" fill="#f8fafc">Piano Notes</text>
+  <text x="616" y="170" class="sans" font-size="11" fill="#cbd5e1">Polyphonic pitch + onset/offset</text>
+  <text x="616" y="188" class="mono" font-size="10" fill="#94a3b8">PianoTranscriptor</text>
+</svg>

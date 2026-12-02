@@ -12,7 +12,7 @@ Requirements
    * - Component
      - Requirement
    * - Python
-     - 3.9–3.14
+     - 3.11–3.14
    * - Runtime
      - NumPy >= 1.23.5, SciPy >= 1.13, mido >= 1.2.6
    * - Source build

@@ -4,7 +4,7 @@ madmom-plus
 
 **Analyze music and audio in Python.** Detect beats, tempo (BPM), bars, onsets, chords, musical key, and piano notes using 92 ready-to-use models.
 
-``madmom-plus`` is the drop-in upgrade to `CPJKU/madmom <https://github.com/CPJKU/madmom>`_. It installs cleanly on Python 3.9–3.14, NumPy 2, runs beat tracking **12× faster** with **4× less RAM**, adds live bar tracking, and ships an optional C library for apps without Python.
+``madmom-plus`` is the drop-in upgrade to `CPJKU/madmom <https://github.com/CPJKU/madmom>`_. Its current source supports Python 3.11–3.14 and NumPy 2. It runs beat tracking **12× faster** with **4× less RAM**, adds live bar tracking, and ships an optional C library for apps without Python.
 
 .. image:: docs/images/capabilities.svg
    :alt: Six built-in music analysis tasks included with 92 pretrained models: Beats and Tempo (12x faster), Downbeats and Bars (new live mode), Onsets, Chords, Musical Key, and Piano Notes.
@@ -16,7 +16,7 @@ Switching from CPJKU/madmom?
 Your existing ``import madmom`` scripts and CLI commands work unchanged. All 92 pretrained model files are included and byte-identical to upstream.
 
 .. image:: docs/images/why-switch.svg
-   :alt: Comparison of upstream CPJKU/madmom and madmom-plus: Python 3.9 to 3.14 and NumPy 2 on Linux and Apple Silicon, 12.35x faster batch speed and 123 MiB peak RAM, 3x faster live beats plus live bar downbeats, and all 92 models plus a standalone C library.
+   :alt: Comparison of upstream CPJKU/madmom and madmom-plus: Python 3.11 to 3.14 and NumPy 2 on Linux and Apple Silicon, 12.35x faster batch speed and 123 MiB peak RAM, 3x faster live beats plus live bar downbeats, and all 92 models plus a standalone C library.
    :width: 100%
 
 Quick example
@@ -108,7 +108,7 @@ Do not install ``madmom`` and ``madmom-plus`` in the same environment (both prov
 
     pip install https://github.com/karimkfoure/madmom-plus/releases/download/v0.18.0/madmom_plus-0.18.0-cp314-cp314-linux_x86_64.whl
 
-**Any OS (Python 3.9–3.14) from the release archive** (includes all 92 models; requires C/C++17 compilers and Python headers):
+**v0.18.0 source release (Python 3.9–3.14)** (includes all 92 models and requires C/C++17 compilers and Python headers):
 
 .. code-block:: sh
 
@@ -130,7 +130,7 @@ Limits and guarantees
 =====================
 
 - **Unchanged upstream:** Offline APIs, CLI defaults, BSD source licence, and all 92 model files (CC BY-NC-SA 4.0) stay intact.
-- **Tested platforms:** Linux x86-64 (Python 3.11–3.14) and Apple Silicon macOS (Python 3.13). Windows wheels and Python 3.9/3.10 runtime suites are pending.
+- GitHub Actions tests Linux x86-64 with Python 3.11–3.14. Local tests also cover Apple Silicon macOS with Python 3.13. Windows wheels are pending.
 - **C library audio format:** Expects 44.1 kHz mono ``float32`` PCM with no built-in resampling.
 - **Live downbeats:** Needs 6 seconds before the first bar label by default (64.55% F1 on 273 Harmonix tracks; 63.48% F1 on 684 Ballroom tracks).
 

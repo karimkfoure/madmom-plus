@@ -78,8 +78,6 @@ package_data = [
 # some PyPI metadata
 classifiers = [
     'Development Status :: 3 - Beta',
-    'Programming Language :: Python :: 3.9',
-    'Programming Language :: Python :: 3.10',
     'Programming Language :: Python :: 3.11',
     'Programming Language :: Python :: 3.12',
     'Programming Language :: Python :: 3.13',
@@ -130,7 +128,7 @@ setup(
     scripts=scripts,
     install_requires=requirements,
     cmdclass={'build_ext': build_ext},
-    python_requires='>=3.9',
+    python_requires='>=3.11',
     extras_require={'test': ['pytest>=7']},
     classifiers=classifiers,
 )

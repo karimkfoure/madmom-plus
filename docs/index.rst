@@ -10,6 +10,7 @@ Madmom-plus documentation
    installation
    compatibility
    native
+   online-processing
    usage
    tutorial
    development

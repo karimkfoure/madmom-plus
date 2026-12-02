@@ -21,6 +21,8 @@ algorithms, please see the `References`_ section.
 This fork keeps the ``madmom`` import and command-line programs. Install only one of ``madmom`` and ``madmom-plus`` in each environment because both provide the same import and commands.
 
 
+The `native core guide <docs/native.rst>`_ describes causal beat tracking in Python and C.
+
 Documentation
 =============
 
@@ -56,7 +58,7 @@ Installation
 Prerequisites
 -------------
 
-madmom-plus supports Python 3.9–3.14 and NumPy 2. Source builds require a C compiler and Python headers. The isolated build installs NumPy 2 headers and Cython 3.
+madmom-plus supports Python 3.9–3.14 and NumPy 2. Source builds require C and C++17 compilers and Python headers. The isolated build installs NumPy 2 headers and Cython 3.
 
 Install FFmpeg for compressed audio or resampling. Install PyAudio for live input or pyFFTW for supported FFT paths.
 
@@ -97,6 +99,8 @@ The package has a very simple structure, divided into the following folders:
   pre-trained model/data files (see the License section)
 `/madmom/utils <madmom/utils>`_
   misc stuff (e.g. MIDI and general file handling)
+`/native <native>`_
+  native kernels and the C engine
 `/tests <tests>`_
   tests
 

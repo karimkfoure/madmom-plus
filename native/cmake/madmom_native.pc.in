@@ -1,0 +1,10 @@
+prefix=${pcfiledir}/@native_pc_prefix@
+libdir=@native_pc_libdir@
+includedir=@native_pc_includedir@
+
+Name: madmom_native
+Description: Streaming beat engine
+Version: @PROJECT_VERSION@
+Libs: -L${libdir} -lmadmom_native
+Libs.private: @native_private_libs@
+Cflags: -I${includedir}

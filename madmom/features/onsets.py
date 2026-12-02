@@ -922,6 +922,20 @@ def peak_picking(activations, threshold, smooth=None, pre_avg=0, post_avg=0,
     """
     # smooth activations
     activations = smooth_signal(activations, smooth)
+    windows = (pre_avg, post_avg, pre_max, post_max)
+    if (type(activations) is np.ndarray and activations.ndim == 1 and
+            activations.dtype in (np.float32, np.float64) and
+            all(type(value) in (int, np.int64) and
+                0 <= value <= np.iinfo(np.intp).max for value in windows) and
+            type(threshold) in (int, float, np.float32, np.float64) and
+            (type(threshold) is not int or
+             -(1 << 63) <= threshold < (1 << 63)) and
+            np.isfinite(threshold) and
+            abs(threshold) <= np.finfo(activations.dtype).max and
+            np.result_type(activations, threshold) == activations.dtype and
+            np.isfinite(activations).all()):
+        from .._native_decoders import peak_picking as native_peak_picking
+        return native_peak_picking(activations, threshold, *windows)
     # compute a moving average
     avg_length = pre_avg + post_avg + 1
     if avg_length > 1:

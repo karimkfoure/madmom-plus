@@ -115,7 +115,7 @@ setup(
     'University, Linz, Austria and Austrian Research Institute for '
     'Artificial Intelligence (OFAI), Vienna, Austria',
     author_email='madmom-users@googlegroups.com',
-    url='https://github.com/karimkfoure/madmom-plus',
+    url='https://api.github.com/repositories/1437828887',
     project_urls={
         'Upstream': 'https://github.com/CPJKU/madmom',
         'Documentation': 'https://madmom.readthedocs.io/',

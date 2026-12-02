@@ -41,7 +41,14 @@ For an existing clone, run ``git submodule update --init --recursive``. Keep the
 
 .. _install_from_package:
 
-Install a built wheel
+Install a release wheel
+-----------------------
+
+Download the wheel that matches your operating system, CPU architecture, and Python version from the GitHub release. For example, ``cp315`` selects CPython 3.15. Run ``python -m pip install <wheel-file>`` to install it. The wheels include the compiled extensions and model files.
+
+If your platform has no wheel, download ``madmom_plus-0.18.1.tar.gz`` from the release and run ``python -m pip install madmom_plus-0.18.1.tar.gz``. This compiles the extensions on your system.
+
+Build a wheel locally
 ---------------------
 
 Build the source archive and wheel, then install the wheel::

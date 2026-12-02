@@ -1,11 +1,12 @@
 Release Notes
 =============
 
-Unreleased
-----------
+Version 0.18.1 (madmom-plus)
+---------------------------
 
 * Require Python 3.11 or later because Python 3.9 and 3.10 no longer receive security fixes.
 * Test source builds on Python 3.15 with NumPy 2.
+* Fix CI failures in the multiprocessing and native FFT tests.
 
 Version 0.18.0 (madmom-plus)
 ----------------------------

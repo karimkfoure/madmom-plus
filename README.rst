@@ -102,23 +102,23 @@ Quick install
 
 Do not install ``madmom`` and ``madmom-plus`` in the same environment (both provide ``import madmom``). Install FFmpeg if you read non-WAV audio files.
 
-**Pre-built Linux x86-64 wheel** (glibc ≥ 2.38, includes all 92 models — replace ``cp314`` with ``cp311``, ``cp312``, or ``cp313``):
+Download the wheel for your operating system, CPU architecture, and Python version from the GitHub release. The release notes list the available builds. Each wheel includes all 92 models. This command installs the Linux x86-64 wheel for Python 3.15 on glibc 2.28 or later.
 
 .. code-block:: sh
 
-    pip install https://github.com/karimkfoure/madmom-plus/releases/download/v0.18.0/madmom_plus-0.18.0-cp314-cp314-linux_x86_64.whl
+    python -m pip install ./madmom_plus-0.18.1-cp315-cp315-manylinux_2_28_x86_64.whl
 
-**v0.18.0 source release (Python 3.9–3.14)** (includes all 92 models and requires C/C++17 compilers and Python headers):
-
-.. code-block:: sh
-
-    pip install https://github.com/karimkfoure/madmom-plus/releases/download/v0.18.0/madmom_plus-0.18.0.tar.gz
-
-**From Git for development** (clone with ``--recursive`` for the 92-model submodule):
+If a wheel is unavailable, download the source archive from the same release. Installation requires C and C++17 compilers and Python headers.
 
 .. code-block:: sh
 
-    git clone --recursive https://github.com/karimkfoure/madmom-plus.git
+    python -m pip install ./madmom_plus-0.18.1.tar.gz
+
+**From Git for development.** Copy the clone URL from the repository and use ``--recursive`` to include the model submodule.
+
+.. code-block:: sh
+
+    git clone --recursive <repository-url>
     cd madmom-plus
     python -m venv .venv
     . .venv/bin/activate
@@ -137,7 +137,6 @@ Limits and guarantees
 Documentation
 =============
 
-- `Online documentation (GitHub Pages) <https://karimkfoure.github.io/madmom-plus/>`_
 - `Compatibility and source credits <docs/compatibility.rst>`_
 - `Native online beat core and C API <docs/native.rst>`_
 - `Live downbeat tracking and meter priors <docs/online-processing.rst>`_

@@ -1,4 +1,4 @@
-# fake requirements for readthedocs
-cython
-mido
-numpydoc
+-r ../requirements.txt
+Sphinx>=7.0
+sphinx-rtd-theme>=2.0
+numpydoc>=1.6

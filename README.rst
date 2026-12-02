@@ -1,6 +1,6 @@
-======
-madmom
-======
+===========
+madmom-plus
+===========
 
 Madmom is an audio signal processing library written in Python with a strong
 focus on music information retrieval (MIR) tasks.
@@ -18,15 +18,17 @@ Possible acronyms are:
 It includes reference implementations for some music information retrieval
 algorithms, please see the `References`_ section.
 
+This fork keeps the ``madmom`` import and command-line programs. Install only one of ``madmom`` and ``madmom-plus`` in each environment because both provide the same import and commands.
+
 
 Documentation
 =============
 
-Documentation of the package can be found online http://madmom.readthedocs.org
+See the `fork documentation <docs/index.rst>`_ and the `upstream Read the Docs site <https://madmom.readthedocs.io/>`_.
 
 
 License
-=======
+========
 
 The package has two licenses, one for source code and one for model/data files.
 
@@ -51,127 +53,26 @@ contact `Gerhard Widmer <http://www.cp.jku.at/people/widmer/>`_.
 Installation
 ============
 
-Please do not try to install from the .zip files provided by GitHub. Rather
-install it from package (if you just want to use it) or source (if you plan to
-use it for development) by following the instructions below. Whichever variant
-you choose, please make sure that all prerequisites are installed.
-
 Prerequisites
 -------------
 
-To install the ``madmom`` package, you must have either Python 2.7 or Python
-3.5 or newer and the following packages installed:
+madmom-plus supports Python 3.9–3.14 and NumPy 2. Source builds require a C compiler and Python headers. The isolated build installs NumPy 2 headers and Cython 3.
 
-- `numpy <http://www.numpy.org>`_
-- `scipy <http://www.scipy.org>`_
-- `cython <http://www.cython.org>`_
-- `mido <https://github.com/olemb/mido>`_
-
-In order to test your installation, process live audio input, or have improved
-FFT performance, additionally install these packages:
-
-- `pytest <https://www.pytest.org/>`_
-- `pyaudio <http://people.csail.mit.edu/hubert/pyaudio/>`_
-- `pyfftw <https://github.com/pyFFTW/pyFFTW/>`_
-
-If you need support for audio files other than ``.wav`` with a sample rate of
-44.1kHz and 16 bit depth, you need ``ffmpeg`` (``avconv`` on Ubuntu Linux has
-some decoding bugs, so we advise not to use it!).
-
-Please refer to the `requirements.txt <requirements.txt>`_ file for the minimum
-required versions and make sure that these modules are up to date, otherwise it
-can result in unexpected errors or false computations!
-
-Install from package
---------------------
-
-The instructions given here should be used if you just want to install the
-package, e.g. to run the bundled programs or use some functionality for your
-own project. If you intend to change anything within the `madmom` package,
-please follow the steps in the next section.
-
-The easiest way to install the package is via ``pip`` from the `PyPI (Python
-Package Index) <https://pypi.python.org/pypi>`_::
-
-    pip install madmom
-
-This includes the latest code and trained models and will install all
-dependencies automatically.
-
-You might need higher privileges (use su or sudo) to install the package, model
-files and scripts globally. Alternatively you can install the package locally
-(i.e. only for you) by adding the ``--user`` argument::
-
-    pip install --user madmom
-
-This will also install the executable programs to a common place (e.g.
-``/usr/local/bin``), which should be in your ``$PATH`` already. If you
-installed the package locally, the programs will be copied to a folder which
-might not be included in your ``$PATH`` (e.g. ``~/Library/Python/2.7/bin``
-on Mac OS X or ``~/.local/bin`` on Ubuntu Linux, ``pip`` will tell you). Thus
-the programs need to be called explicitely or you can add their install path
-to your ``$PATH`` environment variable::
-
-    export PATH='path/to/scripts':$PATH
+Install FFmpeg for compressed audio or resampling. Install PyAudio for live input or pyFFTW for supported FFT paths.
 
 Install from source
 -------------------
 
-If you plan to use the package as a developer, clone the Git repository::
+Clone the fork and its pinned model submodule, then install and test in a virtual environment::
 
-    git clone --recursive https://github.com/CPJKU/madmom.git
+    git clone --recursive https://github.com/karimkfoure/madmom-plus.git
+    cd madmom-plus
+    python -m venv .venv
+    . .venv/bin/activate
+    pip install -e '.[test]'
+    python -m pytest tests
 
-Since the pre-trained model/data files are not included in this repository but
-rather added as a Git submodule, you either have to clone the repo recursively.
-This is equivalent to these steps::
-
-    git clone https://github.com/CPJKU/madmom.git
-    cd madmom
-    git submodule update --init --remote
-
-Then you can simply install the package in development mode::
-
-    python setup.py develop --user
-
-To run the included tests::
-
-    python setup.py pytest
-
-Upgrade of existing installations
----------------------------------
-
-To upgrade the package, please use the same mechanism (pip vs. source) as you
-did for installation. If you want to change from package to source, please
-uninstall the package first.
-
-Upgrade a package
-~~~~~~~~~~~~~~~~~
-
-Simply upgrade the package via pip::
-
-    pip install --upgrade madmom [--user]
-
-If some of the provided programs or models changed (please refer to the
-CHANGELOG) you should first uninstall the package and then reinstall::
-
-    pip uninstall madmom
-    pip install madmom [--user]
-
-Upgrade from source
-~~~~~~~~~~~~~~~~~~~
-
-Simply pull the latest sources::
-
-    git pull
-
-To update the models contained in the submodule::
-
-    git submodule update
-
-If any of the ``.pyx`` or ``.pxd`` files changed, you have to recompile the
-modules with Cython::
-
-    python setup.py build_ext --inplace
+For an existing clone, run ``git submodule update --init --recursive`` to use the model revision recorded in the repository. Repeat the editable install after source updates to rebuild the extensions. See the `installation guide <docs/installation.rst>`_ for wheel instructions.
 
 Package structure
 -----------------
@@ -192,7 +93,7 @@ The package has a very simple structure, divided into the following folders:
   higher level features (e.g. onsets, beats)
 `/madmom/ml <madmom/ml>`_
   machine learning stuff (e.g. RNNs, HMMs)
-`/madmom/models <../../../madmom_models>`_
+`/madmom/models <madmom/models>`_
   pre-trained model/data files (see the License section)
 `/madmom/utils <madmom/utils>`_
   misc stuff (e.g. MIDI and general file handling)
@@ -202,7 +103,7 @@ The package has a very simple structure, divided into the following folders:
 Executable programs
 -------------------
 
-The package includes executable programs in the `/bin <bin>`_ folder.
+The package includes executable programs in the ``bin`` folder.
 If you installed the package, they were copied to a common place.
 
 All scripts can be run in different modes: in ``single`` file mode to process
@@ -248,19 +149,17 @@ Additional resources
 Mailing list
 ------------
 
-The `mailing list <https://groups.google.com/d/forum/madmom-users>`_ should be
-used to get in touch with the developers and other users.
+The `upstream mailing list <https://groups.google.com/d/forum/madmom-users>`_ is for discussion with madmom developers and users.
 
 Wiki
 ----
 
-The wiki can be found here: https://github.com/CPJKU/madmom/wiki
+See the `upstream wiki <https://github.com/CPJKU/madmom/wiki>`_.
 
 FAQ
 ---
 
-Frequently asked questions can be found here:
-https://github.com/CPJKU/madmom/wiki/FAQ
+See the `upstream FAQ <https://github.com/CPJKU/madmom/wiki/FAQ>`_.
 
 Citation
 ========
@@ -371,7 +270,7 @@ Acknowledgements
 ================
 
 Supported by the European Commission through the `GiantSteps project
-<http://www.giantsteps-project.eu>`_ (FP7 grant agreement no. 610591) and the
-`Phenicx project <http://phenicx.upf.edu>`_ (FP7 grant agreement no. 601166)
+<https://cordis.europa.eu/project/id/610591>`_ (FP7 grant agreement no. 610591) and the
+`Phenicx project <https://cordis.europa.eu/project/id/601166>`_ (FP7 grant agreement no. 601166)
 as well as the `Austrian Science Fund (FWF) <https://www.fwf.ac.at>`_ project
 Z159.

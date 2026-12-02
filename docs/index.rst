@@ -1,5 +1,5 @@
-Madmom documentation
-====================
+Madmom-plus documentation
+=========================
 
 .. _user_guide:
 
@@ -8,6 +8,7 @@ Madmom documentation
 
    introduction
    installation
+   compatibility
    usage
    tutorial
    development
@@ -37,8 +38,8 @@ Indices and tables
 Acknowledgements
 ----------------
 
-Supported by the European Commission through the `GiantSteps project
-<http://www.giantsteps-project.eu>`_ (FP7 grant agreement no. 610591) and the
-`Phenicx project <http://phenicx.upf.edu>`_ (FP7 grant agreement no. 601166)
+Upstream madmom was supported by the European Commission through the `GiantSteps project
+<https://cordis.europa.eu/project/id/610591>`_ (FP7 grant agreement no. 610591) and the
+`Phenicx project <https://cordis.europa.eu/project/id/601166>`_ (FP7 grant agreement no. 601166)
 as well as the `Austrian Science Fund (FWF) <https://www.fwf.ac.at>`_ project
 Z159.

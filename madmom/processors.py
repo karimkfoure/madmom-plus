@@ -54,17 +54,29 @@ class Processor(object):
 
         """
         import pickle
+        import warnings
         from .io import open_file
+
+        class _CompatUnpickler(pickle.Unpickler):
+            """Resolve legacy NumPy references through the public API."""
+
+            def find_class(self, module, name):
+                # The 2018 note models reference NumPy's former internal
+                # location. Resolve that known function through its public API.
+                if module == 'numpy.lib.shape_base' and name == 'dstack':
+                    return np.dstack
+                return super().find_class(module, name)
+
         # instantiate a new Processor and return it
-        with open_file(infile, 'rb') as f:
-            # Python 2 and 3 behave differently
-            try:
-                # Python 3
-                obj = pickle.load(f, encoding='latin1')
-            except TypeError:
-                # Python 2 doesn't have/need the encoding
-                obj = pickle.load(f)
-        return obj
+        with open_file(infile, 'rb') as f, warnings.catch_warnings():
+            warnings.filterwarnings(
+                'ignore', category=UserWarning,
+                message=(r'dtype\(\): align should be passed as Python '
+                         r'or NumPy boolean but got `align=[01]`\. '
+                         r'Did you mean to pass '
+                         r'a tuple to create a subarray type\? '
+                         r'\(Deprecated NumPy 2\.4\)$'))
+            return _CompatUnpickler(f, encoding='latin1').load()
 
     def dump(self, outfile):
         """
@@ -863,7 +875,7 @@ def process_online(processor, infile, outfile, **kwargs):
     kwargs['sample_rate'] = kwargs.get('sample_rate', 44100)
     kwargs['num_channels'] = kwargs.get('num_channels', 1)
     # list all available PyAudio devices and exit afterwards
-    if kwargs['list_stream_input_device']:
+    if kwargs.get('list_stream_input_device', False):
         import pyaudio
         pa = pyaudio.PyAudio()
         for i in range(pa.get_device_count()):

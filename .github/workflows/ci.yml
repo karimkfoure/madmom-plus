@@ -9,7 +9,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        python-version: ["3.9", "3.10", "3.11", "3.12"]
+        python-version: ["3.9", "3.10", "3.11", "3.12", "3.13", "3.14"]
+        numpy-version: ["2.*"]
+        include:
+          - python-version: "3.9"
+            numpy-version: "1.23.5"
 
     steps:
       - uses: actions/checkout@v4
@@ -20,10 +24,12 @@ jobs:
           cache: 'pip'  # caching pip dependencies
       - name: Install dependencies
         run: |
-          sudo apt install ffmpeg libfftw3-dev
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg libfftw3-dev
           python -m pip install --upgrade pip
           pip install pytest pytest-cov ruff
           if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
+          pip install "numpy==${{ matrix.numpy-version }}"
 #      - name: Lint with ruff
 #        run: |
 #          # stop the build if there are Python syntax errors or undefined names
@@ -32,8 +38,8 @@ jobs:
 #          ruff --format=github --target-version=py37 .
       - name: Setup madmom
         run: |
-          git submodule update --init --remote
+          git submodule update --init --recursive
           pip install -e .
-      - name: Test with pytest
+      - name: Test modules and compiled examples with pytest
         run: |
-          pytest --cov --doctest-ignore-import-errors madmom tests
+          pytest --cov --import-mode=importlib --doctest-modules madmom tests
